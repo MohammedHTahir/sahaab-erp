@@ -1,0 +1,40 @@
+<header class="sh-nav">
+  <div class="sh-container sh-nav-inner">
+    <a href="/" class="sh-brand-link">
+      <img src="/assets/sahaab/images/sahaab-mark.svg" alt="Sahaab" />
+      <span>SAHAAB</span>
+    </a>
+    <nav class="sh-nav-links">
+      <a href="/#cad-studio">{{ _("3D CAD Studio") }}</a>
+      <a href="/#solutions">{{ _("Solutions") }}</a>
+      <a href="/#languages">{{ _("41 Languages") }}</a>
+      <a href="/pricing">{{ _("Pricing") }}</a>
+      <a href="/contact">{{ _("Contact") }}</a>
+    </nav>
+    <div class="sh-nav-actions">
+      <select id="sh-web-lang-switcher" class="sh-lang-select" aria-label="{{ _('Language') }}">
+        {% for l in (sahaab_languages or []) %}
+          <option value="{{ l.code }}" {% if l.code == (sf_lang or 'en') %}selected{% endif %}>{{ l.native_name }}</option>
+        {% endfor %}
+      </select>
+      <a href="/login" class="sh-btn sh-btn-outline">{{ _("Sign In") }}</a>
+      <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Start Free Trial") }}</a>
+    </div>
+  </div>
+</header>
+<script>
+  (function () {
+    const sel = document.getElementById("sh-web-lang-switcher");
+    if (!sel) return;
+    window.sahaabSwitchWebsiteLanguage = function (code) {
+      if (!code) return;
+      document.cookie = "preferred_language=" + encodeURIComponent(code) + "; path=/; max-age=31536000; SameSite=Lax";
+      const u = new URL(window.location.href);
+      u.searchParams.set("_lang", code);
+      window.location.href = u.toString();
+    };
+    sel.addEventListener("change", function () {
+      window.sahaabSwitchWebsiteLanguage(this.value);
+    });
+  })();
+</script>

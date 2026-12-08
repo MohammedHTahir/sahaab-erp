@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Terms of Service — Sahaab") }}</title>
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+</head>
+<body class="sh-web">
+  {% include "sahaab/templates/includes/marketing_nav.html" %}
+  <div class="sh-container" style="max-width:820px;padding:48px 24px">
+    <h1>{{ _("Terms of Service") }}</h1>
+    <p>{{ _("Sahaab (sahaab.app) is operated by Bekheet LLC. By provisioning or accessing a Sahaab Studio workspace, you agree to these Terms of Service.") }}</p>
+    <h3>{{ _("1. Your Intellectual Property & CAD Files") }}</h3>
+    <p>{{ _("You retain 100% ownership of all 3D CAD drawings (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), cutlists, architectural specifications, and business records uploaded to or generated in your isolated tenant database.") }}</p>
+    <h3>{{ _("2. Engineering Disclaimer") }}</h3>
+    <p>{{ _("Sahaab provides parametric geometry helpers and Blondel staircase calculations as design aids. Final structural engineering approval and local building code sign-off remain the responsibility of a licensed engineer.") }}</p>
+    <h3>{{ _("3. Subscriptions & Cancellation") }}</h3>
+    <p>{{ _("Paid subscriptions renew monthly or annually and may be cancelled anytime from Subscription & Billing before the next billing cycle.") }}</p>
+  </div>
+  {% include "sahaab/templates/includes/marketing_footer.html" %}
+</body>
+</html>

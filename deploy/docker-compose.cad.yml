@@ -1,0 +1,16 @@
+services:
+  sahaab-cadquery-api:
+    build: ../cad-engine/cadquery-api
+    container_name: sahaab-cadquery-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8100:8000"
+    environment:
+      - CAD_ENGINE_MODE=production
+
+  sahaab-freecad-worker:
+    build: ../cad-engine/freecad-worker
+    container_name: sahaab-freecad-worker
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8101:8000"

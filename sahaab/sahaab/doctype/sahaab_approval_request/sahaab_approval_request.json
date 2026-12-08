@@ -1,0 +1,119 @@
+{
+  "actions": [],
+  "autoname": "SHAPR-.YYYY.-.#####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "reference_doctype",
+    "reference_name",
+    "approval_rule",
+    "amount",
+    "status",
+    "requester",
+    "approver",
+    "decision_notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "reference_doctype",
+      "label": "Reference DocType",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "reference_name",
+      "label": "Reference Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "approval_rule",
+      "label": "Approval Rule",
+      "fieldtype": "Link",
+      "options": "Sahaab Approval Rule"
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Pending\nApproved\nRejected\nCancelled",
+      "default": "Pending",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "requester",
+      "label": "Requester",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "approver",
+      "label": "Decided By",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "decision_notes",
+      "label": "Decision Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Sahaab Approval Request",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

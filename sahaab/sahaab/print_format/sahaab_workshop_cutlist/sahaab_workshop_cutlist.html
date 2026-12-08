@@ -1,0 +1,58 @@
+<style>
+  .sh-cut { font-family: "Inter", Arial, sans-serif; color: #1c1917; font-size: 11px; }
+  .sh-cut-hdr { display: flex; justify-content: space-between; border-bottom: 2px solid #141923; padding-bottom: 10px; margin-bottom: 14px; }
+  .sh-cut table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .sh-cut th { background: #141923; color: #ffffff; padding: 6px 7px; text-align: left; font-size: 10px; text-transform: uppercase; }
+  .sh-cut td { padding: 6px 7px; border-bottom: 1px solid #e2ddd3; }
+  .sh-cut tr:nth-child(even) td { background: #faf8f4; }
+  .sh-sum { margin-top: 14px; padding: 10px; background: #f8f6f2; border: 1px solid #d6d0c4; border-radius: 6px; display: flex; justify-content: space-between; font-weight: 700; }
+</style>
+<div class="sh-cut">
+  <div class="sh-cut-hdr">
+    <div>
+      <div style="font-size:18px;font-weight:800;color:#141923">SAHAAB <span style="color:#c58b4e">{{ _("WORKSHOP CUTLIST") }}</span></div>
+      <div style="color:#64748b">{{ doc.sheet_title }}</div>
+    </div>
+    <div style="text-align:right">
+      <div><b>{{ doc.name }}</b> · {{ doc.status }}</div>
+      <div style="color:#64748b">{{ _("Project") }}: {{ doc.design_project }} · {{ _("Revision") }}: {{ doc.design_revision or "-" }}</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>{{ _("Part Name") }}</th>
+        <th>{{ _("Role") }}</th>
+        <th>{{ _("Material") }}</th>
+        <th>{{ _("L × W × T (mm)") }}</th>
+        <th>{{ _("Edge Banding") }}</th>
+        <th style="text-align:right">{{ _("Qty") }}</th>
+        <th style="text-align:right">{{ _("Area m²") }}</th>
+        <th style="text-align:right">{{ _("Est. Cost") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in doc.items %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><b>{{ row.part_name }}</b></td>
+        <td>{{ row.component_role or "-" }}</td>
+        <td>{{ row.material_profile or "-" }}</td>
+        <td>{{ (row.length_mm or 0)|round|int }} × {{ (row.width_mm or 0)|round|int }} × {{ (row.thickness_mm or 0)|round|int }}</td>
+        <td>{{ row.edge_banding or "-" }}</td>
+        <td style="text-align:right">{{ row.qty }}</td>
+        <td style="text-align:right">{{ (row.area_sqm or 0)|round(3) }}</td>
+        <td style="text-align:right">{{ frappe.utils.fmt_money(row.amount or 0) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="sh-sum">
+    <span>{{ _("Total Parts") }}: {{ doc.total_parts or 0 }}</span>
+    <span>{{ _("Total Timber/Board Area") }}: {{ (doc.total_board_sqm or 0)|round(2) }} m²</span>
+    <span>{{ _("Total Material Cost") }}: {{ frappe.utils.fmt_money(doc.total_material_cost or 0) }}</span>
+  </div>
+</div>

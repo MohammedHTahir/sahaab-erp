@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "autoname": "format:SRV-{YYYY}-{#####}",
+ "creation": "2026-12-09 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "survey_title",
+  "customer",
+  "project",
+  "survey_date",
+  "surveyed_by",
+  "status",
+  "col_1",
+  "space_name",
+  "site_address",
+  "sec_dims",
+  "floor_to_floor_mm",
+  "opening_length_mm",
+  "opening_width_mm",
+  "col_2",
+  "wall_structure",
+  "finish_floor_confirmed",
+  "dxf_plan_file",
+  "site_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "survey_title",
+   "label": "Survey Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "label": "ERPNext Project",
+   "fieldtype": "Link",
+   "options": "Project"
+  },
+  {
+   "fieldname": "survey_date",
+   "label": "Survey Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "surveyed_by",
+   "label": "Surveyed By",
+   "fieldtype": "Link",
+   "options": "User"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Scheduled\nMeasured\nVerified\nApproved for Design",
+   "default": "Scheduled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "space_name",
+   "label": "Room / Space Name",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "site_address",
+   "label": "Site Address",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "sec_dims",
+   "label": "Critical Measurements (mm)",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "floor_to_floor_mm",
+   "label": "Floor-to-Floor Height (mm)",
+   "fieldtype": "Float",
+   "default": "3000"
+  },
+  {
+   "fieldname": "opening_length_mm",
+   "label": "Opening / Wall Length (mm)",
+   "fieldtype": "Float",
+   "default": "4200"
+  },
+  {
+   "fieldname": "opening_width_mm",
+   "label": "Opening / Room Width (mm)",
+   "fieldtype": "Float",
+   "default": "1200"
+  },
+  {
+   "fieldname": "col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wall_structure",
+   "label": "Wall / Slab Structure",
+   "fieldtype": "Select",
+   "options": "Reinforced Concrete\nBlockwork / Masonry\nSteel Frame\nTimber Frame\nDrywall / Partition",
+   "default": "Reinforced Concrete"
+  },
+  {
+   "fieldname": "finish_floor_confirmed",
+   "label": "Finished Floor Level (FFL) Confirmed",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "dxf_plan_file",
+   "label": "Site AutoCAD DXF / Plan File",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "site_notes",
+   "label": "Site Access & Survey Notes",
+   "fieldtype": "Text"
+  }
+ ],
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sahaab",
+ "name": "Site Survey",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Sahaab Studio Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Sahaab Interior Designer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0
+  },
+  {
+   "role": "Sahaab Fabrication Engineer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0
+  },
+  {
+   "role": "Sahaab Site Installer",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "survey_title",
+ "search_fields": "customer,space_name,status"
+}

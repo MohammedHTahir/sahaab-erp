@@ -1,0 +1,128 @@
+"""Exercise persistent editable source features through recompute and FCStd reopen."""
+from __future__ import print_function
+
+import json
+import os
+import sys
+import traceback
+
+sys.path.insert(0, os.environ.get("SAHAAB_ENGINE_DIR", "/opt/sahaab/engine"))
+
+import FreeCAD as App
+import Part
+from source_component_features import add_editable_source_feature
+
+OUT = os.environ.get("SAHAAB_EDITABLE_FEATURE_REPORT", "/reports/editable-source-features.json")
+
+
+def main():
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    doc = App.newDocument("SahaabEditableFeatureVerification")
+    results = []
+    try:
+        source_wedge = doc.addObject("PartDesign::Feature", "OriginalWedge")
+        source_wedge.Label = "Original spiral wedge tread"
+        source_wedge.Shape = Part.makeBox(1200, 400, 70)
+        source_wedge_volume = float(source_wedge.Shape.Volume)
+        wedge_profile = {
+            "component_id": "verification-wedge-001",
+            "center_mm": [0.0, 0.0],
+            "inner_radius_mm": 100.0,
+            "outer_radius_mm": 1300.0,
+            "start_angle_deg": 15.0,
+            "sweep_angle_deg": 18.281,
+            "segments_per_arc": 8,
+            "thickness_mm": 70.0,
+            "z_min_mm": 0.0,
+        }
+        wedge = add_editable_source_feature(doc, source_wedge, wedge_profile, "wedge")
+        wedge_before = float(wedge.Shape.Volume)
+        wedge.OuterRadius = 1250.0
+        doc.recompute()
+        wedge_after = float(wedge.Shape.Volume)
+        if abs(wedge_after - wedge_before) < 1.0:
+            raise RuntimeError("Wedge radius edit did not regenerate its native shape.")
+        if abs(float(source_wedge.Shape.Volume) - source_wedge_volume) > 0.001:
+            raise RuntimeError("Editing the wedge candidate mutated the retained source BRep.")
+
+        source_plate = doc.addObject("PartDesign::Feature", "OriginalPlate")
+        source_plate.Label = "Original slotted mounting plate"
+        source_plate.Shape = Part.makeBox(264, 450, 18)
+        source_plate_volume = float(source_plate.Shape.Volume)
+        plate_profile = {
+            "component_id": "verification-plate-001",
+            "origin_mm": [0.0, 0.0, 0.0],
+            "u_axis_xy": [1.0, 0.0],
+            "width_mm": 264.0,
+            "length_mm": 450.0,
+            "thickness_mm": 18.0,
+            "holes": [
+                {"center_mm": [35.0, 35.0], "radius_mm": 6.0},
+                {"center_mm": [229.0, 35.0], "radius_mm": 6.0},
+                {"center_mm": [35.0, 415.0], "radius_mm": 6.0},
+                {"center_mm": [229.0, 415.0], "radius_mm": 6.0},
+            ],
+            "slot_start_mm": [132.0, 165.0],
+            "slot_end_mm": [132.0, 257.72],
+            "slot_radius_mm": 17.0,
+        }
+        plate = add_editable_source_feature(doc, source_plate, plate_profile, "slotted_plate")
+        plate_before = float(plate.Shape.Volume)
+        plate.Width = 270.0
+        doc.recompute()
+        plate_after = float(plate.Shape.Volume)
+        if abs(plate_after - plate_before) < 1.0:
+            raise RuntimeError("Plate width edit did not regenerate its native shape.")
+        if abs(float(source_plate.Shape.Volume) - source_plate_volume) > 0.001:
+            raise RuntimeError("Editing the plate candidate mutated the retained source BRep.")
+
+        fcstd = OUT.replace(".json", ".FCStd")
+        step = OUT.replace(".json", ".step")
+        doc.recompute()
+        doc.saveAs(fcstd)
+        Part.export([wedge, plate], step)
+        App.closeDocument(doc.Name)
+        reopened = App.openDocument(fcstd)
+        try:
+            reopened.recompute()
+            restored = {obj.Name: obj for obj in reopened.Objects}
+            restored_wedge = restored["SahaabEditable_wedge"]
+            restored_plate = restored["SahaabEditable_slotted_plate"]
+            if restored_wedge.Proxy is None or restored_plate.Proxy is None:
+                raise RuntimeError("Editable feature proxy did not survive FCStd reopen.")
+            wedge_saved_volume = float(restored_wedge.Shape.Volume)
+            plate_saved_volume = float(restored_plate.Shape.Volume)
+            restored_wedge.OuterRadius = 1225.0
+            restored_plate.Width = 275.0
+            reopened.recompute()
+            if abs(float(restored_wedge.Shape.Volume) - wedge_saved_volume) < 1.0:
+                raise RuntimeError("Reopened wedge proxy did not regenerate after editing.")
+            if abs(float(restored_plate.Shape.Volume) - plate_saved_volume) < 1.0:
+                raise RuntimeError("Reopened plate proxy did not regenerate after editing.")
+            results = [
+                {"kind": "wedge", "reopened": True, "recomputed_after_edit": True,
+                 "source_preserved": True, "solid_count": len(restored_wedge.Shape.Solids)},
+                {"kind": "slotted_plate", "reopened": True, "recomputed_after_edit": True,
+                 "source_preserved": True, "solid_count": len(restored_plate.Shape.Solids)},
+            ]
+        finally:
+            App.closeDocument(reopened.Name)
+        if not os.path.isfile(step) or os.path.getsize(step) < 1024:
+            raise RuntimeError("STEP export was not created or is unexpectedly small.")
+        with open(OUT, "w") as stream:
+            json.dump({"schema": "sahaab.editable-source-feature-check.v1",
+                       "passed_count": len(results), "failed_count": 0, "components": results},
+                      stream, indent=2, sort_keys=True)
+        print("Sahaab editable source features: %d/%d passed" % (len(results), len(results)))
+    finally:
+        try:
+            App.closeDocument(doc.Name)
+        except Exception:
+            pass
+
+
+try:
+    main()
+except Exception as exc:
+    print("SAHAAB_EDITABLE_FEATURE_ERROR=" + json.dumps({"error": str(exc), "traceback": traceback.format_exc()}))
+    raise

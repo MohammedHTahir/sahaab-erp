@@ -1,0 +1,128 @@
+{
+  "actions": [],
+  "autoname": "SHBTX-.YYYY.-.######",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "bank_statement",
+    "transaction_date",
+    "description",
+    "reference_number",
+    "amount",
+    "fingerprint",
+    "match_status",
+    "matched_payment_entry",
+    "bank_transaction"
+  ],
+  "fields": [
+    {
+      "fieldname": "bank_statement",
+      "label": "Bank Statement",
+      "fieldtype": "Link",
+      "options": "Sahaab Bank Statement",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "transaction_date",
+      "label": "Transaction Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "reference_number",
+      "label": "Reference Number",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "amount",
+      "label": "Amount",
+      "fieldtype": "Currency",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "fingerprint",
+      "label": "Fingerprint",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "match_status",
+      "label": "Match Status",
+      "fieldtype": "Select",
+      "options": "Unmatched\nReviewed\nPosted\nReconciled\nCancelled",
+      "default": "Unmatched",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "matched_payment_entry",
+      "label": "Matched Payment Entry",
+      "fieldtype": "Link",
+      "options": "Payment Entry"
+    },
+    {
+      "fieldname": "bank_transaction",
+      "label": "Bank Transaction",
+      "fieldtype": "Link",
+      "options": "Bank Transaction"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Sahaab Bank Statement Transaction",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

@@ -1,0 +1,239 @@
+"""Audit the checked-in native FreeCAD stair references and OBJ component meshes.
+
+Run headlessly with SAHAAB_REFERENCE_DIR and SAHAAB_REFERENCE_REPORT set.
+This deliberately inspects source assets without modifying or regenerating them.
+"""
+from __future__ import print_function
+
+import json
+import os
+import traceback
+
+import FreeCAD as App
+
+REFERENCE_DIR = os.environ.get("SAHAAB_REFERENCE_DIR", "/reference")
+REPORT_PATH = os.environ.get("SAHAAB_REFERENCE_REPORT", "/reports/stair-reference-audit.json")
+
+
+def rounded_vector(vector):
+    return [round(float(vector.x), 4), round(float(vector.y), 4), round(float(vector.z), 4)]
+
+
+def safe_vertex_positions(vertices):
+    positions = []
+    for vertex in vertices:
+        try:
+            positions.append(rounded_vector(vertex.Point))
+        except Exception:
+            pass
+    return positions
+
+
+def safe_wire_detail(wire):
+    detail = {"edge_count": len(wire.Edges)}
+    try:
+        ordered = wire.OrderedVertexes
+        detail["ordered_vertices_mm"] = safe_vertex_positions(ordered)
+    except Exception:
+        try:
+            detail["vertices_mm"] = safe_vertex_positions(wire.Vertexes)
+        except Exception:
+            pass
+    return detail
+
+
+def safe_curve_detail(edge):
+    detail = {"type": type(edge.Curve).__name__}
+    try:
+        detail["length_mm"] = round(float(edge.Length), 4)
+    except Exception:
+        pass
+    curve = edge.Curve
+    for prop in ("Radius", "MajorRadius", "MinorRadius"):
+        try:
+            value = getattr(curve, prop)
+            if isinstance(value, (int, float)):
+                detail[prop.lower() + "_mm"] = round(float(value), 4)
+        except Exception:
+            pass
+    try:
+        detail["center_mm"] = rounded_vector(curve.Center)
+    except Exception:
+        pass
+    try:
+        detail["axis"] = rounded_vector(curve.Axis)
+    except Exception:
+        pass
+    try:
+        detail["vertex_count"] = len(edge.Vertexes)
+        detail["endpoints_mm"] = safe_vertex_positions(edge.Vertexes)
+    except Exception:
+        pass
+    return detail
+
+
+def safe_face_detail(face, index):
+    detail = {
+        "index": index,
+        "surface_type": type(face.Surface).__name__,
+        "area_mm2": round(float(face.Area), 4),
+        "wire_edge_counts": [len(wire.Edges) for wire in face.Wires],
+        "wires": [safe_wire_detail(wire) for wire in face.Wires],
+    }
+    try:
+        detail["center_mm"] = rounded_vector(face.CenterOfMass)
+    except Exception:
+        pass
+    try:
+        u0, u1, v0, v1 = face.ParameterRange
+        normal = face.normalAt((u0 + u1) * 0.5, (v0 + v1) * 0.5)
+        detail["normal"] = rounded_vector(normal)
+    except Exception:
+        pass
+    surface = face.Surface
+    for prop in ("Radius", "MajorRadius", "MinorRadius"):
+        try:
+            value = getattr(surface, prop)
+            if isinstance(value, (int, float)):
+                detail[prop.lower() + "_mm"] = round(float(value), 4)
+        except Exception:
+            pass
+    try:
+        detail["axis"] = rounded_vector(surface.Axis)
+    except Exception:
+        pass
+    return detail
+
+
+def shape_summary(obj):
+    try:
+        shape = obj.Shape
+        if shape.isNull():
+            return {"has_shape": True, "null": True}
+        box = shape.BoundBox
+        surfaces = {}
+        curves = {}
+        for face in shape.Faces:
+            name = type(face.Surface).__name__
+            surfaces[name] = surfaces.get(name, 0) + 1
+        for edge in shape.Edges:
+            name = type(edge.Curve).__name__
+            curves[name] = curves.get(name, 0) + 1
+        result = {
+            "has_shape": True,
+            "null": False,
+            "valid": bool(shape.isValid()),
+            "solid_count": len(shape.Solids),
+            "shell_count": len(shape.Shells),
+            "face_count": len(shape.Faces),
+            "edge_count": len(shape.Edges),
+            "vertex_count": len(shape.Vertexes),
+            "volume_mm3": round(float(shape.Volume), 4),
+            "bounds_mm": {
+                "x": round(float(box.XLength), 4),
+                "y": round(float(box.YLength), 4),
+                "z": round(float(box.ZLength), 4),
+            },
+            "surface_type_counts": surfaces,
+            "edge_curve_type_counts": curves,
+            "wire_edge_counts": [len(wire.Edges) for wire in shape.Wires],
+        }
+        # Detailed topology is intentionally bounded to keep CI artifacts compact.
+        # This includes the spiral wedge treads and mounting plates in the source set.
+        if len(shape.Faces) <= 40 and len(shape.Edges) <= 100:
+            result["faces"] = [safe_face_detail(face, index) for index, face in enumerate(shape.Faces)]
+            result["edges"] = [safe_curve_detail(edge) for edge in shape.Edges]
+            result["vertices_mm"] = safe_vertex_positions(shape.Vertexes)
+        return result
+    except Exception as exc:
+        return {"has_shape": False, "error": str(exc)}
+
+
+def inspect_fcstd(path):
+    doc = App.openDocument(path)
+    try:
+        objects = []
+        for obj in doc.Objects:
+            item = {
+                "name": obj.Name,
+                "label": obj.Label,
+                "type_id": obj.TypeId,
+                "group_members": [member.Name for member in getattr(obj, "Group", [])],
+                "shape": shape_summary(obj),
+                "properties": {},
+            }
+            for prop in getattr(obj, "PropertiesList", []):
+                if prop in ("Shape", "Label", "Visibility", "Placement"):
+                    continue
+                try:
+                    value = getattr(obj, prop)
+                    if isinstance(value, (str, int, float, bool)):
+                        item["properties"][prop] = value
+                except Exception:
+                    pass
+            objects.append(item)
+        return {
+            "file": os.path.basename(path),
+            "document_name": doc.Name,
+            "object_count": len(objects),
+            "objects": objects,
+        }
+    finally:
+        App.closeDocument(doc.Name)
+
+
+def inspect_obj(path):
+    vertices = 0
+    faces = 0
+    groups = []
+    current_group = None
+    group_faces = {}
+    with open(path, "r") as source:
+        for line in source:
+            if line.startswith("v "):
+                vertices += 1
+            elif line.startswith("f "):
+                faces += 1
+                if current_group:
+                    group_faces[current_group] = group_faces.get(current_group, 0) + 1
+            elif line.startswith("o ") or line.startswith("g "):
+                current_group = line[2:].strip() or "unnamed"
+                if current_group not in groups:
+                    groups.append(current_group)
+    return {
+        "file": os.path.basename(path),
+        "vertex_count": vertices,
+        "face_count": faces,
+        "groups": groups,
+        "group_face_counts": group_faces,
+    }
+
+
+def main():
+    report = {"schema": "sahaab.reference-cad-audit.v1", "freecad_version": list(App.Version()), "fcstd": [], "obj": [], "errors": []}
+    for name in sorted(os.listdir(REFERENCE_DIR)):
+        if name.lower().endswith(".fcstd"):
+            path = os.path.join(REFERENCE_DIR, name)
+            try:
+                report["fcstd"].append(inspect_fcstd(path))
+            except Exception as exc:
+                report["errors"].append({"file": name, "error": str(exc), "traceback": traceback.format_exc()})
+    component_dir = os.environ.get("SAHAAB_COMPONENT_DIR", os.path.join(REFERENCE_DIR, "components"))
+    if os.path.isdir(component_dir):
+        for name in sorted(os.listdir(component_dir)):
+            if name.lower().endswith(".obj"):
+                try:
+                    report["obj"].append(inspect_obj(os.path.join(component_dir, name)))
+                except Exception as exc:
+                    report["errors"].append({"file": name, "error": str(exc)})
+    os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)
+    with open(REPORT_PATH, "w") as output:
+        json.dump(report, output, indent=2, sort_keys=True)
+    print("Sahaab reference CAD audit: %d FCStd files, %d OBJ meshes, %d errors" % (
+        len(report["fcstd"]), len(report["obj"]), len(report["errors"])
+    ))
+    if report["errors"]:
+        raise RuntimeError("One or more reference CAD files could not be inspected")
+
+
+main()

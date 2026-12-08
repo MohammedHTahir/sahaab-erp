@@ -1,0 +1,65 @@
+<style>
+  .sh-pdf { font-family: "Inter", Arial, sans-serif; color: #1c1917; font-size: 12px; }
+  .sh-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #141923; padding-bottom: 12px; margin-bottom: 18px; }
+  .sh-brand { font-size: 20px; font-weight: 800; letter-spacing: 0.04em; color: #141923; }
+  .sh-accent { color: #c58b4e; }
+  .sh-meta-grid { display: table; width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .sh-meta-row { display: table-row; }
+  .sh-meta-cell { display: table-cell; width: 25%; padding: 8px 10px; border: 1px solid #e2ddd3; background: #faf8f4; }
+  .sh-lbl { font-size: 10px; text-transform: uppercase; color: #64748b; font-weight: 600; }
+  .sh-val { font-size: 13px; font-weight: 700; color: #141923; margin-top: 2px; }
+  .sh-thumb { width: 100%; max-height: 280px; object-fit: contain; border: 1px solid #e2ddd3; border-radius: 8px; background: #f3f2ee; margin-bottom: 14px; }
+  .sh-foot { margin-top: 24px; padding-top: 10px; border-top: 1px solid #e2ddd3; font-size: 10px; color: #64748b; display: flex; justify-content: space-between; }
+</style>
+{% set rev = frappe.get_doc("Sahaab Design Revision", doc.active_revision) if doc.active_revision and frappe.db.exists("Sahaab Design Revision", doc.active_revision) else None %}
+<div class="sh-pdf">
+  <div class="sh-hdr">
+    <div>
+      <div class="sh-brand">SAHAAB <span class="sh-accent">STUDIO</span></div>
+      <div style="font-size:11px;color:#64748b">{{ _("Architectural 3D Design Proposal") }}</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:15px;font-weight:700">{{ doc.name }}</div>
+      <div style="font-size:11px;color:#64748b">{{ frappe.utils.formatdate(frappe.utils.nowdate()) }}</div>
+    </div>
+  </div>
+
+  <h2 style="margin:0 0 12px 0;font-size:18px;color:#141923">{{ doc.design_title }}</h2>
+
+  <div class="sh-meta-grid">
+    <div class="sh-meta-row">
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Client") }}</div><div class="sh-val">{{ doc.customer or "-" }}</div></div>
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Category") }}</div><div class="sh-val">{{ doc.design_category or "-" }}</div></div>
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Stage") }}</div><div class="sh-val">{{ doc.status or "-" }}</div></div>
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Est. Project Value") }}</div><div class="sh-val">{{ frappe.utils.fmt_money(doc.estimated_value or 0) }}</div></div>
+    </div>
+  </div>
+
+  {% if rev and rev.thumbnail_data %}
+    <img src="{{ rev.thumbnail_data }}" class="sh-thumb" alt="3D CAD Render" />
+  {% endif %}
+
+  {% if rev %}
+  <h4 style="margin:10px 0 8px 0;color:#141923">{{ _("Active 3D CAD Engineering Summary") }} — {{ rev.revision_label or rev.name }}</h4>
+  <div class="sh-meta-grid">
+    <div class="sh-meta-row">
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Overall Envelope") }}</div><div class="sh-val">{{ (rev.bbox_length_mm or 0)|round|int }} × {{ (rev.bbox_width_mm or 0)|round|int }} × {{ (rev.bbox_height_mm or 0)|round|int }} mm</div></div>
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Timber / Board") }}</div><div class="sh-val">{{ (rev.board_area_sqm or 0)|round(2) }} m²</div></div>
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Tempered Glass") }}</div><div class="sh-val">{{ (rev.glass_area_sqm or 0)|round(2) }} m²</div></div>
+      <div class="sh-meta-cell"><div class="sh-lbl">{{ _("Structural Metal") }}</div><div class="sh-val">{{ (rev.steel_length_m or 0)|round(2) }} m</div></div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if doc.notes %}
+  <div style="margin-top:12px;padding:12px;border:1px solid #e2ddd3;border-radius:8px;background:#ffffff">
+    <div class="sh-lbl" style="margin-bottom:4px">{{ _("Architectural Notes & Specifications") }}</div>
+    <div>{{ doc.notes }}</div>
+  </div>
+  {% endif %}
+
+  <div class="sh-foot">
+    <span>{{ doc.company or "Sahaab Interior Studio" }}</span>
+    <span>{{ _("Client Approval Signature") }}: _________________________</span>
+  </div>
+</div>

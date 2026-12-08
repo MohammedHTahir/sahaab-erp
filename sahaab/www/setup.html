@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Sahaab Studio Setup") }}</title>
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: #141923; color: #1c1917; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .card { width: 100%; max-width: 580px; background: #ffffff; border-radius: 18px; padding: 32px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .brand img { height: 34px; }
+    h1 { margin: 0 0 6px 0; font-size: 24px; color: #141923; }
+    p.sub { margin: 0 0 22px 0; font-size: 14px; color: #64748b; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d6d0c4; border-radius: 9px; font-size: 14px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .check { display: flex; align-items: center; gap: 8px; padding: 12px; background: #faf8f4; border: 1px solid #e5e0d6; border-radius: 10px; margin: 16px 0; font-size: 13px; }
+    .check input { width: auto; }
+    button { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #c58b4e; color: #111827; font-size: 15px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #d9a063; }
+    .err { color: #b91c1c; font-size: 13px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="/assets/sahaab/images/sahaab-mark.svg" alt="Sahaab" />
+      <strong style="font-size:18px;letter-spacing:.04em;color:#141923">SAHAAB STUDIO</strong>
+    </div>
+    <h1>{{ _("Configure Your Interior & 3D CAD Studio") }}</h1>
+    <p class="sub">{{ _("Set your studio identity, architectural units, and workspace language. Ready in 10 seconds.") }}</p>
+
+    <form id="sahaab-setup-form">
+      <div class="field">
+        <label>{{ _("Studio / Workshop Name") }}</label>
+        <input type="text" id="studio_name" required placeholder="e.g. Atelier Noor Staircases & Millwork" value="Sahaab Interior Studio" />
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>{{ _("Workspace Language (41 Languages)") }}</label>
+          <select id="language">
+            {% for l in languages %}
+              <option value="{{ l.code }}" {% if l.code == sf_lang %}selected{% endif %}>{{ l.native_name }} ({{ l.name }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label>{{ _("Default CAD Measurement Units") }}</label>
+          <select id="default_units">
+            <option value="mm" selected>{{ _("Millimeters (mm) — Architectural Standard") }}</option>
+            <option value="cm">{{ _("Centimeters (cm)") }}</option>
+            <option value="inch">{{ _("Inches (in)") }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>{{ _("Country") }}</label>
+          <input type="text" id="country" value="United Arab Emirates" />
+        </div>
+        <div class="field">
+          <label>{{ _("Primary Currency") }}</label>
+          <select id="currency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED</option>
+            <option value="SAR">SAR</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="load_sample_data" checked />
+        <span>{{ _("Load removable sample Villa Staircase, Walnut Table & Site Survey data so I can test the 3D CAD Studio right away") }}</span>
+      </label>
+
+      <button type="submit" id="submit-btn">{{ _("Launch Sahaab Studio →") }}</button>
+      <div class="err" id="setup-err"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("language").addEventListener("change", (e) => {
+      const code = e.target.value;
+      document.cookie = "preferred_language=" + encodeURIComponent(code) + "; path=/; max-age=31536000; SameSite=Lax";
+      window.location.href = "/setup?_lang=" + encodeURIComponent(code);
+    });
+
+    document.getElementById("sahaab-setup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submit-btn");
+      const err = document.getElementById("setup-err");
+      err.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "{{ _('Setting up your 3D Studio...') }}";
+      try {
+        const res = await fetch("/api/method/sahaab.api.setup_wizard.complete_studio_setup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Frappe-CSRF-Token": "{{ csrf_token or '' }}"
+          },
+          body: JSON.stringify({
+            studio_name: document.getElementById("studio_name").value,
+            country: document.getElementById("country").value,
+            currency: document.getElementById("currency").value,
+            default_units: document.getElementById("default_units").value,
+            language: document.getElementById("language").value,
+            load_sample_data: document.getElementById("load_sample_data").checked ? 1 : 0
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.exc) throw new Error(data._server_messages || data.exception || "Setup failed");
+        window.location.href = (data.message && data.message.redirect) || "/desk/sahaab/overview";
+      } catch (ex) {
+        err.textContent = ex.message || String(ex);
+        btn.disabled = false;
+        btn.textContent = "{{ _('Launch Sahaab Studio →') }}";
+      }
+    });
+  </script>
+</body>
+</html>

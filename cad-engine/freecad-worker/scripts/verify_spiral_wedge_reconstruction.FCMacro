@@ -1,0 +1,235 @@
+"""Read-only reconstruction check for polygonal radial spiral wedge treads.
+
+The source model uses a faceted radial-sector outline, not true circular edges.
+This macro derives the two radii, angular sweep, facet count and thickness from
+each source solid, rebuilds that profile as a native Part extrusion, and compares
+the result without modifying or saving the source document.
+"""
+from __future__ import print_function
+
+import json
+import math
+import os
+import traceback
+import sys
+
+sys.path.insert(0, os.environ.get('SAHAAB_ENGINE_DIR', '/opt/sahaab/engine'))
+from source_component_builders import build_wedge_shape
+
+import FreeCAD as App
+import Part
+
+SOURCE_PATH = os.environ.get("SAHAAB_SPIRAL_SOURCE", "/reference/Stair_Concept_Spiral.FCStd")
+REPORT_PATH = os.environ.get("SAHAAB_SPIRAL_REPORT", "/reports/spiral-wedge-reconstruction.json")
+TOLERANCE_MM = 0.03
+
+
+def distance_xy(a, b):
+    return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def ordered_sector_points(points, center):
+    entries = sorted(
+        (
+            math.degrees(math.atan2(point[1] - center[1], point[0] - center[0])) % 360.0,
+            point,
+        )
+        for point in points
+    )
+    gaps = []
+    for index, entry in enumerate(entries):
+        following = entries[(index + 1) % len(entries)][0]
+        if index == len(entries) - 1:
+            following += 360.0
+        gaps.append((following - entry[0], index))
+    _, gap_index = max(gaps)
+    start_index = (gap_index + 1) % len(entries)
+    return [entries[(start_index + offset) % len(entries)][1] for offset in range(len(entries))]
+
+
+def circle_center(points):
+    # Circumcentre from three well-separated outer-arc points, ordered across
+    # the short occupied sector so arcs crossing 0/180/360 degrees are stable.
+    points = ordered_sector_points(points, (0.0, 0.0))
+    a, b, c = points[0], points[len(points) // 2], points[-1]
+    determinant = 2.0 * (
+        a[0] * (b[1] - c[1]) +
+        b[0] * (c[1] - a[1]) +
+        c[0] * (a[1] - b[1])
+    )
+    if abs(determinant) < 1e-8:
+        raise RuntimeError("Outer profile points are degenerate; cannot infer spiral centre.")
+    aa = a[0] * a[0] + a[1] * a[1]
+    bb = b[0] * b[0] + b[1] * b[1]
+    cc = c[0] * c[0] + c[1] * c[1]
+    cx = (aa * (b[1] - c[1]) + bb * (c[1] - a[1]) + cc * (a[1] - b[1])) / determinant
+    cy = (aa * (c[0] - b[0]) + bb * (a[0] - c[0]) + cc * (b[0] - a[0])) / determinant
+    return (cx, cy)
+
+
+def unwrap_angles(points, center):
+    angles = sorted(
+        math.degrees(math.atan2(point[1] - center[1], point[0] - center[0])) % 360.0
+        for point in points
+    )
+    gaps = []
+    for index, angle in enumerate(angles):
+        following = angles[(index + 1) % len(angles)]
+        if index == len(angles) - 1:
+            following += 360.0
+        gaps.append((following - angle, index))
+    largest_gap, gap_index = max(gaps)
+    start = angles[(gap_index + 1) % len(angles)]
+    sweep = 360.0 - largest_gap
+    return start, sweep
+
+
+def derive_profile(shape):
+    if shape.isNull() or not shape.isValid() or len(shape.Solids) != 1:
+        raise RuntimeError("Wedge must be one valid solid.")
+    points = []
+    for vertex in shape.Vertexes:
+        point = vertex.Point
+        candidate = (float(point.x), float(point.y))
+        if not any(distance_xy(candidate, existing) < 0.005 for existing in points):
+            points.append(candidate)
+    if len(points) != 18:
+        raise RuntimeError("Expected 18 unique XY profile vertices; found %d." % len(points))
+
+    # The checked-in spiral reference is centred near the world origin. Use this
+    # only to separate its inner/outer radial point sets; then fit the centre.
+    radial_from_origin = sorted(points, key=lambda point: math.hypot(point[0], point[1]))
+    inner_points = radial_from_origin[:9]
+    outer_points = radial_from_origin[9:]
+    outer_points = ordered_sector_points(outer_points, (0.0, 0.0))
+    center = circle_center(outer_points)
+    inner_radius_values = [distance_xy(point, center) for point in inner_points]
+    outer_radius_values = [distance_xy(point, center) for point in outer_points]
+    inner_radius = sum(inner_radius_values) / len(inner_radius_values)
+    outer_radius = sum(outer_radius_values) / len(outer_radius_values)
+
+    inner_start, inner_sweep = unwrap_angles(inner_points, center)
+    outer_start, outer_sweep = unwrap_angles(outer_points, center)
+    start_angle = (inner_start + outer_start) / 2.0
+    sweep_angle = (inner_sweep + outer_sweep) / 2.0
+    if sweep_angle <= 0 or sweep_angle >= 90:
+        raise RuntimeError("Unexpected wedge angular sweep: %.4f degrees." % sweep_angle)
+
+    bounds = shape.BoundBox
+    return {
+        "center_x_mm": center[0],
+        "center_y_mm": center[1],
+        "inner_radius_mm": inner_radius,
+        "outer_radius_mm": outer_radius,
+        "start_angle_deg": start_angle,
+        "sweep_angle_deg": sweep_angle,
+        "segments_per_arc": 8,
+        "thickness_mm": float(bounds.ZLength),
+        "z_min_mm": float(bounds.ZMin),
+        "inner_radius_spread_mm": max(inner_radius_values) - min(inner_radius_values),
+        "outer_radius_spread_mm": max(outer_radius_values) - min(outer_radius_values),
+    }
+
+
+def build_wedge(profile):
+    return build_wedge_shape({
+        "component_id": "verification-wedge",
+        "center_mm": [profile["center_x_mm"], profile["center_y_mm"]],
+        "inner_radius_mm": profile["inner_radius_mm"],
+        "outer_radius_mm": profile["outer_radius_mm"],
+        "start_angle_deg": profile["start_angle_deg"],
+        "sweep_angle_deg": profile["sweep_angle_deg"],
+        "segments_per_arc": profile["segments_per_arc"],
+        "thickness_mm": profile["thickness_mm"],
+        "z_min_mm": profile["z_min_mm"],
+    })
+
+
+def compare(shape, rebuilt):
+    source_vertices = [vertex.Point for vertex in shape.Vertexes]
+    rebuilt_vertices = [vertex.Point for vertex in rebuilt.Vertexes]
+    errors = []
+    for point in rebuilt_vertices:
+        errors.append(min(
+            math.sqrt((point.x - source.x) ** 2 + (point.y - source.y) ** 2 + (point.z - source.z) ** 2)
+            for source in source_vertices
+        ))
+    source_box = shape.BoundBox
+    rebuilt_box = rebuilt.BoundBox
+    bounds_delta = max(
+        abs(float(source_box.XMin - rebuilt_box.XMin)),
+        abs(float(source_box.XMax - rebuilt_box.XMax)),
+        abs(float(source_box.YMin - rebuilt_box.YMin)),
+        abs(float(source_box.YMax - rebuilt_box.YMax)),
+        abs(float(source_box.ZMin - rebuilt_box.ZMin)),
+        abs(float(source_box.ZMax - rebuilt_box.ZMax)),
+    )
+    volume_delta = abs(float(shape.Volume) - float(rebuilt.Volume))
+    return {
+        "source_face_count": len(shape.Faces),
+        "rebuilt_face_count": len(rebuilt.Faces),
+        "source_edge_count": len(shape.Edges),
+        "rebuilt_edge_count": len(rebuilt.Edges),
+        "source_volume_mm3": round(float(shape.Volume), 4),
+        "rebuilt_volume_mm3": round(float(rebuilt.Volume), 4),
+        "volume_delta_mm3": round(volume_delta, 6),
+        "max_vertex_error_mm": round(max(errors) if errors else 0.0, 6),
+        "bounds_delta_mm": round(bounds_delta, 6),
+        "valid": bool(rebuilt.isValid()),
+        "solid_count": len(rebuilt.Solids),
+        "passed": (
+            rebuilt.isValid()
+            and len(rebuilt.Solids) == 1
+            and len(rebuilt.Faces) == len(shape.Faces)
+            and len(rebuilt.Edges) == len(shape.Edges)
+            and volume_delta <= max(1.0, float(shape.Volume) * 0.00001)
+            and (max(errors) if errors else 0.0) <= TOLERANCE_MM
+            and bounds_delta <= TOLERANCE_MM
+        ),
+    }
+
+
+def main():
+    if not os.path.isfile(SOURCE_PATH):
+        raise RuntimeError("Spiral source model not found: " + SOURCE_PATH)
+    doc = App.openDocument(SOURCE_PATH)
+    results = []
+    try:
+        for obj in doc.Objects:
+            label = (getattr(obj, "Label", "") + " " + getattr(obj, "Name", "")).lower()
+            if "wedge tread" not in label or not hasattr(obj, "Shape"):
+                continue
+            profile = derive_profile(obj.Shape)
+            rebuilt = build_wedge(profile)
+            result = compare(obj.Shape, rebuilt)
+            result.update({"component": obj.Label, "profile": {
+                key: round(value, 6) if isinstance(value, float) else value
+                for key, value in profile.items()
+            }})
+            results.append(result)
+        if len(results) != 18:
+            raise RuntimeError("Expected 18 spiral wedge treads; found %d." % len(results))
+        failures = [item for item in results if not item["passed"]]
+        report = {
+            "schema": "sahaab.spiral-wedge-profile-check.v1",
+            "source": os.path.basename(SOURCE_PATH),
+            "component_count": len(results),
+            "passed_count": len(results) - len(failures),
+            "failed_count": len(failures),
+            "components": results,
+        }
+        os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)
+        with open(REPORT_PATH, "w") as stream:
+            json.dump(report, stream, indent=2, sort_keys=True)
+        print("Sahaab spiral wedge reconstruction: %d/%d passed" % (report["passed_count"], report["component_count"]))
+        if failures:
+            raise RuntimeError("One or more wedge profiles did not round-trip within tolerance.")
+    finally:
+        App.closeDocument(doc.Name)
+
+
+try:
+    main()
+except Exception as exc:
+    print("SAHAAB_SPIRAL_PROFILE_ERROR=" + json.dumps({"error": str(exc), "traceback": traceback.format_exc()}))
+    raise

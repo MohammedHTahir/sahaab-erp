@@ -1,0 +1,145 @@
+{
+  "actions": [],
+  "autoname": "field:client_name",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "customer",
+    "client_name",
+    "client_type",
+    "territory",
+    "col_1",
+    "lead_designer_contact",
+    "contact_email",
+    "contact_phone",
+    "sec_pref",
+    "preferred_units",
+    "preferred_style",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "client_name",
+      "label": "Client / Studio Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "client_type",
+      "label": "Client Type",
+      "fieldtype": "Select",
+      "options": "Private Homeowner\nArchitecture Studio\nInterior Design Firm\nReal Estate Developer\nCommercial Fit-Out Contractor\nHospitality & Retail",
+      "default": "Interior Design Firm",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "territory",
+      "label": "Territory",
+      "fieldtype": "Link",
+      "options": "Territory"
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "lead_designer_contact",
+      "label": "Primary Contact",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "contact_email",
+      "label": "Contact Email",
+      "fieldtype": "Data",
+      "options": "Email"
+    },
+    {
+      "fieldname": "contact_phone",
+      "label": "Contact Phone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "sec_pref",
+      "label": "Studio Preferences",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "preferred_units",
+      "label": "Preferred CAD Units",
+      "fieldtype": "Select",
+      "options": "mm\ncm\nin",
+      "default": "mm"
+    },
+    {
+      "fieldname": "preferred_style",
+      "label": "Architectural Style",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Interior Client Profile",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "client_name",
+  "search_fields": "customer,client_type,contact_email"
+}

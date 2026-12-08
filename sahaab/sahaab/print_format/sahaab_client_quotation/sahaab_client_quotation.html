@@ -1,0 +1,51 @@
+<style>
+  .sh-q { font-family: "Inter", Arial, sans-serif; color: #1c1917; font-size: 12px; }
+  .sh-q-hdr { display: flex; justify-content: space-between; border-bottom: 2px solid #141923; padding-bottom: 12px; margin-bottom: 16px; }
+  .sh-q table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .sh-q th { background: #141923; color: #ffffff; padding: 8px; text-align: left; font-size: 11px; }
+  .sh-q td { padding: 8px; border-bottom: 1px solid #e2ddd3; vertical-align: top; }
+  .sh-tot { margin-top: 16px; margin-left: auto; width: 280px; border: 1px solid #d6d0c4; border-radius: 8px; padding: 10px 14px; background: #faf8f4; }
+</style>
+<div class="sh-q">
+  <div class="sh-q-hdr">
+    <div>
+      <div style="font-size:20px;font-weight:800;color:#141923">SAHAAB <span style="color:#c58b4e">{{ _("QUOTATION") }}</span></div>
+      <div style="font-size:11px;color:#64748b">{{ doc.company }}</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:15px;font-weight:700">{{ doc.name }}</div>
+      <div style="font-size:11px;color:#64748b">{{ _("Date") }}: {{ frappe.utils.formatdate(doc.transaction_date) }}</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:14px">
+    <b>{{ _("Prepared For") }}:</b> {{ doc.customer_name or doc.party_name }}
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>{{ _("Item & Architectural Specification") }}</th>
+        <th style="text-align:right">{{ _("Qty") }}</th>
+        <th style="text-align:right">{{ _("Rate") }}</th>
+        <th style="text-align:right">{{ _("Amount") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in doc.items %}
+      <tr>
+        <td><b>{{ item.item_name }}</b><div style="font-size:11px;color:#475569;margin-top:3px">{{ item.description }}</div></td>
+        <td style="text-align:right">{{ item.qty }} {{ item.uom }}</td>
+        <td style="text-align:right">{{ frappe.utils.fmt_money(item.rate, currency=doc.currency) }}</td>
+        <td style="text-align:right"><b>{{ frappe.utils.fmt_money(item.amount, currency=doc.currency) }}</b></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="sh-tot">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>{{ _("Net Total") }}</span><span>{{ frappe.utils.fmt_money(doc.net_total, currency=doc.currency) }}</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>{{ _("Taxes") }}</span><span>{{ frappe.utils.fmt_money(doc.total_taxes_and_charges or 0, currency=doc.currency) }}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;border-top:1px solid #d6d0c4;padding-top:6px"><span>{{ _("Grand Total") }}</span><span>{{ frappe.utils.fmt_money(doc.grand_total, currency=doc.currency) }}</span></div>
+  </div>
+</div>

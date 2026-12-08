@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Pricing — Sahaab 3D CAD & Interior Studio ERP") }}</title>
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+</head>
+<body class="sh-web">
+  {% include "sahaab/templates/includes/marketing_nav.html" %}
+  <section class="sh-section">
+    <div class="sh-container">
+      <div class="sh-sec-head">
+        <h2>{{ _("Simple, Studio-Friendly Pricing") }}</h2>
+        <p>{{ _("Every plan includes an isolated cloud database, browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, and a 14-day free trial.") }}</p>
+      </div>
+      <div class="sh-grid-3">
+        <div class="sh-price-card">
+          <div>
+            <h3>{{ _("Starter Studio") }}</h3>
+            <p style="color:var(--sh-muted);font-size:14px">{{ _("For boutique interior studios & independent furniture designers.") }}</p>
+            <div class="sh-price-num">$49<span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <ul class="sh-price-list">
+              <li>{{ _("Up to 5 Studio Users & 25 Active Projects") }}</li>
+              <li>{{ _("Browser 3D CAD Studio (.DXF, .OBJ, .STL, .GLB)") }}</li>
+              <li>{{ _("Parametric Staircases, Tables, Wardrobes & Slats") }}</li>
+              <li>{{ _("1-Click Workshop Cutlists, BOMs & Quotations") }}</li>
+              <li>{{ _("41 Languages + Full Arabic/Persian RTL") }}</li>
+            </ul>
+          </div>
+          <a href="/start-trial?plan=starter" class="sh-btn sh-btn-dark" style="width:100%">{{ _("Start Free Trial") }}</a>
+        </div>
+
+        <div class="sh-price-card featured">
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#b47b44;margin-bottom:6px">{{ _("Most Popular") }}</div>
+            <h3>{{ _("Design Workshop") }}</h3>
+            <p style="color:var(--sh-muted);font-size:14px">{{ _("For bespoke staircase makers, joinery factories & fit-out firms.") }}</p>
+            <div class="sh-price-num">$129<span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <ul class="sh-price-list">
+              <li>{{ _("Up to 20 Users & 250 Active Design Projects") }}</li>
+              <li>{{ _("CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd Engine") }}</li>
+              <li>{{ _("Workshop Work Orders, Stock, Purchasing & Approvals") }}</li>
+              <li>{{ _("Site Surveys, Installations, QA Handover & Snags") }}</li>
+              <li>{{ _("Expo iOS & Android Field Mobile App") }}</li>
+            </ul>
+          </div>
+          <a href="/start-trial?plan=workshop" class="sh-btn sh-btn-primary" style="width:100%">{{ _("Start Free Trial →") }}</a>
+        </div>
+
+        <div class="sh-price-card">
+          <div>
+            <h3>{{ _("Enterprise Atelier") }}</h3>
+            <p style="color:var(--sh-muted);font-size:14px">{{ _("For multi-showroom architectural groups & large manufacturing plants.") }}</p>
+            <div class="sh-price-num">$299<span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <ul class="sh-price-list">
+              <li>{{ _("Up to 100 Users & 2,000 Design Projects") }}</li>
+              <li>{{ _("Sahaab Flow AI Copilot (20 Audited Studio Tools)") }}</li>
+              <li>{{ _("Multi-Showroom Accounting & Bank Reconciliation") }}</li>
+              <li>{{ _("Dedicated Precision CAD Worker & Priority SLA") }}</li>
+              <li>{{ _("Custom Branded PDF Proposals & Handover Certificates") }}</li>
+            </ul>
+          </div>
+          <a href="/start-trial?plan=atelier" class="sh-btn sh-btn-dark" style="width:100%">{{ _("Start Free Trial") }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% include "sahaab/templates/includes/marketing_footer.html" %}
+</body>
+</html>

@@ -1,0 +1,160 @@
+{
+  "actions": [],
+  "autoname": "SHCAD-.####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "asset_name",
+    "asset_role",
+    "source_format",
+    "source_units",
+    "col_1",
+    "item",
+    "source_file",
+    "triangle_count",
+    "sec_meta",
+    "dim_x_mm",
+    "dim_y_mm",
+    "dim_z_mm",
+    "preview_mesh_json",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "asset_name",
+      "label": "Asset Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "asset_role",
+      "label": "Component Role",
+      "fieldtype": "Select",
+      "options": "Tread\nStringer\nSteel Support\nGlass Panel\nHandrail\nCabinet Module\nTable Component\nSeating / Furniture\nHardware & Fitting\nArchitectural Element\nImported AutoCAD Drawing",
+      "default": "Imported AutoCAD Drawing",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "source_format",
+      "label": "CAD Format",
+      "fieldtype": "Select",
+      "options": "DXF\nDWG\nSTEP\nIGES\nFCStd\nOBJ\nSTL\nGLB\nGLTF",
+      "default": "DXF",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "source_units",
+      "label": "Source Units",
+      "fieldtype": "Select",
+      "options": "mm\ncm\nm\nin",
+      "default": "mm"
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "item",
+      "label": "Linked ERPNext Item",
+      "fieldtype": "Link",
+      "options": "Item"
+    },
+    {
+      "fieldname": "source_file",
+      "label": "CAD Source File",
+      "fieldtype": "Attach"
+    },
+    {
+      "fieldname": "triangle_count",
+      "label": "Triangles",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "sec_meta",
+      "label": "Dimensions & Mesh Cache",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "dim_x_mm",
+      "label": "Size X (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "dim_y_mm",
+      "label": "Size Y (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "dim_z_mm",
+      "label": "Size Z (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "preview_mesh_json",
+      "label": "Cached Preview Mesh JSON",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "CAD Model Asset",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "asset_name",
+  "search_fields": "asset_role,source_format,item"
+}

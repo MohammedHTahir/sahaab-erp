@@ -1,0 +1,3933 @@
+# Serbian translations for Sahaab.
+# Copyright (C) 2026 Bekheet LLC
+# This file is distributed under the same license as the Sahaab project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Sahaab VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-09 00:52+0341\n"
+"PO-Revision-Date: 2026-12-09 00:52+0341\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: sr\n"
+"Language-Team: sr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:23
+msgid "+ Import CSV Statement"
+msgstr "+ Увези CSV извод"
+
+#: sahaab/www/index.html:78
+msgid "1-Click Cutlist → BOM → Quotation"
+msgstr "Кројна листа → BOM → Понуда у 1 клик"
+
+#: sahaab/www/pricing.html:29
+msgid "1-Click Workshop Cutlists, BOMs & Quotations"
+msgstr "Радионичке кројне листе, BOM листе и понуде у 1 клик"
+
+#: sahaab/www/terms.html:16
+msgid "1. Your Intellectual Property & CAD Files"
+msgstr "1. Ваша интелектуална својина и CAD датотеке"
+
+#: sahaab/templates/includes/marketing_footer.html:18 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "14-Day Free Trial"
+msgstr "14-дневни бесплатни пробни период"
+
+#: sahaab/www/start-trial.html:17
+msgid "14-day free trial with full Browser 3D CAD Studio & ERP. No credit card required."
+msgstr "14-дневни бесплатни пробни период са пуним 3D CAD студиом у прегледачу и ERP-ом. Кредитна картица није потребна."
+
+#: sahaab/www/terms.html:18
+msgid "2. Engineering Disclaimer"
+msgstr "2. Инжењерско одрицање одговорности"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:685
+msgid "2D AutoCAD .DXF Extrusion Height (mm)"
+msgstr "Висина екструзије 2D AutoCAD .DXF (mm)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:419
+msgid "2D DXF polylines extrude cleanly into editable 3D millwork solids"
+msgstr "2D DXF полилиније се чисто екструдују у 3D тела столарије спремна за уређивање"
+
+#: sahaab/www/terms.html:20
+msgid "3. Subscriptions & Cancellation"
+msgstr "3. Претплате и отказивање"
+
+#: sahaab/api/dashboard.py:39
+msgid "3D CAD Revisions"
+msgstr "3D CAD ревизије"
+
+#. Label of the sec_json (Section Break) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:140
+msgid "3D CAD Scene & Parametric Spec"
+msgstr "3D CAD сцена и параметарска спецификација"
+
+#. Label of a shortcut in the Sahaab Studio Workspace
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:6 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:34
+#: sahaab/templates/includes/marketing_nav.html:8 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
+#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
+#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "3D CAD Studio"
+msgstr "3D CAD студио"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:347
+msgid "3D Distance Ruler (M)"
+msgstr "3D лењир за растојање (M)"
+
+#. Label of the part_count (Int) field in DocType 'Sahaab Design Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:68
+msgid "3D Part Count"
+msgstr "Број 3D делова"
+
+#. Label of the thumbnail_data (Long Text) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:135
+msgid "3D Preview Thumbnail"
+msgstr "Сличица 3D прегледа"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:320
+msgid "3D Print / CNC .STL"
+msgstr "3D штампа / CNC .STL"
+
+#. Label of the scene_json (Long Text) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:151
+msgid "3D Scene JSON"
+msgstr "JSON 3D сцене"
+
+#. Label of the sec_pbr (Section Break) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:87
+msgid "3D Viewport PBR Swatch"
+msgstr "PBR узорак у 3D приказу"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:319
+msgid "3D Web Model .GLB"
+msgstr "3D веб модел .GLB"
+
+#: sahaab/templates/includes/marketing_nav.html:10 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
+#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
+#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "41 Languages"
+msgstr "41 језик"
+
+#: sahaab/templates/includes/marketing_footer.html:22 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "41 Languages & RTL"
+msgstr "41 језик и RTL"
+
+#: sahaab/www/index.html:35
+msgid "41 Languages + Arabic & Persian RTL"
+msgstr "41 језик + арапски и персијски RTL"
+
+#: sahaab/www/pricing.html:30
+msgid "41 Languages + Full Arabic/Persian RTL"
+msgstr "41 језик + пуна арапска/персијска RTL подршка"
+
+#: sahaab/www/index.html:131
+msgid "41 Languages · Full RTL Support"
+msgstr "41 језик · Пуна RTL подршка"
+
+#. Header text in the Sahaab Studio Workspace
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json
+msgid "<span class=\"h4\"><b>Sahaab Studio — Interior Design, 3D CAD &amp; Fabrication</b></span>"
+msgstr "<span class=\"h4\"><b>Sahaab Studio — Дизајн ентеријера, 3D CAD и израда</b></span>"
+
+#: sahaab/public/js/sahaab-forms.js:47
+msgid "Actions"
+msgstr "Радње"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Flow Conversation'
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:33
+msgid "Active"
+msgstr "Активан"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:43
+msgid "Active 3D CAD Engineering Summary"
+msgstr "Резиме активног 3D CAD инжењеринга"
+
+#: sahaab/api/dashboard.py:33
+msgid "Active Design Projects"
+msgstr "Активни пројекти дизајна"
+
+#. Label of the active_revision (Link) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:90
+msgid "Active Revision"
+msgstr "Активна ревизија"
+
+#: sahaab/api/dashboard.py:81
+msgid "Active Work Orders"
+msgstr "Активни радни налози"
+
+#: sahaab/sahaab/page/subscription_billing/subscription_billing.js:30
+msgid "Active Workspace Plan"
+msgstr "Активан план радног простора"
+
+#: sahaab/sahaab/doctype/site_installation/site_installation.py:12
+#, python-brace-format
+msgid "All required installation QA checklist items must Pass before handover: {0}"
+msgstr "Све обавезне ставке QA контролне листе за монтажу морају проћи пре примопредаје: {0}"
+
+#: sahaab/templates/includes/marketing_footer.html:34 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "All rights reserved."
+msgstr "Сва права задржана."
+
+#: sahaab/www/privacy.html:19
+msgid "All traffic is encrypted via TLS. For data export or deletion requests, contact privacy@sahaab.app."
+msgstr "Сав саобраћај је шифрован путем TLS-а. За захтеве за извоз или брисање података контактирајте privacy@sahaab.app."
+
+#. Label of the amount (Currency) field in DocType 'Cutlist Line Item'
+#. Label of the amount (Currency) field in DocType 'Sahaab Approval Request'
+#. Label of the amount (Currency) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:94
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:40
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:48
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:35
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:31
+msgid "Amount"
+msgstr "Износ"
+
+#. Label of the approval_rule (Link) field in DocType 'Sahaab Approval Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:34
+msgid "Approval Rule"
+msgstr "Правило одобрења"
+
+#. Label of the approval_sla_hours (Int) field in DocType 'Sahaab Approval
+#. Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:49
+msgid "Approval SLA (Hours)"
+msgstr "SLA одобрења (сати)"
+
+#. Label of the status (Select) field in DocType 'Sahaab Design Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:56
+msgid "Approval Status"
+msgstr "Статус одобрења"
+
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
+msgid "Approved"
+msgstr "Одобрено"
+
+#. Label of the approved_by_client (Data) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:125
+msgid "Approved By Client"
+msgstr "Одобрио клијент"
+
+#. Label of the approved_on (Datetime) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:130
+msgid "Approved On"
+msgstr "Одобрено дана"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:66
+msgid "Approved for Design"
+msgstr "Одобрено за дизајн"
+
+#. Label of the approver_role (Link) field in DocType 'Sahaab Approval Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:41
+msgid "Approver Role"
+msgstr "Улога одобраваоца"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:19
+msgid "Architectural 3D Design Proposal"
+msgstr "Архитектонски предлог 3D дизајна"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Architectural Element"
+msgstr "Архитектонски елемент"
+
+#. Option for the 'Design Category' (Select) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
+msgid "Architectural Millwork"
+msgstr "Архитектонска столарија"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:56
+msgid "Architectural Notes & Specifications"
+msgstr "Архитектонске напомене и спецификације"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:376
+msgid "Architectural Preset"
+msgstr "Архитектонски шаблон"
+
+#. Label of the preferred_style (Data) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:85
+msgid "Architectural Style"
+msgstr "Архитектонски стил"
+
+#. Option for the 'Client Type' (Select) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
+msgid "Architecture Studio"
+msgstr "Архитектонски студио"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Flow Conversation'
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:33
+msgid "Archived"
+msgstr "Архивирано"
+
+#. Label of the area_sqm (Float) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:71
+msgid "Area (m2)"
+msgstr "Површина (m2)"
+
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:32
+msgid "Area m²"
+msgstr "Површина m²"
+
+#. Label of the args_json (Code) field in DocType 'Sahaab Flow Tool Audit'
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:45
+msgid "Arguments JSON"
+msgstr "JSON аргументи"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:582
+#, python-brace-format
+msgid "Assembly Collision Check ({0} overlaps)"
+msgstr "Провера колизије склопа ({0} преклапања)"
+
+#. Label of the asset_name (Data) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:26 sahaab/sahaab/page/cad_studio/cad_studio.js:1140
+msgid "Asset Name"
+msgstr "Назив имовине"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1144
+msgid "Asset Role"
+msgstr "Улога ресурса"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:372
+msgid "Assets"
+msgstr "Имовина"
+
+#. Label of the assigned_to (Link) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:66
+msgid "Assigned To"
+msgstr "Додељено"
+
+#. Option for the 'Role' (Select) field in DocType 'Sahaab Flow Message'
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:25
+msgid "Assistant"
+msgstr "Асистент"
+
+#. Label of the attempts (Int) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:64
+msgid "Attempts"
+msgstr "Покушаји"
+
+#: sahaab/api/banking.py:16 sahaab/api/banking.py:46 sahaab/api/banking.py:87 sahaab/api/billing.py:60
+#: sahaab/api/billing.py:88 sahaab/api/cad_studio.py:18 sahaab/api/dashboard.py:28 sahaab/api/data_import.py:44
+#: sahaab/api/data_import.py:62 sahaab/api/setup_wizard.py:16 sahaab/api/setup_wizard.py:43 sahaab/flow/agents.py:23
+#: sahaab/flow/tools.py:29
+msgid "Authentication required"
+msgstr "Потребна је аутентификација"
+
+#. Label of the enable_auto_bom_sync (Check) field in DocType 'Sahaab Settings'
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:36
+msgid "Auto-Sync Cutlist to ERPNext BOM"
+msgstr "Аутоматски синхронизуј кројну листу са ERPNext BOM"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:318
+msgid "AutoCAD .DXF (2D/3D)"
+msgstr "AutoCAD .DXF (2D/3D)"
+
+#: sahaab/www/index.html:33
+msgid "AutoCAD .DXF / .DWG & .STEP / .FCStd"
+msgstr "AutoCAD .DXF / .DWG и .STEP / .FCStd"
+
+#: sahaab/www/index.html:68
+msgid "AutoCAD .DXF / .DWG & .STEP Import"
+msgstr "Увоз AutoCAD .DXF / .DWG и .STEP"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:53
+msgid "Awaiting Client Sign-Off"
+msgstr "Чека потпис клијента"
+
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/public/js/sahaab-forms.js:41 sahaab/sahaab/page/cad_studio/cad_studio.js:1129
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:19
+msgid "BOM"
+msgstr "Саставница"
+
+#: sahaab/www/checkout.html:22
+msgid "Back"
+msgstr "Назад"
+
+#. Label of the bank_account (Link) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:28
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:68
+msgid "Bank Account"
+msgstr "Текући рачун"
+
+#. Label of the bank_statement (Link) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:21
+msgid "Bank Statement"
+msgstr "Банковни извод"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:4
+msgid "Bank Statement Reconciliation"
+msgstr "Усаглашавање банковног извода"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:28
+msgid "Bank Statement Transactions"
+msgstr "Трансакције банковног извода"
+
+#. Label of the bank_transaction (Link) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:74
+msgid "Bank Transaction"
+msgstr "Банкарска трансакција"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:75
+msgid "Bank statement imported"
+msgstr "Банковни извод је увезен"
+
+#: sahaab/www/privacy.html:15
+msgid ""
+"Bekheet LLC respects your studio's confidentiality. Every Sahaab workspace runs with an isolated database and tenant "
+"storage directory."
+msgstr ""
+"Bekheet LLC поштује поверљивост вашег студија. Сваки Sahaab радни простор ради са изолованом базом података и "
+"засебним директоријумом за складиштење."
+
+#. Option for the 'Design Category' (Select) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
+msgid "Bespoke Furniture"
+msgstr "Намештај по мери"
+
+#. Option for the 'Wall / Slab Structure' (Select) field in DocType 'Site
+#. Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:116
+msgid "Blockwork / Masonry"
+msgstr "Зидање блоковима / Зидарски радови"
+
+#: sahaab/api/cad_studio.py:142
+#, python-brace-format
+msgid "Blondel 2R+G = {0} mm (recommended 600–650 mm)."
+msgstr "Blondel 2R+G = {0} mm (препоручено 600–650 mm)."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:793
+msgid "Blondel Stair Engineering"
+msgstr "Blondel прорачун степеница"
+
+#: sahaab/sahaab/page/overview/overview.js:22
+msgid "Board m², linear metal, glass takeoffs synced to ERPNext BOM & Quotations"
+msgstr "Спецификације плоча (m²), линеарног метала и стакла синхронизоване са ERPNext BOM и понудама"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:310
+msgid "Box"
+msgstr "Кутија"
+
+#: sahaab/www/index.html:20
+msgid "Browser 3D CAD + Full Interior & Workshop ERP · 41 Languages"
+msgstr "3D CAD у прегледачу + комплетан ERP за ентеријер и радионицу · 41 језик"
+
+#: sahaab/sahaab/page/overview/overview.js:19 sahaab/templates/includes/marketing_footer.html:15
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33 sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Browser 3D CAD Studio"
+msgstr "3D CAD студио у прегледачу"
+
+#: sahaab/www/pricing.html:27
+msgid "Browser 3D CAD Studio (.DXF, .OBJ, .STL, .GLB)"
+msgstr "3D CAD студио у прегледачу (.DXF, .OBJ, .STL, .GLB)"
+
+#. Option for the 'CAD Engine' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
+msgid "Browser Three.js"
+msgstr "Three.js у прегледачу"
+
+#: sahaab/templates/includes/marketing_footer.html:10 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid ""
+"Browser-based 3D CAD & Complete ERP for interior design studios, bespoke staircase makers, custom furniture "
+"workshops, and architectural millwork teams."
+msgstr ""
+"3D CAD у прегледачу и комплетан ERP за студије за дизајн ентеријера, произвођаче степеница по мери, радионице "
+"намештаја по мери и тимове за архитектонску столарију."
+
+#: sahaab/www/index.html:89
+msgid "Built for Every Stage from Laser Survey to Site Handover"
+msgstr "Направљен за сваку фазу, од ласерског снимања до примопредаје на терену"
+
+#. Label of the engine (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:48
+msgid "CAD Engine"
+msgstr "CAD механизам"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:247
+msgid "CAD Engine Error"
+msgstr "Грешка CAD механизма"
+
+#: sahaab/api/cad_studio.py:485
+#, python-brace-format
+msgid "CAD Engine conversion failed: {0}"
+msgstr "Конверзија у CAD механизму није успела: {0}"
+
+#. Label of the source_format (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:41
+msgid "CAD Format"
+msgstr "CAD формат"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:715
+msgid "CAD Import Error"
+msgstr "Грешка при увозу CAD-а"
+
+#. Label of the cad_job (Link) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:19
+msgid "CAD Job"
+msgstr "CAD задатак"
+
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:115
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:15
+msgid "CAD Model Asset"
+msgstr "Ресурс CAD модела"
+
+#. Label of a shortcut in the Sahaab Studio Workspace
+#: sahaab/api/dashboard.py:45 sahaab/sahaab/page/overview/overview.js:21
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:37
+msgid "CAD Model Library"
+msgstr "Библиотека CAD модела"
+
+#. Label of the source_file (Attach) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:66
+msgid "CAD Source File"
+msgstr "Изворна CAD датотека"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:69
+msgid "CSV Content"
+msgstr "CSV садржај"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Cabinet Module"
+msgstr "Модул ормарића"
+
+#. Label of the preview_mesh_json (Long Text) field in DocType 'CAD Model
+#. Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:100
+msgid "Cached Preview Mesh JSON"
+msgstr "Кеширани JSON мреже за преглед"
+
+#: sahaab/www/pricing.html:44
+msgid "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd Engine"
+msgstr "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd механизам"
+
+#. Option for the 'CAD Engine' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
+msgid "CadQuery / OCCT"
+msgstr "CadQuery / OCCT"
+
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
+#. Option for the 'Match Status' (Select) field in DocType 'Sahaab Bank
+#. Statement Transaction'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:62
+msgid "Cancelled"
+msgstr "Отказано"
+
+#: sahaab/www/index.html:96
+msgid ""
+"Capture floor-to-floor heights, slab thicknesses, opening dimensions, and site photos on mobile so CAD designers "
+"start from verified millimeter tolerances."
+msgstr ""
+"Снимите спратне висине, дебљине плоча, димензије отвора и фотографије са терена на мобилном уређају како би CAD "
+"дизајнери почели од проверених милиметарских толеранција."
+
+#. Label of the category (Select) field in DocType 'Material Finish Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:41
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:32
+msgid "Category"
+msgstr "Категорија"
+
+#: sahaab/www/setup.html:54
+msgid "Centimeters (cm)"
+msgstr "Центиметри (cm)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:348
+msgid "Check Collisions"
+msgstr "Провери колизије"
+
+#. Label of the checklist_items (Table) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:97
+msgid "Checklist Items"
+msgstr "Ставке контролне листе"
+
+#: sahaab/www/checkout.html:6
+msgid "Checkout — Sahaab Studio"
+msgstr "Плаћање — Sahaab Studio"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:689
+msgid "Choose CAD File"
+msgstr "Изаберите CAD датотеку"
+
+#: sahaab/api/cad_studio.py:144
+#, python-brace-format
+msgid "Clear width {0} mm is narrow; minimum 900 mm recommended for residential stairs."
+msgstr "Светла ширина {0} mm је уска; препоручује се минимум 900 mm за стамбене степенице."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:451
+msgid "Click any part in the 3D viewport or Parts Tree to inspect materials, position, rotation, and scale."
+msgstr "Кликните на било који део у 3D приказу или стаблу делова да бисте проверили материјале, положај, ротацију и размеру."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:995
+msgid "Click first 3D surface point..."
+msgstr "Кликните на прву тачку 3D површине..."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:996
+msgid "Click second 3D surface point..."
+msgstr "Кликните на другу тачку 3D површине..."
+
+#: sahaab/templates/emails/password_reset.html:8
+msgid "Click the button below to choose a new password for your studio account."
+msgstr "Кликните на дугме испод да бисте изабрали нову лозинку за налог вашег студија."
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:31
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:22
+msgid "Client"
+msgstr "Клијент"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1036
+msgid "Client / Customer (optional)"
+msgstr "Клијент / Купац (опционо)"
+
+#. Label of the client_name (Data) field in DocType 'Interior Client Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:32
+msgid "Client / Studio Name"
+msgstr "Назив клијента / студија"
+
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:47
+msgid "Client Acceptance & Handover Sign-Off"
+msgstr "Пријем од стране клијента и потпис примопредаје"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:63
+msgid "Client Approval Signature"
+msgstr "Потпис клијента за одобрење"
+
+#. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:58
+msgid "Client Approved"
+msgstr "Клијент одобрио"
+
+#. Label of the sec_sign (Section Break) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:103
+msgid "Client Handover Sign-Off"
+msgstr "Потпис клијента за примопредају"
+
+#. Label of the client_signoff_name (Data) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:108
+msgid "Client Representative Name"
+msgstr "Име представника клијента"
+
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+msgid "Client Review"
+msgstr "Преглед клијента"
+
+#. Label of the client_type (Select) field in DocType 'Interior Client Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:39
+msgid "Client Type"
+msgstr "Тип клијента"
+
+#. Label of a Card Break in the Sahaab Studio Workspace
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:23
+msgid "Clients & Site Execution"
+msgstr "Клијенти и извођење на терену"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56
+msgid "Closed"
+msgstr "Затворено"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:311
+msgid "Column"
+msgstr "Колона"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:21
+msgid "Columns: date, description, reference, amount (positive = deposit, negative = withdrawal)"
+msgstr "Колоне: date, description, reference, amount (позитивно = уплата, негативно = исплата)"
+
+#. Label of the sec_comm (Section Break) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:96
+msgid "Commercial & Production Links"
+msgstr "Комерцијалне и производне везе"
+
+#. Option for the 'Client Type' (Select) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
+msgid "Commercial Fit-Out Contractor"
+msgstr "Извођач комерцијалног опремања ентеријера"
+
+#. Label of the company (Link) field in DocType 'Interior Design Project'
+#. Label of the company (Link) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:62
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:36
+msgid "Company"
+msgstr "Компанија"
+
+#. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:42
+msgid "Completed"
+msgstr "Завршено"
+
+#. Label of the completed_on (Datetime) field in DocType 'Sahaab CAD Job'
+#. Label of the completed_on (Date) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:70
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:75
+msgid "Completed On"
+msgstr "Завршено на"
+
+#. Label of the asset_role (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:33 sahaab/sahaab/page/cad_studio/cad_studio.js:871
+msgid "Component Role"
+msgstr "Улога компоненте"
+
+#. Option for the 'Job Type' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:33
+msgid "Compose Assembly"
+msgstr "Састави склоп"
+
+#. Label of the cutlist_json (Code) field in DocType 'Sahaab Design Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:156
+msgid "Computed Cutlist JSON"
+msgstr "Израчунати JSON кројне листе"
+
+#: sahaab/www/setup.html:33
+msgid "Configure Your Interior & 3D CAD Studio"
+msgstr "Конфигуришите ваш студио за ентеријер и 3D CAD"
+
+#: sahaab/api/cad_studio.py:332
+msgid "Configure a default Company before generating ERPNext BOMs or Quotations."
+msgstr "Подесите подразумевану компанију пре генерисања ERPNext BOM или понуда."
+
+#: sahaab/templates/includes/marketing_nav.html:12 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
+#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
+#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Contact"
+msgstr "Контакт"
+
+#. Label of the contact_email (Data) field in DocType 'Interior Client Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:62
+msgid "Contact Email"
+msgstr "Контакт имејл"
+
+#. Label of the contact_phone (Data) field in DocType 'Interior Client Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:68
+msgid "Contact Phone"
+msgstr "Контакт телефон"
+
+#: sahaab/templates/includes/marketing_footer.html:23 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Contact Sales"
+msgstr "Контактирајте продају"
+
+#: sahaab/www/contact.html:6
+msgid "Contact Sales & Studio Engineering — Sahaab"
+msgstr "Контактирајте продају и инжењеринг студија — Sahaab"
+
+#. Label of the content (Long Text) field in DocType 'Sahaab Flow Message'
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:31
+msgid "Content"
+msgstr "Садржај"
+
+#: sahaab/www/checkout.html:21
+msgid "Continue to Billing"
+msgstr "Настави на наплату"
+
+#. Label of the conversation (Link) field in DocType 'Sahaab Flow Message'
+#. Label of the conversation (Link) field in DocType 'Sahaab Flow Tool Audit'
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:15
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:17
+msgid "Conversation"
+msgstr "Разговор"
+
+#: sahaab/sahaab/page/overview/overview.js:50
+msgid "Core studio workflows"
+msgstr "Основни токови рада студија"
+
+#. Label of the corrective_action (Text) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:98
+msgid "Corrective Action"
+msgstr "Корективна радња"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:442
+msgid "Cost"
+msgstr "Трошак"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:249
+#, python-brace-format
+msgid "Could not load Three.js CAD engine bundle: {0}"
+msgstr "Није могуће учитати пакет Three.js CAD механизма: {0}"
+
+#: sahaab/www/setup.html:61
+msgid "Country"
+msgstr "Држава"
+
+#: sahaab/sahaab/page/overview/overview.js:24
+msgid "Crew scheduling, QA checklists, snag resolution & signed client handover"
+msgstr "Распоред екипа, QA контролне листе, отклањање недостатака и потписана примопредаја клијенту"
+
+#. Option for the 'Severity' (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:48
+msgid "Critical"
+msgstr "Критично"
+
+#. Label of the sec_dims (Section Break) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:87
+msgid "Critical Measurements (mm)"
+msgstr "Критичне мере (mm)"
+
+#. Label of the currency (Link) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:42
+msgid "Currency"
+msgstr "Валута"
+
+#: sahaab/sahaab/page/subscription_billing/subscription_billing.js:50
+msgid "Current Plan"
+msgstr "Актуелни пакет"
+
+#: sahaab/www/pricing.html:63
+msgid "Custom Branded PDF Proposals & Handover Certificates"
+msgstr "Брендиране PDF понуде и записници о примопредаји по мери"
+
+#. Label of the customer (Link) field in DocType 'Interior Client Profile'
+#. Label of the customer (Link) field in DocType 'Interior Design Project'
+#. Label of the customer (Link) field in DocType 'Site Installation'
+#. Label of the customer (Link) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:24
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:54
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:43 sahaab/sahaab/doctype/site_survey/site_survey.json:37
+msgid "Customer"
+msgstr "Купац"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1128
+msgid "Cutlist"
+msgstr "Кројна листа"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:426
+msgid "Cutlist & BOM"
+msgstr "Кројна листа и BOM"
+
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:125
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:18
+msgid "Cutlist Takeoff Sheet"
+msgstr "Кројна листа и спецификација материјала"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:106
+msgid "Cutlist Line Item"
+msgstr "Ставка кројне листе"
+
+#. Label of the items (Table) field in DocType 'Cutlist Takeoff Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:84
+msgid "Cutlist Lines"
+msgstr "Редови кројне листе"
+
+#. Label of the sec_items (Section Break) field in DocType 'Cutlist & Takeoff
+#. Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:79
+msgid "Cutlist Parts"
+msgstr "Делови кројне листе"
+
+#: sahaab/flow/tools.py:109
+msgid "Cutlist sheet not found"
+msgstr "Лист кројне листе није пронађен"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "DWG"
+msgstr "DWG"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "DXF"
+msgstr "DXF"
+
+#: sahaab/www/privacy.html:16
+msgid "Data We Collect"
+msgstr "Подаци које прикупљамо"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:32
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:17
+msgid "Date"
+msgstr "Датум"
+
+#. Label of the approver (Link) field in DocType 'Sahaab Approval Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:60
+msgid "Decided By"
+msgstr "Одлучио/ла"
+
+#. Label of the decision_notes (Small Text) field in DocType 'Sahaab Approval
+#. Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:66
+msgid "Decision Notes"
+msgstr "Напомене о одлуци"
+
+#: sahaab/www/pricing.html:62
+msgid "Dedicated Precision CAD Worker & Priority SLA"
+msgstr "Наменски прецизни CAD сервер и приоритетни SLA"
+
+#: sahaab/www/setup.html:51
+msgid "Default CAD Measurement Units"
+msgstr "Подразумеване мерне јединице за CAD"
+
+#. Label of the default_cad_units (Select) field in DocType 'Sahaab Settings'
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:18
+msgid "Default CAD Units"
+msgstr "Подразумеване CAD јединице"
+
+#. Label of the default_waste_factor_pct (Percent) field in DocType 'Sahaab
+#. Settings'
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:25
+msgid "Default Material Waste Factor (%)"
+msgstr "Подразумевани фактор отпада материјала (%)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:918
+msgid "Delete Part"
+msgstr "Обриши део"
+
+#. Label of the delivery_note (Link) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:86
+msgid "Delivery Note"
+msgstr "Отпремница"
+
+#. Label of the description (Small Text) field in DocType 'Sahaab Approval
+#. Rule'
+#. Label of the description (Data) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:62
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:36
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:33
+msgid "Description"
+msgstr "Опис"
+
+#. Label of a Card Break in the Sahaab Studio Workspace
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:12
+msgid "Design & 3D CAD"
+msgstr "Дизајн и 3D CAD"
+
+#. Label of the design_brief (Text) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:133
+msgid "Design Brief & Client Notes"
+msgstr "Пројектни задатак и белешке клијента"
+
+#. Label of the design_category (Select) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:37
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1028
+msgid "Design Category"
+msgstr "Категорија дизајна"
+
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:22
+msgid "Design Project"
+msgstr "Пројекат дизајна"
+
+#: sahaab/sahaab/page/subscription_billing/subscription_billing.js:35
+msgid "Design Projects"
+msgstr "Пројекти дизајна"
+
+#. Label of the design_revision (Link) field in DocType 'Cutlist & Takeoff
+#. Sheet'
+#. Label of the design_revision (Link) field in DocType 'Sahaab CAD Artifact'
+#. Label of the design_revision (Link) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:42
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:26
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:24
+msgid "Design Revision"
+msgstr "Ревизија дизајна"
+
+#: sahaab/api/cad_studio.py:326
+#, python-brace-format
+msgid "Design Revision {0} not found."
+msgstr "Ревизија дизајна {0} није пронађена."
+
+#. Label of the design_title (Data) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:30
+msgid "Design Title"
+msgstr "Назив дизајна"
+
+#: sahaab/www/pricing.html:39
+msgid "Design Workshop"
+msgstr "Дизајнерска радионица"
+
+#: sahaab/www/start-trial.html:38
+msgid "Design Workshop ($129/mo)"
+msgstr "Дизајнерска радионица ($129/мес.)"
+
+#: sahaab/www/index.html:7
+msgid ""
+"Design bespoke staircases, custom furniture, and cabinetry right in your browser, import AutoCAD .DXF/.DWG and .STEP "
+"models, and generate cutlists, BOMs, quotations, work orders, and site handovers in one platform."
+msgstr ""
+"Пројектујте степенице по мери, намештај по наруџбини и уградне елементе директно у прегледачу, увозите AutoCAD "
+".DXF/.DWG и .STEP моделе и генеришите кројне листе, BOM, понуде, радне налоге и примопредаје на терену на једној "
+"платформи."
+
+#: sahaab/www/index.html:23
+msgid "Design in 3D CAD."
+msgstr "Пројектујте у 3D CAD-у."
+
+#: sahaab/sahaab/page/overview/overview.js:33
+msgid "Design in 3D. Fabricate with precision."
+msgstr "Пројектујте у 3D. Израђујте са прецизношћу."
+
+#: sahaab/templates/emails/new_user.html:8
+msgid "Designer"
+msgstr "Дизајнер"
+
+#. Label of the sec_desc (Section Break) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:87
+msgid "Details"
+msgstr "Детаљи"
+
+#. Label of the sec_meta (Section Break) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:77
+msgid "Dimensions & Mesh Cache"
+msgstr "Димензије и кеш мреже"
+
+#. Label of the reference_doctype (Select) field in DocType 'Sahaab Approval
+#. Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:26
+msgid "Document Type"
+msgstr "Врста документа"
+
+#: sahaab/sahaab/page/import_data/import_data.js:19
+msgid "Download CSV Template"
+msgstr "Преузми CSV шаблон"
+
+#: sahaab/sahaab/page/import_data/import_data.js:14
+msgid "Download a clean template, fill it in Excel or Google Sheets, and import directly into Sahaab."
+msgstr "Преузмите чист шаблон, попуните га у програму Excel или Google Sheets и увезите директно у Sahaab."
+
+#. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:58
+msgid "Draft"
+msgstr "Нацрт"
+
+#: sahaab/www/index.html:51
+msgid "Drag to orbit · Scroll to zoom · Live parametric geometry"
+msgstr "Превуците за орбитирање · Скролујте за зум · Параметарска геометрија уживо"
+
+#: sahaab/www/index.html:69
+msgid ""
+"Drop .DXF, .OBJ, .STL, or .GLB directly into the browser for instant 3D editing and 2D-to-3D polyline extrusion. "
+"Connect Sahaab's CadQuery & FreeCAD worker for precision B-Rep .DWG, .STEP, .IGES, and .FCStd."
+msgstr ""
+"Превуците .DXF, .OBJ, .STL или .GLB директно у прегледач за тренутно 3D уређивање и екструзију 2D полилинија у 3D. "
+"Повежите Sahaab CadQuery и FreeCAD модул за прецизне B-Rep формате .DWG, .STEP, .IGES и .FCStd."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:418
+msgid "Drop AutoCAD .DXF / .DWG / .STEP / .OBJ / .STL / .GLB here"
+msgstr "Превуците AutoCAD .DXF / .DWG / .STEP / .OBJ / .STL / .GLB овде"
+
+#. Option for the 'Wall / Slab Structure' (Select) field in DocType 'Site
+#. Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:116
+msgid "Drywall / Partition"
+msgstr "Гипс-картон / Преградни зид"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:915
+msgid "Duplicate"
+msgstr "Дупликат"
+
+#. Label of the duplicate_count (Int) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:65
+msgid "Duplicates Skipped"
+msgstr "Дупликати прескочени"
+
+#. Label of the erpnext_bom (Link) field in DocType 'Cutlist Takeoff Sheet'
+#. Label of the bom (Link) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:61
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:113
+msgid "ERPNext BOM"
+msgstr "ERPNext BOM"
+
+#. Label of the item (Link) field in DocType 'Material Finish Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:50
+msgid "ERPNext Item"
+msgstr "ERPNext артикал"
+
+#. Label of the erpnext_project (Link) field in DocType 'Interior Design
+#. Project'
+#. Label of the project (Link) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:84
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:45
+msgid "ERPNext Project"
+msgstr "ERPNext пројекат"
+
+#: sahaab/public/js/sahaab-forms.js:39
+msgid "ERPNext Records Generated"
+msgstr "Генерисани ERPNext записи"
+
+#. Label of the edge_banding (Data) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:83
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:30
+msgid "Edge Banding"
+msgstr "Кантовање ивица"
+
+#. Label of the enable_flow_ai (Check) field in DocType 'Sahaab Settings'
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:42
+msgid "Enable Sahaab Flow AI"
+msgstr "Омогући Sahaab Flow AI"
+
+#. Label of the enabled (Check) field in DocType 'Sahaab Approval Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:55
+msgid "Enabled"
+msgstr "Омогућено"
+
+#: sahaab/www/index.html:106
+msgid ""
+"Enforce mandatory QA checklists before client handover, log site snag punchlists with severity & photos, and export "
+"branded PDF handover certificates."
+msgstr ""
+"Примените обавезне QA контролне листе пре примопредаје клијенту, евидентирајте листе недостатака на терену са "
+"озбиљношћу и фотографијама и извезите брендиране PDF записнике о примопредаји."
+
+#. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:58
+msgid "Engineering Frozen"
+msgstr "Инжењеринг замрзнут"
+
+#: sahaab/www/pricing.html:55
+msgid "Enterprise Atelier"
+msgstr "Ентерпрајз атеље"
+
+#: sahaab/www/start-trial.html:39
+msgid "Enterprise Atelier ($299/mo)"
+msgstr "Ентерпрајз атеље ($299/мес.)"
+
+#. Label of the error_message (Small Text) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:92
+msgid "Error Message"
+msgstr "Порука о грешци"
+
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:33
+msgid "Est. Cost"
+msgstr "Проц. трошак"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:970
+msgid "Est. Material Cost"
+msgstr "Проц. трошак материјала"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:34
+msgid "Est. Project Value"
+msgstr "Проц. вредност пројекта"
+
+#. Label of the estimated_material_cost (Currency) field in DocType 'Sahaab
+#. Design Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:115
+msgid "Estimated Material Cost"
+msgstr "Процењени трошак материјала"
+
+#. Label of the estimated_value (Currency) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:123
+msgid "Estimated Value"
+msgstr "Процењена вредност"
+
+#: sahaab/www/refund.html:15
+msgid "Every new Sahaab workspace includes a full 14-day free trial with no credit card required."
+msgstr "Сваки нови Sahaab радни простор укључује пуни 14-дневни бесплатни пробни период без потребе за кредитном картицом."
+
+#: sahaab/www/pricing.html:17
+msgid ""
+"Every plan includes an isolated cloud database, browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, "
+"and a 14-day free trial."
+msgstr ""
+"Сваки план укључује изоловану базу података у облаку, 3D CAD студио у прегледачу, увоз AutoCAD .DXF, 41 језик са RTL "
+"подршком и 14-дневни бесплатни пробни период."
+
+#: sahaab/www/index.html:133
+msgid ""
+"Every screen — from the Browser 3D CAD Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting —"
+" switches cleanly across 41 languages including right-to-left Arabic and Persian. Click any language below to preview"
+" right now."
+msgstr ""
+"Сваки екран — од 3D CAD студија у прегледачу и радионичких кројних листа до понуда за клијенте, мобилне апликације и "
+"рачуноводства — пребацује се беспрекорно на 41 језик, укључујући арапски и персијски здесна налево. Кликните на било "
+"који језик испод да одмах прегледате."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:361
+msgid "Explode"
+msgstr "Расклопи"
+
+#: sahaab/www/index.html:30
+msgid "Explore 3D CAD Engine"
+msgstr "Истражите 3D CAD механизам"
+
+#: sahaab/www/pricing.html:47
+msgid "Expo iOS & Android Field Mobile App"
+msgstr "Expo iOS и Android теренска мобилна апликација"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:317
+msgid "Export CAD..."
+msgstr "Извези CAD..."
+
+#. Option for the 'Job Type' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:33
+msgid "Export Fabrication DXF"
+msgstr "Извези DXF за производњу"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:631
+msgid "Export Failed"
+msgstr "Извоз није успео"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:629
+#, python-brace-format
+msgid "Exported 3D model as .{0}"
+msgstr "3D модел је извезен као .{0}"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "FCStd"
+msgstr "FCStd"
+
+#. Option for the 'Result' (Select) field in DocType 'Site Installation
+#. Checklist Item'
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:32
+msgid "Fail"
+msgstr "Неуспех"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:42
+msgid "Failed"
+msgstr "Неуспешно"
+
+#: sahaab/www/index.html:120
+msgid "Field Mobile App for Installers"
+msgstr "Теренска мобилна апликација за монтажере"
+
+#. Label of the file_size_bytes (Int) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:51
+msgid "File Size (Bytes)"
+msgstr "Величина датотеке (бајтови)"
+
+#. Label of the file_url (Attach) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:41
+msgid "File URL"
+msgstr "URL фајла"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:388
+msgid "Filter parts or layers..."
+msgstr "Филтрирај делове или слојеве..."
+
+#. Label of the fingerprint (Data) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:55
+msgid "Fingerprint"
+msgstr "Отисак"
+
+#. Label of the finish_floor_confirmed (Check) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:121
+msgid "Finished Floor Level (FFL) Confirmed"
+msgstr "Кота готовог пода (FFL) потврђена"
+
+#. Label of the floor_to_floor_mm (Float) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:92
+msgid "Floor-to-Floor Height (mm)"
+msgstr "Спратна висина (mm)"
+
+#: sahaab/sahaab/page/overview/overview.js:23
+msgid "Floor-to-floor heights, openings, DXF site plans & FFL verification"
+msgstr "Спратне висине, отвори, DXF ситуациони планови и верификација FFL-а"
+
+#: sahaab/www/pricing.html:40
+msgid "For bespoke staircase makers, joinery factories & fit-out firms."
+msgstr "За произвођаче степеница по мери, фабрике столарије и фирме за опремање ентеријера."
+
+#: sahaab/www/pricing.html:23
+msgid "For boutique interior studios & independent furniture designers."
+msgstr "За бутик студије ентеријера и независне дизајнере намештаја."
+
+#: sahaab/www/pricing.html:56
+msgid "For multi-showroom architectural groups & large manufacturing plants."
+msgstr "За архитектонске групе са више салона и велике производне погоне."
+
+#. Label of the artifact_format (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:33
+msgid "Format"
+msgstr "Формат"
+
+#: sahaab/flow/agents.py:56
+#, python-brace-format
+msgid "Found {0} Interior Design Project(s) in the studio pipeline."
+msgstr "Пронађено {0} пројеката дизајна ентеријера у току рада студија."
+
+#: sahaab/flow/agents.py:60
+#, python-brace-format
+msgid "Found {0} client quotation(s)."
+msgstr "Пронађено {0} понуда за клијенте."
+
+#: sahaab/flow/agents.py:64
+#, python-brace-format
+msgid "Found {0} overdue sales invoice(s)."
+msgstr "Пронађено {0} доспелих излазних фактура."
+
+#: sahaab/flow/agents.py:38
+#, python-brace-format
+msgid "Found {0} upcoming site installation(s) in the next 14 days."
+msgstr "Пронађено {0} предстојећих монтажа на терену у наредних 14 дана."
+
+#: sahaab/www/index.html:62
+msgid "FreeCAD & AutoCAD Power — Directly Inside Your ERP Browser"
+msgstr "Снага програма FreeCAD и AutoCAD — директно у вашем ERP прегледачу"
+
+#. Option for the 'CAD Engine' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
+msgid "FreeCAD 1.1"
+msgstr "FreeCAD 1.1"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:353
+msgid "Front"
+msgstr "Спреда"
+
+#. Option for the 'Design Category' (Select) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
+msgid "Full Interior Fit-Out"
+msgstr "Комплетно опремање ентеријера"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "GLB"
+msgstr "GLB"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+msgid "GLTF"
+msgstr "GLTF"
+
+#: sahaab/sahaab/page/overview/overview.js:123
+msgid "GUIDED FIRST-RUN"
+msgstr "ВОЂЕНО ПРВО ПОКРЕТАЊЕ"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:327
+msgid "Generate BOM & Quote"
+msgstr "Генериши BOM и понуду"
+
+#: sahaab/public/js/sahaab-forms.js:27
+msgid "Generate ERPNext BOM & Quotation"
+msgstr "Генериши ERPNext BOM и понуду"
+
+#. Option for the 'Job Type' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:33
+msgid "Generate Parametric STEP/FCStd"
+msgstr "Генериши параметарски STEP/FCStd"
+
+#: sahaab/www/index.html:74
+msgid ""
+"Generate Straight, L-Shape, U-Shape, and Spiral staircases with live Blondel's Law (2R+G) engineering checks, plus "
+"custom dining tables, wardrobes, cabinetry, and acoustic wall slats."
+msgstr ""
+"Генеришите равне, угаоне (L), полузавојне (U) и спиралне степенице са инжењерским проверама по правилу Blondel (2R+G)"
+" уживо, као и трпезаријске столове, ормаре, кухињске елементе и акустичне зидне летвице по мери."
+
+#: sahaab/public/js/sahaab-forms.js:29
+msgid "Generate an ERPNext BOM (with material waste factors) and Draft Quotation directly from this 3D CAD revision?"
+msgstr "Генерисати ERPNext BOM (са факторима отпада материјала) и нацрт понуде директно из ове 3D CAD ревизије?"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1115
+msgid "Generated BOM & Quotation!"
+msgstr "BOM и понуда су генерисани!"
+
+#: sahaab/api/cad_studio.py:446
+#, python-brace-format
+msgid "Generated ERPNext records from 3D CAD Revision {0}."
+msgstr "Генерисани су ERPNext записи из 3D CAD ревизије {0}."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1106
+msgid "Generating ERPNext BOM & Client Quotation from 3D CAD..."
+msgstr "Генерисање ERPNext BOM и понуде за клијента из 3D CAD-а..."
+
+#: sahaab/public/js/sahaab-forms.js:31
+msgid "Generating ERPNext BOM & Quotation…"
+msgstr "Генерисање ERPNext BOM и понуде…"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:962
+msgid "Glass Area"
+msgstr "Површина стакла"
+
+#. Label of the glass_area_sqm (Float) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:103
+msgid "Glass Area (m2)"
+msgstr "Површина стакла (m2)"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Glass Panel"
+msgstr "Стаклена плоча"
+
+#: sahaab/templates/includes/marketing_footer.html:21 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Global & Support"
+msgstr "Глобално и подршка"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:795
+msgid "Going"
+msgstr "Газиште"
+
+#: sahaab/api/cad_studio.py:139
+#, python-brace-format
+msgid "Going depth {0} mm is outside ideal comfort range (240–310 mm)."
+msgstr "Дубина газишта {0} mm је ван идеалног опсега удобности (240–310 mm)."
+
+#: sahaab/api/cad_studio.py:137
+#, python-brace-format
+msgid "Going depth {0} mm is outside safe walking range (210–360 mm)."
+msgstr "Дубина газишта {0} mm је ван безбедног опсега хода (210–360 mm)."
+
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:49
+msgid "Grand Total"
+msgstr "Укупно"
+
+#: sahaab/sahaab/page/import_data/import_data.js:13
+msgid "Guided CSV Importer for Materials, Clients & CAD Assets"
+msgstr "Вођени CSV увозник за материјале, клијенте и CAD ресурсе"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:53
+msgid "Handed Over"
+msgstr "Предато"
+
+#. Label of the handover_notes (Text) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:118
+msgid "Handover Notes & Evidence"
+msgstr "Напомене и докази примопредаје"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Handrail"
+msgstr "Рукохват"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Hardware & Fitting"
+msgstr "Оков и прибор"
+
+#. Option for the 'Category' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:43
+msgid "Hardware & Fittings"
+msgstr "Окови и прибори"
+
+#. Label of the bbox_height_mm (Float) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:86
+msgid "Height (mm)"
+msgstr "Висина (mm)"
+
+#: sahaab/templates/emails/new_user.html:8
+msgid "Hello"
+msgstr "Здраво"
+
+#: sahaab/sahaab/page/overview/overview.js:26
+msgid "Homeowners, architecture firms, developers & commercial fit-out accounts"
+msgstr "Власници кућа, архитектонски бирои, инвеститори и налози за комерцијално опремање"
+
+#. Option for the 'Client Type' (Select) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
+msgid "Hospitality & Retail"
+msgstr "Угоститељство и малопродаја"
+
+#: sahaab/www/contact.html:24
+msgid "How can we help your studio?"
+msgstr "Како можемо помоћи вашем студију?"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+msgid "IGES"
+msgstr "IGES"
+
+#: sahaab/sahaab/page/overview/overview.js:32
+msgid "INTERIOR DESIGN, BESPOKE STAIRS & MILLWORK ERP"
+msgstr "ERP ЗА ДИЗАЈН ЕНТЕРИЈЕРА, СТЕПЕНИЦЕ ПО МЕРИ И СТОЛАРИЈУ"
+
+#. Label of the idempotency_key (Data) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:59
+msgid "Idempotency Key"
+msgstr "Кључ идемпотентности"
+
+#: sahaab/templates/emails/password_reset.html:16
+msgid "If you did not request this, you can safely ignore this email."
+msgstr "Ако нисте тражили ово, можете слободно игнорисати ову е-поруку."
+
+#: sahaab/www/refund.html:16
+msgid ""
+"If you subscribe to a paid plan and request a refund within 14 days of your initial paid charge, contact "
+"billing@sahaab.app for a full refund."
+msgstr ""
+"Ако се претплатите на плаћени план и затражите повраћај новца у року од 14 дана од прве наплате, контактирајте "
+"billing@sahaab.app ради пуног повраћаја."
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:71
+msgid "Import"
+msgstr "Увоз"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:303
+msgid "Import AutoCAD / 3D"
+msgstr "Увези AutoCAD / 3D"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:667
+msgid "Import AutoCAD / 3D CAD Model"
+msgstr "Увези AutoCAD / 3D CAD модел"
+
+#: sahaab/sahaab/page/overview/overview.js:34
+msgid ""
+"Import AutoCAD 3D models, build parametric staircases and custom furniture in your browser, and turn every revision "
+"into an ERPNext BOM, quotation, work order, and site handover."
+msgstr ""
+"Увозите AutoCAD 3D моделе, креирајте параметарске степенице и намештај по мери у прегледачу и претворите сваку "
+"ревизију у ERPNext BOM, понуду, радни налог и примопредају на терену."
+
+#. Option for the 'Job Type' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:33
+msgid "Import AutoCAD DWG/STEP"
+msgstr "Увези AutoCAD DWG/STEP"
+
+#: sahaab/sahaab/page/overview/overview.js:19
+msgid "Import AutoCAD DXF/DWG/STEP/OBJ/STL/GLB, design parametric stairs & furniture, generate BOMs"
+msgstr "Увозите AutoCAD DXF/DWG/STEP/OBJ/STL/GLB, пројектујте параметарске степенице и намештај, генеришите BOM"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:65
+msgid "Import Bank Statement CSV"
+msgstr "Увези CSV банковног извода"
+
+#: sahaab/sahaab/page/overview/overview.js:14
+msgid "Import Data"
+msgstr "Увези податке"
+
+#. Label of the import_status (Select) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:71
+msgid "Import Status"
+msgstr "Статус увоза"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:20
+msgid "Import Studio Bank Statement (CSV)"
+msgstr "Увези банковни извод студија (CSV)"
+
+#: sahaab/sahaab/page/import_data/import_data.js:4
+msgid "Import Studio Data (CSV)"
+msgstr "Увези податке студија (CSV)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:713
+msgid "Import error"
+msgstr "Грешка при увозу"
+
+#. Option for the 'Import Status' (Select) field in DocType 'Sahaab Bank
+#. Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:73
+msgid "Imported"
+msgstr "Увезено"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Imported AutoCAD Drawing"
+msgstr "Увезени AutoCAD цртеж"
+
+#. Label of the imported_count (Int) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:58
+msgid "Imported Rows"
+msgstr "Увезени редови"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:707
+#, python-brace-format
+msgid "Imported {0} ({1} parts)"
+msgstr "Увезено {0} ({1} делова)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:709
+#, python-brace-format
+msgid "Imported {0} ({1} solid parts from {2})"
+msgstr "Увезено {0} ({1} пуних делова из {2})"
+
+#: sahaab/api/data_import.py:144
+#, python-brace-format
+msgid "Imported {0} new and updated {1} records."
+msgstr "Увезено {0} нових и ажурирано {1} записа."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:704
+#, python-brace-format
+msgid "Importing {0}..."
+msgstr "Увоз {0}..."
+
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+msgid "In Design"
+msgstr "У фази дизајна"
+
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+msgid "In Fabrication"
+msgstr "У изради"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Installation'
+#. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:53
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56
+msgid "In Progress"
+msgstr "У току"
+
+#: sahaab/www/setup.html:55
+msgid "Inches (in)"
+msgstr "Инчи (in)"
+
+#. Label of the input_payload_json (Code) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:80
+msgid "Input Payload JSON"
+msgstr "Улазни JSON садржај"
+
+#. Label of the check_item (Data) field in DocType 'Site Installation Checklist
+#. Item'
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:16
+msgid "Inspection Check"
+msgstr "Инспекцијска провера"
+
+#. Label of the sec_chk (Section Break) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:92
+msgid "Installation QA Checklist"
+msgstr "QA контролна листа за монтажу"
+
+#. Label of the installation_title (Data) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:28
+msgid "Installation Title"
+msgstr "Назив монтаже"
+
+#. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:48
+msgid "Installed"
+msgstr "Инсталирано"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:672
+msgid ""
+"Instant browser import: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Precision "
+"B-Rep server import: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (via Sahaab CadQuery/FreeCAD "
+"engine)."
+msgstr ""
+"Тренутни увоз у прегледачу: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Прецизни "
+"B-Rep серверски увоз: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (путем Sahaab CadQuery/FreeCAD "
+"механизма)."
+
+#: sahaab/www/index.html:41
+msgid "Interactive 3D CAD Viewport"
+msgstr "Интерактивни 3D CAD приказ"
+
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:100
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:24
+msgid "Interior Client Profile"
+msgstr "Профил клијента за ентеријер"
+
+#. Option for the 'Client Type' (Select) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
+msgid "Interior Design Firm"
+msgstr "Фирма за дизајн ентеријера"
+
+#. Label of the design_project (Link) field in DocType 'Cutlist & Takeoff
+#. Sheet'
+#. Name of a DocType
+#. Label of the design_project (Link) field in DocType 'Sahaab Design Revision'
+#. Label of the design_project (Link) field in DocType 'Site Installation'
+#. Label of the design_project (Link) field in DocType 'Site Snag Issue'
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:34
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:143
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:34
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:35
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:40 sahaab/sahaab/page/cad_studio/cad_studio.js:300
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:13
+msgid "Interior Design Project"
+msgstr "Пројекат дизајна ентеријера"
+
+#. Label of a shortcut in the Sahaab Studio Workspace
+#: sahaab/sahaab/page/overview/overview.js:20 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:36
+msgid "Interior Design Projects"
+msgstr "Пројекти дизајна ентеријера"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:351
+msgid "Iso"
+msgstr "Изо"
+
+#. Label of the issue_description (Text) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:92
+msgid "Issue Description"
+msgstr "Опис проблема"
+
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:28
+msgid "Item & Architectural Specification"
+msgstr "Спецификација артикла и архитектуре"
+
+#. Label of the job_type (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:31
+msgid "Job Type"
+msgstr "Тип посла"
+
+#: sahaab/sahaab/page/overview/overview.js:50
+msgid "Jump straight into 3D CAD design, workshop takeoffs, or site execution"
+msgstr "Уђите директно у 3D CAD пројектовање, радионичке спецификације или извођење на терену"
+
+#. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:62
+msgid "Kg"
+msgstr "Килограм"
+
+#. Option for the 'Design Category' (Select) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
+msgid "Kitchen & Cabinetry"
+msgstr "Кухиње и уградни елементи"
+
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:29
+msgid "L × W × T (mm)"
+msgstr "Д × Ш × Дб (mm)"
+
+#: sahaab/public/js/sahaab-desk.js:43 sahaab/sahaab/page/overview/overview.js:10
+#: sahaab/templates/includes/marketing_nav.html:15 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
+#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
+#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Language"
+msgstr "Језик"
+
+#: sahaab/www/index.html:95
+msgid "Laser Site Surveys & Room Capture"
+msgstr "Ласерска снимања терена и мерење просторија"
+
+#: sahaab/sahaab/page/overview/overview.js:36
+msgid "Launch 3D CAD Studio"
+msgstr "Покрени 3D CAD студио"
+
+#: sahaab/www/setup.html:81 sahaab/www/setup.html:122
+msgid "Launch Sahaab Studio →"
+msgstr "Покрени Sahaab Studio →"
+
+#: sahaab/www/start-trial.html:15
+msgid "Launch Your Sahaab Studio Workspace"
+msgstr "Покрените ваш Sahaab Studio радни простор"
+
+#: sahaab/www/index.html:153
+msgid ""
+"Launch an isolated Sahaab Studio workspace with preloaded sample villa staircase & furniture projects in under 60 "
+"seconds."
+msgstr ""
+"Покрените изоловани Sahaab Studio радни простор са унапред учитаним примерима пројеката степеница виле и намештаја за"
+" мање од 60 секунди."
+
+#. Label of the lead_designer (Link) field in DocType 'Interior Design Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:72
+msgid "Lead Designer"
+msgstr "Водећи дизајнер"
+
+#. Label of the lead_installer (Link) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:63
+msgid "Lead Installer"
+msgstr "Водећи монтажер"
+
+#: sahaab/templates/includes/marketing_footer.html:27 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Legal"
+msgstr "Правно"
+
+#. Label of the length_mm (Float) field in DocType 'Cutlist Line Item'
+#. Label of the bbox_length_mm (Float) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:44
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:74
+msgid "Length (mm)"
+msgstr "Дужина (mm)"
+
+#. Label of the linear_m (Float) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:77
+msgid "Linear (m)"
+msgstr "Линеарно (m)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1132
+msgid "Linked ERP Records"
+msgstr "Повезани ERP записи"
+
+#. Label of the item (Link) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:60
+msgid "Linked ERPNext Item"
+msgstr "Повезани ERPNext артикал"
+
+#: sahaab/www/index.html:34
+msgid "Live Cutlist → BOM → Quotation"
+msgstr "Кројна листа → BOM → Понуда уживо"
+
+#: sahaab/sahaab/page/overview/overview.js:46
+msgid "Live design, fabrication, and installation records across your studio"
+msgstr "Актуелни записи дизајна, израде и монтаже у вашем студију"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:305
+msgid "Load a multi-layer AutoCAD .DXF sample immediately"
+msgstr "Одмах учитај вишеслојни AutoCAD .DXF пример"
+
+#: sahaab/sahaab/page/overview/overview.js:124
+msgid ""
+"Load a removable sample studio portfolio (floating oak staircase, walnut table, kitchen millwork, 3D revisions, and "
+"site survey) in one click."
+msgstr ""
+"Учитајте уклоњиви пример портфолија студија (лебдеће храстове степенице, орахов сто, кухињска столарија, 3D ревизије "
+"и снимање терена) једним кликом."
+
+#: sahaab/www/setup.html:78
+msgid "Load removable sample Villa Staircase, Walnut Table & Site Survey data so I can test the 3D CAD Studio right away"
+msgstr "Учитај уклоњиве примере података за степенице виле, орахов сто и снимање терена да одмах испробам 3D CAD студио"
+
+#: sahaab/sahaab/page/overview/overview.js:127
+msgid "Load sample studio data"
+msgstr "Учитај пример података студија"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:283
+#, python-brace-format
+msgid "Loaded {0}"
+msgstr "Учитано {0}"
+
+#: sahaab/flow/agents.py:52
+#, python-brace-format
+msgid "Loaded {0} material & finish profiles (timber, tempered glass, architectural metal, stone)."
+msgstr "Учитано {0} профила материјала и завршних обрада (дрво, каљено стакло, архитектонски метал, камен)."
+
+#: sahaab/sahaab/page/overview/overview.js:47
+msgid "Loading studio KPIs…"
+msgstr "Учитавање KPI показатеља студија…"
+
+#: sahaab/sahaab/page/overview/overview.js:132
+msgid "Loading…"
+msgstr "Учитавање…"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:914
+msgid "Lock"
+msgstr "Закључај"
+
+#: sahaab/www/index.html:79
+msgid ""
+"Lock any 3D Design Revision to calculate timber board m², tempered glass m², steel linear meters, edge banding, and "
+"waste — then generate a full ERP BOM and branded client quotation in one click."
+msgstr ""
+"Закључајте било коју 3D ревизију дизајна да израчунате дрвене плоче у m², каљено стакло у m², челик у дужним метрима,"
+" кантовање и отпад — а затим генеришите комплетан ERP BOM и брендирану понуду за клијента у једном клику."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:441
+msgid "L×W×T (mm)"
+msgstr "Д×Ш×Дб (mm)"
+
+#. Option for the 'Severity' (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:48
+msgid "Major"
+msgstr "Главно"
+
+#: sahaab/www/index.html:116
+msgid ""
+"Manage milestone deposits, multi-currency client invoices, supplier bills, and CSV bank statement reconciliation "
+"inside one clean ledger."
+msgstr ""
+"Управљајте авансима по фазама, вишевалутним фактурама клијената, рачунима добављача и усаглашавањем CSV банковних "
+"извода у једној прегледној главној књизи."
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:53
+msgid "Match"
+msgstr "Подударање"
+
+#. Label of the match_status (Select) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:60
+msgid "Match Status"
+msgstr "Статус упаривања"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:37
+msgid "Match to Sales Invoice"
+msgstr "Упари са излазном фактуром"
+
+#. Label of the matched_payment_entry (Link) field in DocType 'Sahaab Bank
+#. Statement Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:68
+msgid "Matched Payment Entry"
+msgstr "Упарени налог за плаћање"
+
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:28
+msgid "Material"
+msgstr "Материјал"
+
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:121
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:16
+msgid "Material Finish Profile"
+msgstr "Профил материјала и завршне обраде"
+
+#: sahaab/api/dashboard.py:93 sahaab/sahaab/page/overview/overview.js:25
+msgid "Material Finish Profiles"
+msgstr "Профили материјала и завршних обрада"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:875
+msgid "Material & Finish Swatch"
+msgstr "Узорак материјала и завршне обраде"
+
+#. Label of the material_code (Data) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:33
+msgid "Material Code"
+msgstr "Шифра материјала"
+
+#. Label of the material_name (Data) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:26
+msgid "Material Name"
+msgstr "Назив материјала"
+
+#. Label of the material_profile (Link) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:37
+msgid "Material Profile"
+msgstr "Профил материјала"
+
+#. Label of the sec_metrics (Section Break) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:92
+msgid "Material Takeoff Summary"
+msgstr "Резиме спецификације материјала"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:66
+msgid "Measured"
+msgstr "Измерено"
+
+#. Label of the message_count (Int) field in DocType 'Sahaab Flow Conversation'
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:39
+msgid "Message Count"
+msgstr "Број порука"
+
+#. Label of the metalness (Float) field in DocType 'Material Finish Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:104
+msgid "Metalness (0-1)"
+msgstr "Металност (0-1)"
+
+#: sahaab/www/setup.html:53
+msgid "Millimeters (mm) — Architectural Standard"
+msgstr "Милиметри (mm) — архитектонски стандард"
+
+#. Label of the minimum_amount (Currency) field in DocType 'Sahaab Approval
+#. Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:34
+msgid "Minimum Amount"
+msgstr "Минимални износ"
+
+#. Option for the 'Severity' (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:48
+msgid "Minor"
+msgstr "Мањи"
+
+#: sahaab/www/pricing.html:38
+msgid "Most Popular"
+msgstr "Најпопуларније"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:334
+msgid "Move"
+msgstr "Премести"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:334
+msgid "Move (G)"
+msgstr "Помери (G)"
+
+#: sahaab/www/pricing.html:61
+msgid "Multi-Showroom Accounting & Bank Reconciliation"
+msgstr "Рачуноводство за више салона и усаглашавање извода"
+
+#: sahaab/www/index.html:121
+msgid ""
+"Native Expo iOS & Android app for site supervisors and surveyors with room measurements, checklists, snags, "
+"approvals, and 41 languages with full RTL."
+msgstr ""
+"Изворна Expo iOS и Android апликација за надзорнике терена и геодете са мерама просторија, контролним листама, "
+"недостацима, одобрењима и 41 језиком уз пуну RTL подршку."
+
+#. Option for the 'Category' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:43
+msgid "Natural Stone"
+msgstr "Природни камен"
+
+#: sahaab/www/contact.html:17
+msgid "Need custom parametric furniture generators, CNC post-processors, or multi-showroom onboarding? Send us a message."
+msgstr ""
+"Потребни су вам прилагођени генератори параметарског намештаја, CNC постпроцесори или увођење више салона? Пошаљите "
+"нам поруку."
+
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:47
+msgid "Net Total"
+msgstr "Нето укупно"
+
+#: sahaab/sahaab/page/overview/overview.js:37
+msgid "New Design Project"
+msgstr "Нови пројекат дизајна"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1021
+msgid "New Interior Design Project Title"
+msgstr "Назив новог пројекта дизајна ентеријера"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:464
+msgid "New Interior Project on Save..."
+msgstr "Нови пројекат ентеријера при чувању..."
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:56
+msgid "No bank transactions imported yet."
+msgstr "Још увек нема увезених банковних трансакција."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:858
+msgid "No part selected."
+msgstr "Ниједан део није изабран."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:476
+msgid "No saved CAD assets yet."
+msgstr "Још увек нема сачуваних CAD ресурса."
+
+#. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:62
+msgid "Nos"
+msgstr "Комад"
+
+#. Option for the 'Result' (Select) field in DocType 'Site Installation
+#. Checklist Item'
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:32
+msgid "Not Applicable"
+msgstr "Није примењиво"
+
+#. Label of the notes (Small Text) field in DocType 'CAD Model Asset'
+#. Label of the notes (Small Text) field in DocType 'Interior Client Profile'
+#. Label of the notes (Small Text) field in DocType 'Site Installation
+#. Checklist Item'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:105
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:90
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:37
+msgid "Notes"
+msgstr "Напомене"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "OBJ"
+msgstr "OBJ"
+
+#: sahaab/sahaab/page/overview/overview.js:25
+msgid "Oak, walnut, steel, glass & stone rates, waste % and 3D PBR swatches"
+msgstr "Цене храста, ораха, челика, стакла и камена, % отпада и 3D PBR узорци"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:340
+msgid "Off"
+msgstr "Искључено"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:53
+msgid "On Hold"
+msgstr "На чекању"
+
+#: sahaab/www/index.html:90
+msgid ""
+"One unified operating system connecting your architects, 3D CAD engineers, CNC joinery workshop, procurement team, "
+"site installers, and finance."
+msgstr ""
+"Један јединствени оперативни систем који повезује ваше архитекте, 3D CAD инжењере, CNC столарску радионицу, тим за "
+"набавку, теренске монтажере и финансије."
+
+#: sahaab/api/demo_data.py:33
+msgid "Only System Managers or Studio Managers can load sample studio data."
+msgstr "Само системски менаџери или менаџери студија могу учитати пример података студија."
+
+#: sahaab/api/demo_data.py:219
+msgid "Only System Managers or Studio Managers can remove sample studio data."
+msgstr "Само системски менаџери или менаџери студија могу уклонити пример података студија."
+
+#. Label of the opacity (Float) field in DocType 'Material Finish Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:110
+msgid "Opacity (0-1)"
+msgstr "Непрозирност (0-1)"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56 sahaab/sahaab/page/cad_studio/cad_studio.js:487
+msgid "Open"
+msgstr "Отворено"
+
+#: sahaab/sahaab/page/overview/overview.js:9
+msgid "Open 3D CAD Studio"
+msgstr "Отвори 3D CAD студио"
+
+#: sahaab/www/index.html:52
+msgid "Open Full CAD Studio →"
+msgstr "Отвори цео CAD студио →"
+
+#: sahaab/api/dashboard.py:75
+msgid "Open Quotations"
+msgstr "Отворене понуде"
+
+#: sahaab/public/js/sahaab-forms.js:20
+msgid "Open Revision in 3D CAD"
+msgstr "Отвори ревизију у 3D CAD-у"
+
+#: sahaab/api/dashboard.py:69
+msgid "Open Site Snags"
+msgstr "Отворени недостаци на терену"
+
+#: sahaab/sahaab/page/overview/overview.js:103
+msgid "Open in 3D CAD"
+msgstr "Отвори у 3D CAD-у"
+
+#: sahaab/public/js/sahaab-forms.js:6
+msgid "Open in 3D CAD Studio"
+msgstr "Отвори у 3D CAD студију"
+
+#. Label of the opening_width_mm (Float) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:104
+msgid "Opening / Room Width (mm)"
+msgstr "Ширина отвора / просторије (mm)"
+
+#. Label of the opening_length_mm (Float) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:98
+msgid "Opening / Wall Length (mm)"
+msgstr "Дужина отвора / зида (mm)"
+
+#. Label of a shortcut in the Sahaab Studio Workspace
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:35
+msgid "Operations Dashboard"
+msgstr "Контролна табла операција"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:413
+msgid "Orbit: Left Drag · Pan: Right Drag · Move: G · Rotate: R · Scale: S · Ruler: M"
+msgstr "Орбита: леви клик · Померање: десни клик · Премести: G · Ротирај: R · Размера: S · Лењир: M"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:539
+msgid "Ortho"
+msgstr "Орто"
+
+#. Label of the output_summary_json (Code) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:86
+msgid "Output Summary JSON"
+msgstr "Излазни резиме JSON"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:46
+msgid "Overall Envelope"
+msgstr "Укупни габарити"
+
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "PDF"
+msgstr "PDF"
+
+#: sahaab/www/terms.html:21
+msgid ""
+"Paid subscriptions renew monthly or annually and may be cancelled anytime from Subscription & Billing before the next"
+" billing cycle."
+msgstr ""
+"Плаћене претплате се обнављају месечно или годишње и могу се отказати у било ком тренутку у одељку Претплата и "
+"наплата пре следећег обрачунског циклуса."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:370
+msgid "Parametric"
+msgstr "Параметарски"
+
+#. Label of the parametric_spec_json (Code) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:145
+msgid "Parametric Spec JSON"
+msgstr "JSON параметарске спецификације"
+
+#: sahaab/www/index.html:73
+msgid "Parametric Staircases & Furniture"
+msgstr "Параметарске степенице и намештај"
+
+#: sahaab/www/pricing.html:28
+msgid "Parametric Staircases, Tables, Wardrobes & Slats"
+msgstr "Параметарске степенице, столови, ормари и летвице"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:440
+msgid "Part"
+msgstr "Део"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:427
+msgid "Part Inspector"
+msgstr "Инспектор дела"
+
+#. Label of the part_name (Data) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:24 sahaab/sahaab/page/cad_studio/cad_studio.js:867
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:26
+msgid "Part Name"
+msgstr "Назив дела"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:371
+msgid "Parts"
+msgstr "Делови"
+
+#. Option for the 'Result' (Select) field in DocType 'Site Installation
+#. Checklist Item'
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:32
+msgid "Pass"
+msgstr "Прошло"
+
+#. Label of the sec_io (Section Break) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:75
+msgid "Payload & Logs"
+msgstr "Садржај и логови"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
+msgid "Pending"
+msgstr "На чекању"
+
+#: sahaab/api/dashboard.py:99
+msgid "Pending Approvals"
+msgstr "Одобрења на чекању"
+
+#. Label of the period_end (Date) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:53
+msgid "Period End"
+msgstr "Крај периода"
+
+#. Label of the period_start (Date) field in DocType 'Sahaab Bank Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:48
+msgid "Period Start"
+msgstr "Почетак периода"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:355 sahaab/sahaab/page/cad_studio/cad_studio.js:539
+msgid "Persp"
+msgstr "Персп"
+
+#. Label of the evidence_photo (Attach Image) field in DocType 'Site Snag
+#. Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:82
+msgid "Photo Evidence"
+msgstr "Фотографски доказ"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:796
+msgid "Pitch"
+msgstr "Нагиб"
+
+#: sahaab/www/start-trial.html:35
+msgid "Plan"
+msgstr "План"
+
+#: sahaab/limits.py:38
+#, python-brace-format
+msgid "Plan limit reached for {0} ({1}/{2}). Upgrade your Sahaab plan in Subscription & Billing."
+msgstr "Достигнуто је ограничење плана за {0} ({1}/{2}). Надоградите ваш Sahaab план у одељку Претплата и наплата."
+
+#: sahaab/flow/agents.py:27
+msgid "Please enter a question for Sahaab Flow."
+msgstr "Унесите питање за Sahaab Flow."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:890
+msgid "Position (X / Y / Z mm)"
+msgstr "Положај (X / Y / Z mm)"
+
+#. Option for the 'Match Status' (Select) field in DocType 'Sahaab Bank
+#. Statement Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:62
+msgid "Posted"
+msgstr "Прокњижено"
+
+#. Label of the cad_engine_url (Data) field in DocType 'Sahaab Settings'
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:31
+msgid "Precision CAD Engine URL (CadQuery/FreeCAD)"
+msgstr "URL прецизног CAD механизма (CadQuery/FreeCAD)"
+
+#: sahaab/api/cad_studio.py:458
+msgid ""
+"Precision STEP/IGES/DWG conversion requires configuring 'CAD Engine URL' in Sahaab Settings (CadQuery/FreeCAD "
+"service). AutoCAD .DXF, .OBJ, .STL, and .GLB files import instantly in your browser without a backend service."
+msgstr ""
+"Прецизна конверзија STEP/IGES/DWG захтева подешавање 'CAD Engine URL' у Sahaab подешавањима (сервис "
+"CadQuery/FreeCAD). Датотеке AutoCAD .DXF, .OBJ, .STL и .GLB се тренутно увозе у прегледачу без позадинског сервиса."
+
+#. Label of the preferred_units (Select) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:78
+msgid "Preferred CAD Units"
+msgstr "Жељене CAD јединице"
+
+#: sahaab/www/start-trial.html:23
+msgid "Preferred Workspace URL"
+msgstr "Жељени URL радног простора"
+
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:22
+msgid "Prepared For"
+msgstr "Припремљено за"
+
+#: sahaab/templates/includes/marketing_footer.html:17 sahaab/templates/includes/marketing_nav.html:11
+#: sahaab/www/checkout.html:11 sahaab/www/checkout.html:26 sahaab/www/contact.html:11 sahaab/www/contact.html:33
+#: sahaab/www/index.html:12 sahaab/www/index.html:162 sahaab/www/pricing.html:11 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:11 sahaab/www/privacy.html:21 sahaab/www/refund.html:11 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:11 sahaab/www/start-trial.html:49 sahaab/www/terms.html:11 sahaab/www/terms.html:23
+msgid "Pricing"
+msgstr "Цене"
+
+#. Label of the unit_uom (Select) field in DocType 'Material Finish Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:60
+msgid "Pricing UOM"
+msgstr "Јединица мере за цену"
+
+#: sahaab/www/pricing.html:6
+msgid "Pricing — Sahaab 3D CAD & Interior Studio ERP"
+msgstr "Цене — Sahaab 3D CAD и ERP за студије ентеријера"
+
+#. Label of the lead_designer_contact (Data) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:57
+msgid "Primary Contact"
+msgstr "Примарни контакт"
+
+#: sahaab/www/setup.html:65
+msgid "Primary Currency"
+msgstr "Примарна валута"
+
+#: sahaab/templates/includes/marketing_footer.html:29 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:14 sahaab/www/privacy.html:21
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Privacy Policy"
+msgstr "Политика приватности"
+
+#: sahaab/www/privacy.html:6
+msgid "Privacy Policy — Sahaab"
+msgstr "Политика приватности — Sahaab"
+
+#. Option for the 'Client Type' (Select) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
+msgid "Private Homeowner"
+msgstr "Приватни власник"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:42
+msgid "Processing"
+msgstr "Обрада"
+
+#: sahaab/templates/includes/marketing_footer.html:14 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Product"
+msgstr "Производ"
+
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:18
+msgid "Project"
+msgstr "Пројекат"
+
+#: sahaab/www/index.html:115
+msgid "Project Accounting & Bank Reconciliation"
+msgstr "Пројектно рачуноводство и усаглашавање извода"
+
+#: sahaab/www/start-trial.html:43
+msgid "Provision My 3D CAD Studio →"
+msgstr "Активирај мој 3D CAD студио →"
+
+#: sahaab/www/start-trial.html:69
+msgid "Provisioning your isolated Sahaab Studio workspace..."
+msgstr "Припремање вашег изолованог Sahaab Studio радног простора..."
+
+#. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
+#. Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28
+msgid "Purchase Order"
+msgstr "Набавна поруџбина"
+
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:28
+msgid "QA Inspection Checkpoint"
+msgstr "Контролна тачка QA инспекције"
+
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:12
+msgid "QUOTATION"
+msgstr "ПОНУДА"
+
+#. Label of the qty (Float) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:64
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:29
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:31
+msgid "Qty"
+msgstr "Количина"
+
+#: sahaab/www/index.html:111
+msgid ""
+"Query projects, Blondel staircase geometry, cutlists, low-stock timber, open snags, and overdue client invoices "
+"across 20 audited read-only studio tools."
+msgstr ""
+"Претражујте пројекте, геометрију степеница Blondel, кројне листе, дрво са ниским залихама, отворене недостатке и "
+"доспеле фактуре клијената кроз 20 ревидираних алата студија само за читање."
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:42
+msgid "Queued"
+msgstr "У реду"
+
+#. Label of the quotation (Link) field in DocType 'Cutlist Takeoff Sheet'
+#. Label of the quotation (Link) field in DocType 'Interior Design Project'
+#. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
+#. Rule'
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/public/js/sahaab-forms.js:41 sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:67
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:101
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28 sahaab/sahaab/page/cad_studio/cad_studio.js:1130
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:21
+msgid "Quotation"
+msgstr "Понуда"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:432
+msgid "Quote Markup %"
+msgstr "Маржа понуде %"
+
+#: sahaab/www/index.html:23
+msgid "Quote, Fabricate & Install in One Click."
+msgstr "Понудите, израдите и монтирајте у једном клику."
+
+#. Label of the unit_rate (Currency) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:88
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:30
+msgid "Rate"
+msgstr "Јединична цена"
+
+#: sahaab/www/index.html:151
+msgid "Ready to Unify 3D CAD and Your Studio ERP?"
+msgstr "Спремни да обједините 3D CAD и ERP вашег студија?"
+
+#. Option for the 'Client Type' (Select) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
+msgid "Real Estate Developer"
+msgstr "Инвеститор некретнина"
+
+#. Option for the 'Import Status' (Select) field in DocType 'Sahaab Bank
+#. Statement'
+#. Option for the 'Match Status' (Select) field in DocType 'Sahaab Bank
+#. Statement Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:73
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:62
+msgid "Reconciled"
+msgstr "Усклађено"
+
+#: sahaab/sahaab/doctype/site_installation/site_installation.py:17
+msgid "Record the client representative sign-off name before marking Handed Over."
+msgstr "Унесите име представника клијента за потпис пре означавања као Предато."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:313
+msgid "Redo (Ctrl+Y)"
+msgstr "Понови (Ctrl+Y)"
+
+#. Label of the reference_doctype (Data) field in DocType 'Sahaab Approval
+#. Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:20
+msgid "Reference DocType"
+msgstr "DocType референца"
+
+#. Label of the reference_name (Data) field in DocType 'Sahaab Approval
+#. Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:27
+msgid "Reference Name"
+msgstr "Назив референце"
+
+#. Label of the reference_number (Data) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:43
+msgid "Reference Number"
+msgstr "Број референце"
+
+#: sahaab/templates/includes/marketing_footer.html:30 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:14
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Refund Policy"
+msgstr "Политика повраћаја средстава"
+
+#: sahaab/www/refund.html:6
+msgid "Refund Policy — Sahaab"
+msgstr "Политика повраћаја новца — Sahaab"
+
+#. Option for the 'Wall / Slab Structure' (Select) field in DocType 'Site
+#. Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:116
+msgid "Reinforced Concrete"
+msgstr "Армирани бетон"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
+msgid "Rejected"
+msgstr "Одбијено"
+
+#. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
+msgid "Released to Workshop"
+msgstr "Пуштено у радионицу"
+
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:30
+msgid "Remarks"
+msgstr "Напомене"
+
+#: sahaab/sahaab/page/overview/overview.js:110
+msgid "Remove all Sahaab sample studio records?"
+msgstr "Уклонити све Sahaab примере записа студија?"
+
+#: sahaab/sahaab/page/overview/overview.js:104
+msgid "Remove sample data"
+msgstr "Уклони пробне податке"
+
+#: sahaab/api/demo_data.py:245
+msgid "Removed all Sahaab sample studio records."
+msgstr "Уклоњени су сви Sahaab примери записа студија."
+
+#. Label of the reported_on (Date) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:72
+msgid "Reported On"
+msgstr "Пријављено дана"
+
+#. Label of the requester (Link) field in DocType 'Sahaab Approval Request'
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:54
+msgid "Requester"
+msgstr "Подносилац захтева"
+
+#. Label of the is_required (Check) field in DocType 'Site Installation
+#. Checklist Item'
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:23
+msgid "Required"
+msgstr "Обавезно"
+
+#: sahaab/templates/emails/password_reset.html:12
+msgid "Reset Password"
+msgstr "Ресетуј лозинку"
+
+#: sahaab/templates/emails/password_reset.html:7
+msgid "Reset your Sahaab Studio password"
+msgstr "Ресетујте лозинку за Sahaab Studio"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56
+msgid "Resolved"
+msgstr "Решено"
+
+#. Label of the resolved_on (Date) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:77
+msgid "Resolved On"
+msgstr "Решено дана"
+
+#. Label of the result (Select) field in DocType 'Site Installation Checklist
+#. Item'
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:30
+msgid "Result"
+msgstr "Резултат"
+
+#: sahaab/sahaab/page/overview/overview.js:21
+msgid "Reusable AutoCAD profiles, steel brackets, treads & furniture assemblies"
+msgstr "Вишекратни AutoCAD профили, челични носачи, газишта и склопови намештаја"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:394
+msgid "Reusable studio AutoCAD & 3D assets. Drag any .DXF, .OBJ, .STL, .GLB, .STEP, or .DWG onto the canvas."
+msgstr ""
+"Вишекратни AutoCAD и 3D ресурси студија. Превуците било коју .DXF, .OBJ, .STL, .GLB, .STEP или .DWG датотеку на радну"
+" површину."
+
+#. Option for the 'Match Status' (Select) field in DocType 'Sahaab Bank
+#. Statement Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:62
+msgid "Reviewed"
+msgstr "Прегледано"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1127
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:18
+msgid "Revision"
+msgstr "Ревизија"
+
+#. Label of the revision_label (Data) field in DocType 'Sahaab Design Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:50
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1012
+msgid "Revision Label"
+msgstr "Ознака ревизије"
+
+#. Label of the revision_number (Int) field in DocType 'Sahaab Design Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:42
+msgid "Revision Number"
+msgstr "Број ревизије"
+
+#: sahaab/flow/tools.py:62
+msgid "Revision not found"
+msgstr "Ревизија није пронађена"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1082
+msgid "Revision saved!"
+msgstr "Ревизија је сачувана!"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:354
+msgid "Right"
+msgstr "Десно"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:795
+msgid "Rise"
+msgstr "Висина степеника"
+
+#: sahaab/api/cad_studio.py:134
+#, python-brace-format
+msgid "Riser height {0} mm is outside ideal comfort range (150–200 mm)."
+msgstr "Висина чела степеника {0} mm је ван идеалног опсега удобности (150–200 mm)."
+
+#: sahaab/api/cad_studio.py:132
+#, python-brace-format
+msgid "Riser height {0} mm is outside structural range (120–230 mm)."
+msgstr "Висина чела степеника {0} mm је ван конструктивног опсега (120–230 mm)."
+
+#. Label of the component_role (Data) field in DocType 'Cutlist Line Item'
+#. Label of the role (Select) field in DocType 'Sahaab Flow Message'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:31
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:23
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:27
+msgid "Role"
+msgstr "Улога"
+
+#. Label of the space_name (Data) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:76
+msgid "Room / Space Name"
+msgstr "Назив просторије / простора"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:335
+msgid "Rotate"
+msgstr "Ротирај"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:335
+msgid "Rotate (R)"
+msgstr "Ротирај (R)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:898
+msgid "Rotation (X / Y / Z deg)"
+msgstr "Ротација (X / Y / Z степ.)"
+
+#. Label of the roughness (Float) field in DocType 'Material Finish Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:98
+msgid "Roughness (0-1)"
+msgstr "Храпавост (0-1)"
+
+#. Label of the rule_name (Data) field in DocType 'Sahaab Approval Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:19
+msgid "Rule Name"
+msgstr "Назив правила"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:347
+msgid "Ruler"
+msgstr "Лењир"
+
+#: sahaab/sahaab/page/import_data/import_data.js:25
+msgid "Run Validated Import"
+msgstr "Покрени валидирани увоз"
+
+#: sahaab/www/index.html:132
+msgid "Run Your Interior Studio & Workshop in Your Team's Native Language"
+msgstr "Водите ваш студио за ентеријер и радионицу на матерњем језику вашег тима"
+
+#: sahaab/sahaab/page/overview/overview.js:99
+msgid "SAMPLE STUDIO DATA ACTIVE"
+msgstr "АКТИВНИ СУ ПРИМЕРИ ПОДАТАКА СТУДИЈА"
+
+#. Label of the sha256 (Data) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:57
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:13
+msgid "SITE HANDOVER CERTIFICATE"
+msgstr "ЗАПИСНИК О ПРИМОПРЕДАЈИ НА ТЕРЕНУ"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "STEP"
+msgstr "STEP"
+
+#. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
+msgid "STL"
+msgstr "STL"
+
+#: sahaab/www/terms.html:15
+msgid ""
+"Sahaab (sahaab.app) is operated by Bekheet LLC. By provisioning or accessing a Sahaab Studio workspace, you agree to "
+"these Terms of Service."
+msgstr ""
+"Платформом Sahaab (sahaab.app) управља Bekheet LLC. Активирањем или приступањем Sahaab Studio радном простору "
+"прихватате ове Услове коришћења."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:407
+msgid "Sahaab 3D CAD · Ready"
+msgstr "Sahaab 3D CAD · Спремно"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:76
+msgid "Sahaab Approval Request"
+msgstr "Sahaab захтев за одобрење"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:72
+msgid "Sahaab Approval Rule"
+msgstr "Sahaab правило одобрења"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:84
+msgid "Sahaab Bank Statement"
+msgstr "Sahaab банковни извод"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:85
+msgid "Sahaab Bank Statement Transaction"
+msgstr "Sahaab трансакција банковног извода"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:67
+msgid "Sahaab CAD Artifact"
+msgstr "Sahaab CAD артефакт"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:102
+msgid "Sahaab CAD Job"
+msgstr "Sahaab CAD задатак"
+
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:167
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:14
+msgid "Sahaab Design Revision"
+msgstr "Sahaab ревизија дизајна"
+
+#. Name of a role
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:140
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:150
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:125
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:168
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:146
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:101
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:97
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:109
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:110
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:92
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:127
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:192
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:75
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:67
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:81
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:153
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:133 sahaab/sahaab/doctype/site_survey/site_survey.json:167
+msgid "Sahaab Fabrication Engineer"
+msgstr "Sahaab инжењер израде"
+
+#: sahaab/www/pricing.html:60
+msgid "Sahaab Flow AI Copilot (20 Audited Studio Tools)"
+msgstr "Sahaab Flow AI копилот (20 ревидираних алата студија)"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:50
+msgid "Sahaab Flow Conversation"
+msgstr "Sahaab Flow разговор"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:42
+msgid "Sahaab Flow Message"
+msgstr "Sahaab Flow порука"
+
+#: sahaab/www/index.html:110
+msgid "Sahaab Flow Studio AI Copilot"
+msgstr "Sahaab Flow студијски AI копилот"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:56
+msgid "Sahaab Flow Tool Audit"
+msgstr "Sahaab Flow ревизија алата"
+
+#. Name of a role
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:133
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:143
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:118
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:161
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:139
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:94
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:90
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:102
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:103
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:85
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:120
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:185
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:68
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:60
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:74
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:146
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:126 sahaab/sahaab/doctype/site_survey/site_survey.json:160
+msgid "Sahaab Interior Designer"
+msgstr "Sahaab дизајнер ентеријера"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:58
+msgid "Sahaab Settings"
+msgstr "Sahaab подешавања"
+
+#. Name of a role
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:147
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:157
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:132
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:175
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:153
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:108
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:104
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:116
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:117
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:99
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:134
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:199
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:82
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:74
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:88
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:160
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:140 sahaab/sahaab/doctype/site_survey/site_survey.json:174
+msgid "Sahaab Site Installer"
+msgstr "Sahaab теренски монтажер"
+
+#. Name of a Workspace
+#: sahaab/config/desktop.py:9 sahaab/sahaab/page/overview/overview.js:4
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:10
+msgid "Sahaab Studio"
+msgstr "Sahaab Studio"
+
+#: sahaab/www/checkout.py:10
+msgid "Sahaab Studio Checkout"
+msgstr "Sahaab Studio наплата"
+
+#. Name of a role
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:126
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:136
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:111
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:154
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:132
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:87
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:83
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:95
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:96
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:78
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:113
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:178
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:61
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:53
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:67
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:139
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:119 sahaab/sahaab/doctype/site_survey/site_survey.json:153
+msgid "Sahaab Studio Manager"
+msgstr "Sahaab менаџер студија"
+
+#: sahaab/www/setup.html:6 sahaab/www/setup.py:17
+msgid "Sahaab Studio Setup"
+msgstr "Подешавање Sahaab Studio"
+
+#: sahaab/www/terms.html:19
+msgid ""
+"Sahaab provides parametric geometry helpers and Blondel staircase calculations as design aids. Final structural "
+"engineering approval and local building code sign-off remain the responsibility of a licensed engineer."
+msgstr ""
+"Sahaab пружа помоћне алате за параметарску геометрију и Blondel прорачуне степеница као подршку при пројектовању. "
+"Коначно одобрење грађевинске конструкције и усклађеност са локалним грађевинским прописима остају одговорност "
+"овлашћеног инжењера."
+
+#: sahaab/www/index.html:6
+msgid "Sahaab — Browser 3D CAD & ERP for Interior Designers, Staircases & Custom Furniture"
+msgstr "Sahaab — 3D CAD у прегледачу и ERP за дизајнере ентеријера, степенице и намештај по мери"
+
+#. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
+#. Rule'
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28
+msgid "Sales Invoice"
+msgstr "Излазна фактура"
+
+#. Label of the sales_order (Link) field in DocType 'Interior Design Project'
+#. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
+#. Rule'
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:107
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:22
+msgid "Sales Order"
+msgstr "Продајна поруџбина"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:306
+msgid "Sample .DXF"
+msgstr "Пример .DXF"
+
+#: sahaab/sahaab/page/overview/overview.js:134
+msgid "Sample data loaded."
+msgstr "Пробни подаци су учитани."
+
+#: sahaab/sahaab/page/overview/overview.js:112
+msgid "Sample data removed."
+msgstr "Пробни подаци су уклоњени."
+
+#: sahaab/api/demo_data.py:212
+msgid "Sample interior design projects, 3D CAD revisions, survey, and installation schedule loaded."
+msgstr "Учитани су примери пројеката дизајна ентеријера, 3D CAD ревизија, снимања и распореда монтаже."
+
+#: sahaab/api/demo_data.py:36
+msgid "Sample interior studio data is already active."
+msgstr "Примери података студија за ентеријер су већ активни."
+
+#: sahaab/sahaab/page/overview/overview.js:100
+msgid ""
+"Sample luxury villa staircase, walnut conference table, wardrobe project, site survey, and installation checklist are"
+" loaded."
+msgstr ""
+"Учитани су примери степеница луксузне виле, конференцијског стола од ораха, пројекта ормара, снимања терена и "
+"контролне листе за монтажу."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:397
+msgid "Save Active Scene to Asset Library"
+msgstr "Сачувај активну сцену у библиотеку ресурса"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1149
+msgid "Save Asset"
+msgstr "Сачувај ресурс"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1042
+msgid "Save Immutable 3D CAD Revision & Workshop Cutlist"
+msgstr "Сачувај непроменљиву 3D CAD ревизију и радионичку кројну листу"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1044
+msgid "Save Revision"
+msgstr "Сачувај ревизију"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:324
+msgid "Save Revision & Cutlist"
+msgstr "Сачувај ревизију и кројну листу"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1138
+msgid "Save to Studio CAD Asset Library"
+msgstr "Сачувај у библиотеку CAD ресурса студија"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1166
+#, python-brace-format
+msgid "Saved CAD Asset {0}"
+msgstr "Сачуван CAD ресурс {0}"
+
+#: sahaab/api/cad_studio.py:281
+#, python-brace-format
+msgid "Saved Revision {0} and generated Workshop Cutlist {1}."
+msgstr "Сачувана је ревизија {0} и генерисана радионичка кројна листа {1}."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1081
+#, python-brace-format
+msgid "Saved {0}"
+msgstr "Сачувано {0}"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1062
+msgid "Saving 3D Revision & Workshop Cutlist..."
+msgstr "Чување 3D ревизије и радионичке кројне листе..."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:336
+msgid "Scale"
+msgstr "Размера"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:336
+msgid "Scale (S)"
+msgstr "Размера (S)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:906
+msgid "Scale (X / Y / Z)"
+msgstr "Размера (X / Y / Z)"
+
+#. Option for the 'Status' (Select) field in DocType 'Site Installation'
+#. Option for the 'Status' (Select) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:53 sahaab/sahaab/doctype/site_survey/site_survey.json:66
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:18
+msgid "Scheduled"
+msgstr "Заказано"
+
+#. Label of the scheduled_date (Date) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:69
+msgid "Scheduled Date"
+msgstr "Заказани датум"
+
+#: sahaab/api/dashboard.py:63
+msgid "Scheduled Installations"
+msgstr "Заказане монтаже"
+
+#: sahaab/public/js/sahaab-desk.js:48
+msgid "Search 41 languages..."
+msgstr "Претражите 41 језик..."
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Seating / Furniture"
+msgstr "Седење / Намештај"
+
+#: sahaab/www/checkout.html:18
+msgid "Secure subscription billing powered by Paddle / Stripe. Taxes & VAT invoices are generated automatically."
+msgstr "Безбедна наплата претплате коју покреће Paddle / Stripe. Порези и ПДВ фактуре се генеришу аутоматски."
+
+#: sahaab/www/privacy.html:18
+msgid "Security & Contact"
+msgstr "Безбедност и контакт"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:52
+msgid "Select Invoice..."
+msgstr "Изаберите фактуру..."
+
+#: sahaab/sahaab/page/subscription_billing/subscription_billing.js:50
+#, python-brace-format
+msgid "Select {0}"
+msgstr "Изаберите {0}"
+
+#: sahaab/www/checkout.html:16
+msgid "Selected Plan"
+msgstr "Изабрани план"
+
+#: sahaab/www/contact.html:26
+msgid "Send Inquiry"
+msgstr "Пошаљи упит"
+
+#: sahaab/templates/emails/new_user.html:17
+msgid "Sent by Sahaab Studio · sahaab.app"
+msgstr "Послато преко Sahaab Studio · sahaab.app"
+
+#: sahaab/templates/emails/new_user.html:13
+msgid "Set Password & Open Studio"
+msgstr "Постави лозинку и отвори студио"
+
+#: sahaab/www/setup.html:34
+msgid "Set your studio identity, architectural units, and workspace language. Ready in 10 seconds."
+msgstr "Подесите идентитет вашег студија, архитектонске јединице и језик радног простора. Спремно за 10 секунди."
+
+#: sahaab/www/setup.html:99
+msgid "Setting up your 3D Studio..."
+msgstr "Подешавање вашег 3D студија..."
+
+#. Label of the severity (Select) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:46
+msgid "Severity"
+msgstr "Озбиљност"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:357
+msgid "Shaded"
+msgstr "Сенчено"
+
+#. Option for the 'Category' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:43
+msgid "Sheet Board (MDF/Plywood)"
+msgstr "Плочасти материјал (MDF/шперплоча)"
+
+#: sahaab/templates/includes/marketing_nav.html:20 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
+#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
+#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Sign In"
+msgstr "Пријави се"
+
+#. Label of the client_signoff_date (Date) field in DocType 'Site Installation'
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:113
+msgid "Sign-Off Date"
+msgstr "Датум потписа примопредаје"
+
+#: sahaab/www/pricing.html:16
+msgid "Simple, Studio-Friendly Pricing"
+msgstr "Једноставне цене прилагођене студијима"
+
+#. Label of the site_notes (Text) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:132
+msgid "Site Access & Survey Notes"
+msgstr "Приступ градилишту и напомене са снимања"
+
+#. Label of the site_address (Small Text) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:82
+msgid "Site Address"
+msgstr "Адреса градилишта"
+
+#. Label of the dxf_plan_file (Attach) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:127
+msgid "Site AutoCAD DXF / Plan File"
+msgstr "AutoCAD DXF / датотека плана терена"
+
+#. Name of a DocType
+#. Label of the site_installation (Link) field in DocType 'Site Snag Issue'
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:128
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:32
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:26
+msgid "Site Installation"
+msgstr "Монтажа на терену"
+
+#. Name of a DocType
+#: sahaab/sahaab/doctype/site_installation_checklist_item/site_installation_checklist_item.json:48
+msgid "Site Installation Checklist Item"
+msgstr "Ставка контролне листе за монтажу на терену"
+
+#: sahaab/www/index.html:105
+msgid "Site Installation QA & Snag Tracking"
+msgstr "QA контрола монтаже на терену и праћење недостатака"
+
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:46
+msgid "Site Installation Supervisor"
+msgstr "Надзорник монтаже на терену"
+
+#. Label of a shortcut in the Sahaab Studio Workspace
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:39
+msgid "Site Installations"
+msgstr "Монтаже на терену"
+
+#: sahaab/sahaab/page/overview/overview.js:24
+msgid "Site Installations & Snags"
+msgstr "Монтаже на терену и недостаци"
+
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:108
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:27
+msgid "Site Snag Issue"
+msgstr "Недостатак на терену"
+
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:22
+msgid "Site Supervisor"
+msgstr "Надзорник терена"
+
+#. Label of the site_survey (Link) field in DocType 'Interior Design Project'
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:78
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:142 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:25
+msgid "Site Survey"
+msgstr "Снимање терена"
+
+#: sahaab/api/dashboard.py:57
+msgid "Site Surveys"
+msgstr "Снимања терена"
+
+#: sahaab/sahaab/page/overview/overview.js:23
+msgid "Site Surveys & Laser Dims"
+msgstr "Снимања терена и ласерске мере"
+
+#: sahaab/www/pricing.html:46
+msgid "Site Surveys, Installations, QA Handover & Snags"
+msgstr "Снимања терена, монтаже, QA примопредаја и недостаци"
+
+#. Label of the dim_x_mm (Float) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:82
+msgid "Size X (mm)"
+msgstr "Димензија X (mm)"
+
+#. Label of the dim_y_mm (Float) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:88
+msgid "Size Y (mm)"
+msgstr "Димензија Y (mm)"
+
+#. Label of the dim_z_mm (Float) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:94
+msgid "Size Z (mm)"
+msgstr "Димензија Z (mm)"
+
+#. Label of the subject (Data) field in DocType 'Site Snag Issue'
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:25
+msgid "Snag Subject"
+msgstr "Предмет недостатка"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:338
+msgid "Snap"
+msgstr "Прихват"
+
+#: sahaab/templates/includes/marketing_nav.html:9 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
+#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
+#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Solutions"
+msgstr "Решења"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:678
+msgid "Source Drawing Units"
+msgstr "Јединице изворног цртежа"
+
+#. Label of the source_units (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:49
+msgid "Source Units"
+msgstr "Изворне јединице"
+
+#: sahaab/www/index.html:44
+msgid "Spiral"
+msgstr "Спиралне"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:33
+msgid "Stage"
+msgstr "Фаза"
+
+#. Option for the 'Design Category' (Select) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39 sahaab/www/index.html:43
+msgid "Staircase"
+msgstr "Степениште"
+
+#: sahaab/templates/includes/marketing_footer.html:16 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Staircases & Furniture"
+msgstr "Степенице и намештај"
+
+#: sahaab/sahaab/page/overview/overview.js:20
+msgid "Staircases, bespoke furniture, kitchens, millwork & full fit-outs"
+msgstr "Степенице, намештај по мери, кухиње, столарија и комплетно опремање"
+
+#: sahaab/flow/agents.py:42
+#, python-brace-format
+msgid "Standard 3000 mm / 16-riser check: Rise {0} mm, Going {1} mm, Blondel 2R+G = {2} mm ({3}° pitch)."
+msgstr "Стандардна провера за 3000 mm / 16 висина: висина {0} mm, газиште {1} mm, Blondel 2R+G = {2} mm (нагиб {3}°)."
+
+#. Label of the unit_rate (Currency) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:68
+msgid "Standard Rate"
+msgstr "Стандардна цена"
+
+#. Label of the thickness_mm (Float) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:75
+msgid "Standard Thickness (mm)"
+msgstr "Стандардна дебљина (mm)"
+
+#: sahaab/www/index.html:156
+msgid "Start 14-Day Free Trial"
+msgstr "Започни 14-дневни бесплатни пробни период"
+
+#: sahaab/www/index.html:29
+msgid "Start 14-Day Free Trial →"
+msgstr "Започни 14-дневни бесплатни пробни период →"
+
+#: sahaab/templates/includes/marketing_nav.html:21 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
+#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/pricing.html:33 sahaab/www/pricing.html:66
+#: sahaab/www/privacy.html:11 sahaab/www/refund.html:11 sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Start Free Trial"
+msgstr "Започни бесплатни пробни период"
+
+#: sahaab/www/pricing.html:50
+msgid "Start Free Trial →"
+msgstr "Започни бесплатни пробни период →"
+
+#: sahaab/www/start-trial.html:6
+msgid "Start Your 14-Day Free Trial — Sahaab"
+msgstr "Започните ваш 14-дневни бесплатни пробни период — Sahaab"
+
+#: sahaab/www/pricing.html:22
+msgid "Starter Studio"
+msgstr "Почетни студио"
+
+#: sahaab/www/start-trial.html:37
+msgid "Starter Studio ($49/mo)"
+msgstr "Почетни студио ($49/мес.)"
+
+#. Label of the statement_reference (Data) field in DocType 'Sahaab Bank
+#. Statement'
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:21
+msgid "Statement Reference"
+msgstr "Референца извода"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:67
+msgid "Statement Title"
+msgstr "Назив извода"
+
+#. Label of the status (Select) field in DocType 'Cutlist Takeoff Sheet'
+#. Label of the status (Select) field in DocType 'Interior Design Project'
+#. Label of the status (Select) field in DocType 'Sahaab Approval Request'
+#. Label of the status (Select) field in DocType 'Sahaab CAD Job'
+#. Label of the status (Select) field in DocType 'Sahaab Flow Conversation'
+#. Label of the status (Select) field in DocType 'Sahaab Flow Tool Audit'
+#. Label of the status (Select) field in DocType 'Site Installation'
+#. Label of the status (Select) field in DocType 'Site Snag Issue'
+#. Label of the status (Select) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:49
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:46
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:46
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:40
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:31
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:37
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:51
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:54 sahaab/sahaab/doctype/site_survey/site_survey.json:64
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:36
+msgid "Status"
+msgstr "Статус"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:966
+msgid "Steel / Metal"
+msgstr "Челик / Метал"
+
+#. Label of the steel_length_m (Float) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:109
+msgid "Steel / Metal Length (m)"
+msgstr "Дужина челика / метала (m)"
+
+#. Option for the 'Wall / Slab Structure' (Select) field in DocType 'Site
+#. Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:116
+msgid "Steel Frame"
+msgstr "Челични рам"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Steel Support"
+msgstr "Челични ослонац"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Stringer"
+msgstr "Образни носач"
+
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:49
+msgid "Structural Metal"
+msgstr "Конструктивни метал"
+
+#. Option for the 'Category' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:43
+msgid "Structural Steel"
+msgstr "Конструктивни челик"
+
+#: sahaab/www/setup.html:38 sahaab/www/start-trial.html:20
+msgid "Studio / Workshop Name"
+msgstr "Назив студија / радионице"
+
+#: sahaab/api/dashboard.py:87 sahaab/sahaab/page/overview/overview.js:26
+msgid "Studio Clients & Architects"
+msgstr "Клијенти студија и архитекте"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:12
+msgid "Studio Overview"
+msgstr "Преглед студија"
+
+#. Label of the sec_pref (Section Break) field in DocType 'Interior Client
+#. Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:73
+msgid "Studio Preferences"
+msgstr "Подешавања студија"
+
+#: sahaab/sahaab/page/subscription_billing/subscription_billing.js:34
+msgid "Studio Seats"
+msgstr "Корисничка места студија"
+
+#. Label of the studio_specialties (Small Text) field in DocType 'Sahaab
+#. Settings'
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:48
+msgid "Studio Specialties"
+msgstr "Специјалности студија"
+
+#: sahaab/sahaab/page/overview/overview.js:46
+msgid "Studio operations overview"
+msgstr "Преглед пословања студија"
+
+#: sahaab/flow/agents.py:68
+#, python-brace-format
+msgid ""
+"Studio snapshot: {0} active design projects, {1} 3D revisions, {2} CAD assets, {3} cutlist sheets, {4} scheduled "
+"installations, and {5} open site snags."
+msgstr ""
+"Пресек стања студија: {0} активних пројеката дизајна, {1} 3D ревизија, {2} CAD ресурса, {3} листова кројних листа, "
+"{4} заказаних монтажа и {5} отворених недостатака на терену."
+
+#. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:58
+msgid "Submitted for Review"
+msgstr "Послато на преглед"
+
+#: sahaab/sahaab/page/overview/overview.js:15 sahaab/sahaab/page/subscription_billing/subscription_billing.js:4
+msgid "Subscription & Billing"
+msgstr "Претплата и наплата"
+
+#. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:58
+msgid "Superseded"
+msgstr "Замењено новијом"
+
+#. Label of the survey_date (Date) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:51
+msgid "Survey Date"
+msgstr "Датум снимања"
+
+#. Label of the survey_title (Data) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:30
+msgid "Survey Title"
+msgstr "Назив снимања"
+
+#. Label of the surveyed_by (Link) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:58
+msgid "Surveyed By"
+msgstr "Снимио/ла"
+
+#. Label of the hex_color (Data) field in DocType 'Material Finish Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:92
+msgid "Swatch Hex Color"
+msgstr "Hex боја узорка"
+
+#. Name of a role
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:119
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:129
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:104
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:147
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:125
+#: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:80
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:76
+#: sahaab/sahaab/doctype/sahaab_bank_statement/sahaab_bank_statement.json:88
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:89
+#: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:71
+#: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:106
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:171
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:54
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:46
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:60
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:62
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:132
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:112 sahaab/sahaab/doctype/site_survey/site_survey.json:146
+msgid "System Manager"
+msgstr "Систем менаџер"
+
+#: sahaab/www/index.html:45
+msgid "Table"
+msgstr "Табела"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Table Component"
+msgstr "Компонента стола"
+
+#. Label of the sheet_title (Data) field in DocType 'Cutlist Takeoff Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:27
+msgid "Takeoff Title"
+msgstr "Назив спецификације"
+
+#: sahaab/www/contact.html:15
+msgid "Talk to Our CAD & Studio ERP Engineers"
+msgstr "Разговарајте са нашим CAD и студијским ERP инжењерима"
+
+#. Label of the target_delivery_date (Date) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:128
+msgid "Target Delivery Date"
+msgstr "Циљни датум испоруке"
+
+#: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:48
+msgid "Taxes"
+msgstr "Порези"
+
+#. Option for the 'Category' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:43
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:48
+msgid "Tempered Glass"
+msgstr "Каљено стакло"
+
+#: sahaab/templates/includes/marketing_footer.html:28 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:14 sahaab/www/terms.html:23
+msgid "Terms of Service"
+msgstr "Услови коришћења"
+
+#: sahaab/www/terms.html:6
+msgid "Terms of Service — Sahaab"
+msgstr "Услови коришћења — Sahaab"
+
+#. Label of the territory (Link) field in DocType 'Interior Client Profile'
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:47
+msgid "Territory"
+msgstr "Територија"
+
+#: sahaab/www/contact.html:28
+msgid "Thank you! Our Sahaab engineering team will reply within 1 business day (hello@sahaab.app)."
+msgstr "Хвала вам! Наш Sahaab инжењерски тим ће одговорити у року од 1 радног дана (hello@sahaab.app)."
+
+#: sahaab/www/index.html:26
+msgid ""
+"The all-in-one cloud ERP built for interior design studios, bespoke staircase builders, and custom furniture "
+"workshops. Import AutoCAD .DXF/.DWG & .STEP models, model parametrically in your browser, and turn every 3D revision "
+"into CNC cutlists, BOMs, quotations, work orders, and site handovers."
+msgstr ""
+"Свеобухватни ERP у облаку направљен за студије за дизајн ентеријера, градитеље степеница по мери и радионице "
+"намештаја по мери. Увозите AutoCAD .DXF/.DWG и .STEP моделе, моделујте параметарски у прегледачу и претворите сваку "
+"3D ревизију у CNC кројне листе, BOM, понуде, радне налоге и примопредаје на терену."
+
+#: sahaab/flow/agents.py:34
+#, python-brace-format
+msgid "There are {0} open site snag issue(s)."
+msgstr "Постоји {0} отворених недостатака на терену."
+
+#. Label of the thickness_mm (Float) field in DocType 'Cutlist Line Item'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:58
+msgid "Thickness (mm)"
+msgstr "Дебљина (mm)"
+
+#: sahaab/api/cad_studio.py:336
+msgid "This revision has no cutlist items. Add parts in the 3D CAD Studio first."
+msgstr "Ова ревизија нема ставки кројне листе. Прво додајте делове у 3D CAD студију."
+
+#. Option for the 'Category' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:43
+msgid "Timber & Veneer"
+msgstr "Дрво и фурнир"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:958
+#: sahaab/sahaab/print_format/sahaab_design_proposal/sahaab_design_proposal.html:47
+msgid "Timber / Board"
+msgstr "Дрво / Плоча"
+
+#. Label of the board_area_sqm (Float) field in DocType 'Sahaab Design
+#. Revision'
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:97
+msgid "Timber / Board Area (m2)"
+msgstr "Површина дрвета / плоча (m2)"
+
+#. Option for the 'Wall / Slab Structure' (Select) field in DocType 'Site
+#. Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:116
+msgid "Timber Frame"
+msgstr "Дрвени рам"
+
+#. Label of the title (Data) field in DocType 'Sahaab Flow Conversation'
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:16
+msgid "Title"
+msgstr "Наслов"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:832
+msgid "Toggle Visibility"
+msgstr "Промени видљивост"
+
+#. Label of the tool_name (Data) field in DocType 'Sahaab Flow Tool Audit'
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:23
+msgid "Tool Name"
+msgstr "Назив алата"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:352
+msgid "Top"
+msgstr "Горе"
+
+#. Label of the total_area_sqm (Float) field in DocType 'Cutlist & Takeoff
+#. Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:101
+msgid "Total Area (m2)"
+msgstr "Укупна површина (m2)"
+
+#. Label of the total_linear_m (Float) field in DocType 'Cutlist & Takeoff
+#. Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:107
+msgid "Total Linear (m)"
+msgstr "Укупно линеарно (m)"
+
+#. Label of the total_material_cost (Currency) field in DocType 'Cutlist &
+#. Takeoff Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:113
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:56
+msgid "Total Material Cost"
+msgstr "Укупан трошак материјала"
+
+#. Label of the total_parts (Int) field in DocType 'Cutlist Takeoff Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:95
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:54
+msgid "Total Parts"
+msgstr "Укупно делова"
+
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:55
+msgid "Total Timber/Board Area"
+msgstr "Укупна површина дрвета/плоча"
+
+#. Label of the sec_tot (Section Break) field in DocType 'Cutlist & Takeoff
+#. Sheet'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:90
+msgid "Totals"
+msgstr "Укупно"
+
+#: sahaab/www/index.html:101
+msgid ""
+"Track solid oak slabs, walnut veneer sheets, tempered glass, and brushed brass hardware across warehouses, Work "
+"Orders, and supplier Purchase Orders."
+msgstr ""
+"Пратите плоче од масивног храста, листове ораховог фурнира, каљено стакло и окове од брушеног месинга кроз складишта,"
+" радне налоге и наруџбенице добављачима."
+
+#. Label of the transaction_date (Date) field in DocType 'Sahaab Bank Statement
+#. Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:29
+msgid "Transaction Date"
+msgstr "Датум трансакције"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:92
+msgid "Transaction reconciled"
+msgstr "Трансакција је усаглашена"
+
+#. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
+msgid "Tread"
+msgstr "Газиште"
+
+#. Label of the triangle_count (Int) field in DocType 'CAD Model Asset'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:71
+msgid "Triangles"
+msgstr "Троуглови"
+
+#: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:34
+msgid "Type"
+msgstr "Врста"
+
+#: sahaab/api/billing.py:118
+#, python-brace-format
+msgid "Unable to start billing checkout: {0}"
+msgstr "Није могуће покренути наплату: {0}"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:312
+msgid "Undo (Ctrl+Z)"
+msgstr "Опозови (Ctrl+Z)"
+
+#: sahaab/api/data_import.py:64
+#, python-brace-format
+msgid "Unknown import target: {0}"
+msgstr "Непознато одредиште увоза: {0}"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:914
+msgid "Unlock"
+msgstr "Откључај"
+
+#. Option for the 'Match Status' (Select) field in DocType 'Sahaab Bank
+#. Statement Transaction'
+#: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:62
+msgid "Unmatched"
+msgstr "Подударање поништено"
+
+#: sahaab/api/cad_studio.py:175
+msgid "Untitled 3D Studio Design"
+msgstr "Неименовани 3D дизајн студија"
+
+#: sahaab/www/pricing.html:59
+msgid "Up to 100 Users & 2,000 Design Projects"
+msgstr "До 100 корисника и 2.000 пројеката дизајна"
+
+#: sahaab/www/pricing.html:43
+msgid "Up to 20 Users & 250 Active Design Projects"
+msgstr "До 20 корисника и 250 активних пројеката дизајна"
+
+#: sahaab/www/pricing.html:26
+msgid "Up to 5 Studio Users & 25 Active Projects"
+msgstr "До 5 корисника студија и 25 активних пројеката"
+
+#: sahaab/www/checkout.html:15
+msgid "Upgrade Your Sahaab Studio Plan"
+msgstr "Надоградите ваш Sahaab Studio план"
+
+#. Option for the 'Category' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:43
+msgid "Upholstery & Fabric"
+msgstr "Тапацирање и тканине"
+
+#: sahaab/sahaab/page/import_data/import_data.js:21
+msgid "Upload CSV File"
+msgstr "Отпреми CSV датотеку"
+
+#. Label of the owner_user (Link) field in DocType 'Sahaab Flow Conversation'
+#. Option for the 'Role' (Select) field in DocType 'Sahaab Flow Message'
+#. Label of the actor (Link) field in DocType 'Sahaab Flow Tool Audit'
+#: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:23
+#: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:25
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:30
+msgid "User"
+msgstr "Корисник"
+
+#. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
+#. Option for the 'Status' (Select) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:66
+#: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:29
+msgid "Verified"
+msgstr "Верификовано"
+
+#: sahaab/www/index.html:157
+msgid "View Plans & Pricing"
+msgstr "Погледај планове и цене"
+
+#: sahaab/sahaab/page/overview/overview.js:80
+msgid "View records"
+msgstr "Прикажи евиденције"
+
+#: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:13
+msgid "WORKSHOP CUTLIST"
+msgstr "РАДИОНИЧКА КРОЈНА ЛИСТА"
+
+#. Label of the wall_structure (Select) field in DocType 'Site Survey'
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:114
+msgid "Wall / Slab Structure"
+msgstr "Конструкција зида / плоче"
+
+#. Option for the 'Design Category' (Select) field in DocType 'Interior Design
+#. Project'
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
+msgid "Wall Paneling & Doors"
+msgstr "Зидне облоге и врата"
+
+#: sahaab/www/index.html:46
+msgid "Wardrobe"
+msgstr "Ормар"
+
+#. Label of the waste_factor_pct (Percent) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:81
+msgid "Waste Factor (%)"
+msgstr "Фактор отпада (%)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:321
+msgid "Wavefront .OBJ"
+msgstr "Wavefront .OBJ"
+
+#: sahaab/www/privacy.html:17
+msgid ""
+"We collect only account registration details, billing metadata processed via Paddle/Stripe, and workspace records you"
+" explicitly create."
+msgstr ""
+"Прикупљамо само податке за регистрацију налога, метаподатке наплате обрађене преко Paddle/Stripe и записе радног "
+"простора које изричито креирате."
+
+#: sahaab/website.py:19
+msgid "Welcome to Sahaab — Set your password to launch your studio workspace"
+msgstr "Добро дошли у Sahaab — Поставите лозинку да покренете радни простор вашег студија"
+
+#: sahaab/templates/emails/new_user.html:7
+msgid "Welcome to your Sahaab 3D CAD & Interior ERP Workspace"
+msgstr "Добро дошли у ваш Sahaab 3D CAD и ERP радни простор за ентеријер"
+
+#. Label of the width_mm (Float) field in DocType 'Cutlist Line Item'
+#. Label of the bbox_width_mm (Float) field in DocType 'Sahaab Design Revision'
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:51
+#: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:80
+msgid "Width (mm)"
+msgstr "Ширина (mm)"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:358
+msgid "Wire"
+msgstr "Жичани"
+
+#: sahaab/www/contact.html:22 sahaab/www/start-trial.html:32
+msgid "Work Email"
+msgstr "Пословни имејл"
+
+#. Label of the work_order (Link) field in DocType 'Cutlist Takeoff Sheet'
+#. Label of the work_order (Link) field in DocType 'Site Installation'
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:73
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:80
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:20
+msgid "Work Order"
+msgstr "Радни налог"
+
+#. Label of a Card Break in the Sahaab Studio Workspace
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:17
+msgid "Workshop & Fabrication"
+msgstr "Радионица и израда"
+
+#: sahaab/www/index.html:100
+msgid "Workshop CNC & Timber Inventory"
+msgstr "Залихе за CNC и дрво у радионици"
+
+#. Label of a shortcut in the Sahaab Studio Workspace
+#: sahaab/api/dashboard.py:51 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:38
+msgid "Workshop Cutlists"
+msgstr "Радионичке кројне листе"
+
+#: sahaab/sahaab/page/overview/overview.js:22
+msgid "Workshop Cutlists & BOMs"
+msgstr "Радионичке кројне листе и BOM"
+
+#: sahaab/www/pricing.html:45
+msgid "Workshop Work Orders, Stock, Purchasing & Approvals"
+msgstr "Радни налози радионице, залихе, набавка и одобрења"
+
+#: sahaab/www/setup.html:43
+msgid "Workspace Language (41 Languages)"
+msgstr "Језик радног простора (41 језик)"
+
+#: sahaab/templates/includes/marketing_footer.html:24 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Workspace Login"
+msgstr "Пријава у радни простор"
+
+#: sahaab/www/start-trial.html:86
+msgid "Workspace requested!"
+msgstr "Захтев за радни простор је послат!"
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:359
+msgid "X-Ray"
+msgstr "Рендген"
+
+#: sahaab/www/terms.html:17
+#, python-format
+msgid ""
+"You retain 100% ownership of all 3D CAD drawings (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), cutlists, architectural "
+"specifications, and business records uploaded to or generated in your isolated tenant database."
+msgstr ""
+"Задржавате 100% власништво над свим 3D CAD цртежима (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), кројним листама, "
+"архитектонским спецификацијама и пословним записима отпремљеним или генерисаним у вашој изолованој бази података."
+
+#: sahaab/flow/agents.py:48
+#, python-brace-format
+msgid "Your CAD library currently holds {0} imported 3D/AutoCAD model asset(s)."
+msgstr "Ваша CAD библиотека тренутно садржи {0} увезених 3D/AutoCAD ресурса модела."
+
+#: sahaab/www/start-trial.html:29
+msgid "Your Full Name"
+msgstr "Ваше пуно име"
+
+#: sahaab/www/contact.html:20
+msgid "Your Name"
+msgstr "Ваше име"
+
+#: sahaab/templates/emails/new_user.html:9
+msgid ""
+"Your architectural studio workspace is ready. Sign in to design bespoke staircases and custom furniture in your "
+"browser, import AutoCAD .DXF/.DWG models, and generate cutlists, BOMs, and quotations in one click."
+msgstr ""
+"Ваш радни простор архитектонског студија је спреман. Пријавите се да пројектујете степенице по мери и намештај по "
+"наруџбини у прегледачу, увозите AutoCAD .DXF/.DWG моделе и генеришете кројне листе, BOM и понуде једним кликом."
+
+#: sahaab/www/index.html:63
+msgid ""
+"Zero desktop installs or disconnected spreadsheets. Every 3D part carries real material pricing, waste factors, "
+"dimensions, and CNC cutlist data."
+msgstr ""
+"Без десктоп инсталација или неповезаних табела. Сваки 3D део носи стварне цене материјала, факторе отпада, димензије "
+"и податке за CNC кројну листу."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:578
+msgid "Zero geometry collisions detected — clean assembly!"
+msgstr "Није откривена ниједна колизија геометрије — чист склоп!"
+
+#. Option for the 'Source Units' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Preferred CAD Units' (Select) field in DocType 'Interior
+#. Client Profile'
+#. Option for the 'Default CAD Units' (Select) field in DocType 'Sahaab
+#. Settings'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:51
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:80
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:20
+msgid "cm"
+msgstr "cm"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Flow Tool Audit'
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:39
+msgid "completed"
+msgstr "завршено"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Flow Tool Audit'
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:39
+msgid "denied"
+msgstr "одбијено"
+
+#. Option for the 'Status' (Select) field in DocType 'Sahaab Flow Tool Audit'
+#: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:39
+msgid "failed"
+msgstr "неуспешно"
+
+#: sahaab/www/index.html:177
+msgid "glass"
+msgstr "стакло"
+
+#. Option for the 'Source Units' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Preferred CAD Units' (Select) field in DocType 'Interior
+#. Client Profile'
+#. Option for the 'Default CAD Units' (Select) field in DocType 'Sahaab
+#. Settings'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:51
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:80
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:20
+msgid "in"
+msgstr "in"
+
+#: sahaab/api/data_import.py:52
+msgid "label"
+msgstr "ознака"
+
+#. Option for the 'Source Units' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:51
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:62
+msgid "m"
+msgstr "m"
+
+#. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:62
+msgid "m2"
+msgstr "m2"
+
+#. Option for the 'Source Units' (Select) field in DocType 'CAD Model Asset'
+#. Option for the 'Preferred CAD Units' (Select) field in DocType 'Interior
+#. Client Profile'
+#. Option for the 'Default CAD Units' (Select) field in DocType 'Sahaab
+#. Settings'
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:51
+#: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:80
+#: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:20
+msgid "mm"
+msgstr "mm"
+
+#: sahaab/www/pricing.html:24 sahaab/www/pricing.html:41 sahaab/www/pricing.html:57
+msgid "mo"
+msgstr "мес."
+
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:809 sahaab/www/index.html:177
+msgid "parts"
+msgstr "делова"
+
+#: sahaab/www/index.html:177
+msgid "steel"
+msgstr "челик"
+
+#: sahaab/www/index.html:177
+msgid "timber"
+msgstr "дрво"
+

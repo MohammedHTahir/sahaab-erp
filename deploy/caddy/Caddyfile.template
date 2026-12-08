@@ -1,0 +1,41 @@
+# Sahaab Production Caddyfile Template (sahaab.app + *.sahaab.app)
+{
+    email ops@sahaab.app
+}
+
+sahaab.app, www.sahaab.app, *.sahaab.app {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+
+    encode zstd gzip
+
+    # Control Plane SaaS provisioning & billing API
+    handle /api/v1/* {
+        reverse_proxy 127.0.0.1:8090
+    }
+
+    # Socket.IO realtime (preserve Origin header for Frappe v16 CORS check)
+    handle /socket.io/* {
+        reverse_proxy 127.0.0.1:9000 {
+            header_up Host {host}
+            header_up Origin https://{host}
+        }
+    }
+
+    # Immutable hashed JS/CSS bundles only (never cache unhashed /assets/*)
+    @dist_assets path /assets/*/dist/*
+    header @dist_assets Cache-Control "public, max-age=31536000, immutable"
+
+    handle /assets/* {
+        root * /home/frappe/sahaab-bench/sites
+        file_server
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8000 {
+            header_up Host {host}
+            header_up X-Frappe-Site-Name {host}
+        }
+    }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Start Your 14-Day Free Trial — Sahaab") }}</title>
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+</head>
+<body class="sh-web">
+  {% include "sahaab/templates/includes/marketing_nav.html" %}
+  <div class="sh-container">
+    <div class="sh-form-box">
+      <h1 style="margin:0 0 8px;font-size:26px">{{ _("Launch Your Sahaab Studio Workspace") }}</h1>
+      <p style="color:var(--sh-muted);font-size:14px;margin:0 0 22px">
+        {{ _("14-day free trial with full Browser 3D CAD Studio & ERP. No credit card required.") }}
+      </p>
+      <form id="sh-trial-form">
+        <label>{{ _("Studio / Workshop Name") }}</label>
+        <input type="text" id="studio_name" required placeholder="e.g. Atelier Noor Staircases" />
+
+        <label>{{ _("Preferred Workspace URL") }}</label>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+          <input type="text" id="slug" required placeholder="atelier-noor" style="margin:0" />
+          <span style="font-size:14px;font-weight:700;color:var(--sh-muted);white-space:nowrap">.sahaab.app</span>
+        </div>
+
+        <label>{{ _("Your Full Name") }}</label>
+        <input type="text" id="full_name" required placeholder="Layla Al-Mansoor" />
+
+        <label>{{ _("Work Email") }}</label>
+        <input type="email" id="email" required placeholder="layla@atelier-noor.com" />
+
+        <label>{{ _("Plan") }}</label>
+        <select id="plan_code">
+          <option value="starter">{{ _("Starter Studio ($49/mo)") }}</option>
+          <option value="workshop" selected>{{ _("Design Workshop ($129/mo)") }}</option>
+          <option value="atelier">{{ _("Enterprise Atelier ($299/mo)") }}</option>
+        </select>
+
+        <button type="submit" class="sh-btn sh-btn-primary" style="width:100%" id="sh-trial-btn">
+          {{ _("Provision My 3D CAD Studio →") }}
+        </button>
+        <div id="sh-trial-msg" style="margin-top:14px;font-size:13px"></div>
+      </form>
+    </div>
+  </div>
+  {% include "sahaab/templates/includes/marketing_footer.html" %}
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("plan")) {
+      const sel = document.getElementById("plan_code");
+      if ([...sel.options].some(o => o.value === params.get("plan"))) sel.value = params.get("plan");
+    }
+    document.getElementById("studio_name").addEventListener("input", (e) => {
+      const slugEl = document.getElementById("slug");
+      if (!slugEl.dataset.touched) {
+        slugEl.value = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32);
+      }
+    });
+    document.getElementById("slug").addEventListener("input", (e) => { e.target.dataset.touched = "1"; });
+    document.getElementById("sh-trial-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("sh-trial-btn");
+      const msg = document.getElementById("sh-trial-msg");
+      btn.disabled = true;
+      msg.innerHTML = "{{ _('Provisioning your isolated Sahaab Studio workspace...') }}";
+      try {
+        const res = await fetch("/api/v1/trials/provision", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            studio_name: document.getElementById("studio_name").value,
+            slug: document.getElementById("slug").value,
+            full_name: document.getElementById("full_name").value,
+            email: document.getElementById("email").value,
+            plan_code: document.getElementById("plan_code").value,
+            language: "{{ sf_lang or 'en' }}"
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Provisioning request failed");
+        msg.innerHTML = `<div style="padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;color:#065f46">
+          ✅ {{ _("Workspace requested!") }} <b>${data.workspace_url || ""}</b>
+        </div>`;
+      } catch (err) {
+        msg.innerHTML = `<div style="color:#b91c1c">${err.message || err}</div>`;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

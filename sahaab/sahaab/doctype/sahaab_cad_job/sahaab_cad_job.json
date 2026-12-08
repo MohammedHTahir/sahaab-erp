@@ -1,0 +1,146 @@
+{
+  "actions": [],
+  "autoname": "CADJOB-.YYYY.-.#####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "design_revision",
+    "job_type",
+    "status",
+    "engine",
+    "col_1",
+    "idempotency_key",
+    "attempts",
+    "completed_on",
+    "sec_io",
+    "input_payload_json",
+    "output_summary_json",
+    "error_message"
+  ],
+  "fields": [
+    {
+      "fieldname": "design_revision",
+      "label": "Design Revision",
+      "fieldtype": "Link",
+      "options": "Sahaab Design Revision",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "job_type",
+      "label": "Job Type",
+      "fieldtype": "Select",
+      "options": "Generate Parametric STEP/FCStd\nImport AutoCAD DWG/STEP\nCompose Assembly\nExport Fabrication DXF",
+      "default": "Generate Parametric STEP/FCStd",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Queued\nProcessing\nCompleted\nFailed",
+      "default": "Queued",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "engine",
+      "label": "CAD Engine",
+      "fieldtype": "Select",
+      "options": "Browser Three.js\nCadQuery / OCCT\nFreeCAD 1.1",
+      "default": "CadQuery / OCCT"
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "idempotency_key",
+      "label": "Idempotency Key",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "attempts",
+      "label": "Attempts",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "completed_on",
+      "label": "Completed On",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "sec_io",
+      "label": "Payload & Logs",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "input_payload_json",
+      "label": "Input Payload JSON",
+      "fieldtype": "Code",
+      "options": "JSON"
+    },
+    {
+      "fieldname": "output_summary_json",
+      "label": "Output Summary JSON",
+      "fieldtype": "Code",
+      "options": "JSON"
+    },
+    {
+      "fieldname": "error_message",
+      "label": "Error Message",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Sahaab CAD Job",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "search_fields": "design_revision,job_type,status"
+}

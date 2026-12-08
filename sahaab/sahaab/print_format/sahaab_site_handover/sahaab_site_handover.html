@@ -1,0 +1,49 @@
+<style>
+  .sh-ho { font-family: "Inter", Arial, sans-serif; color: #1c1917; font-size: 12px; }
+  .sh-ho-hdr { display: flex; justify-content: space-between; border-bottom: 2px solid #0f766e; padding-bottom: 10px; margin-bottom: 16px; }
+  .sh-ho table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .sh-ho th { background: #141923; color: #ffffff; padding: 7px; text-align: left; font-size: 11px; }
+  .sh-ho td { padding: 7px; border-bottom: 1px solid #e2ddd3; }
+  .sh-sig-grid { display: flex; justify-content: space-between; gap: 24px; margin-top: 28px; }
+  .sh-sig-box { flex: 1; border-top: 1px solid #141923; padding-top: 8px; font-size: 11px; color: #475569; }
+</style>
+<div class="sh-ho">
+  <div class="sh-ho-hdr">
+    <div>
+      <div style="font-size:19px;font-weight:800;color:#141923">SAHAAB <span style="color:#0f766e">{{ _("SITE HANDOVER CERTIFICATE") }}</span></div>
+      <div style="font-size:11px;color:#64748b">{{ doc.installation_title }}</div>
+    </div>
+    <div style="text-align:right">
+      <div><b>{{ doc.name }}</b> · {{ doc.status }}</div>
+      <div style="font-size:11px;color:#64748b">{{ _("Scheduled") }}: {{ frappe.utils.formatdate(doc.scheduled_date) if doc.scheduled_date else "-" }}</div>
+    </div>
+  </div>
+
+  <p><b>{{ _("Design Project") }}:</b> {{ doc.design_project }} · <b>{{ _("Client") }}:</b> {{ doc.customer or "-" }} · <b>{{ _("Site Supervisor") }}:</b> {{ doc.site_supervisor or "-" }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>{{ _("QA Inspection Checkpoint") }}</th>
+        <th>{{ _("Verified") }}</th>
+        <th>{{ _("Remarks") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in doc.checklist %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ item.check_item }}</td>
+        <td>{{ "✓ PASS" if item.passed else "☐ PENDING" }}</td>
+        <td>{{ item.notes or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="sh-sig-grid">
+    <div class="sh-sig-box">{{ _("Site Installation Supervisor") }}<br>{{ doc.site_supervisor or "" }}</div>
+    <div class="sh-sig-box">{{ _("Client Acceptance & Handover Sign-Off") }}<br>{{ doc.client_signoff_name or "" }}</div>
+  </div>
+</div>

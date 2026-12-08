@@ -1,0 +1,270 @@
+"""Read-only reconstruction check for slotted tread mounting plates.
+
+Rebuilds each source plate from its rectangular blank, four circular clearance
+holes and one rounded-end slot. It preserves the source assembly and only
+reports geometry comparison metrics.
+"""
+from __future__ import print_function
+
+import json
+import math
+import os
+import traceback
+import sys
+
+sys.path.insert(0, os.environ.get('SAHAAB_ENGINE_DIR', '/opt/sahaab/engine'))
+from source_component_builders import build_slotted_plate_shape
+
+import FreeCAD as App
+import Part
+
+SOURCE_DIR = os.environ.get("SAHAAB_SOURCE_DIR", "/reference")
+REPORT_PATH = os.environ.get("SAHAAB_PLATE_REPORT", "/reports/slotted-plate-reconstruction.json")
+SOURCE_FILES = (
+    "Stair_Concept_Straight.FCStd",
+    "Stair_Concept_L_Shape.FCStd",
+    "Stair_Concept_U_Shape.FCStd",
+    "Stair_Concept_Spiral.FCStd",
+)
+TOLERANCE_MM = 0.05
+
+
+def vec2(point):
+    return (float(point.x), float(point.y))
+
+
+def unique_points(points, tolerance=0.01):
+    result = []
+    for point in points:
+        if not any(math.hypot(point[0] - other[0], point[1] - other[1]) <= tolerance for other in result):
+            result.append(point)
+    return result
+
+
+def curve_circle(edge):
+    curve = edge.Curve
+    try:
+        radius = float(curve.Radius)
+        center = curve.Center
+        return {"radius": radius, "center": App.Vector(center.x, center.y, center.z)}
+    except Exception:
+        return None
+
+
+def find_top_face(shape):
+    candidates = []
+    for face in shape.Faces:
+        try:
+            u0, u1, v0, v1 = face.ParameterRange
+            normal = face.normalAt((u0 + u1) / 2.0, (v0 + v1) / 2.0)
+            if normal.z > 0.999:
+                candidates.append(face)
+        except Exception:
+            pass
+    if not candidates:
+        raise RuntimeError("No upward-facing planar top face found.")
+    return max(candidates, key=lambda face: float(face.Area))
+
+
+def extract_plate_parameters(shape):
+    if shape.isNull() or not shape.isValid() or len(shape.Solids) != 1:
+        raise RuntimeError("Mounting plate must be one valid solid.")
+    top = find_top_face(shape)
+    wires = list(top.Wires)
+    outer_candidates = [wire for wire in wires if len(wire.Edges) == 4]
+    slot_candidates = [wire for wire in wires if len(wire.Edges) == 5]
+    hole_candidates = [wire for wire in wires if len(wire.Edges) == 1]
+    if len(outer_candidates) != 1 or len(slot_candidates) != 1 or len(hole_candidates) != 4:
+        raise RuntimeError(
+            "Expected one rectangular boundary, four circular holes and one capsule slot; got wires %s."
+            % [len(wire.Edges) for wire in wires]
+        )
+    outer = outer_candidates[0]
+    corners = unique_points([vec2(vertex.Point) for vertex in outer.Vertexes])
+    if len(corners) != 4:
+        raise RuntimeError("Rectangular blank did not yield four unique corners.")
+    short_edge = min(outer.Edges, key=lambda edge: float(edge.Length))
+    edge_vertices = short_edge.Vertexes
+    if len(edge_vertices) != 2:
+        raise RuntimeError("Could not infer local plate width axis.")
+    start = edge_vertices[0].Point
+    end = edge_vertices[1].Point
+    ux = float(end.x - start.x)
+    uy = float(end.y - start.y)
+    width = math.hypot(ux, uy)
+    if width <= 0.001:
+        raise RuntimeError("Invalid local plate width.")
+    ux /= width
+    uy /= width
+    # Upward top face normal is +Z. This makes u x v = +Z.
+    vx = -uy
+    vy = ux
+    long_edge = max(outer.Edges, key=lambda edge: float(edge.Length))
+    length = float(long_edge.Length)
+    center = (
+        sum(point[0] for point in corners) / 4.0,
+        sum(point[1] for point in corners) / 4.0,
+    )
+    normal = App.Vector(0, 0, 1)
+
+    hole_centers = []
+    hole_radii = []
+    for wire in hole_candidates:
+        if len(wire.Edges) != 1:
+            raise RuntimeError("Unexpected hole wire topology.")
+        circle = curve_circle(wire.Edges[0])
+        if circle is None:
+            raise RuntimeError("A circular hole edge could not be classified.")
+        hole_centers.append(circle["center"])
+        hole_radii.append(circle["radius"])
+
+    slot_circles = []
+    for edge in slot_candidates[0].Edges:
+        circle = curve_circle(edge)
+        if circle is not None:
+            if not any(
+                abs(circle["radius"] - existing["radius"]) < 0.01
+                and (circle["center"] - existing["center"]).Length < 0.01
+                for existing in slot_circles
+            ):
+                slot_circles.append(circle)
+    if len(slot_circles) != 2:
+        raise RuntimeError("Expected two circular slot ends; found %d." % len(slot_circles))
+    if abs(slot_circles[0]["radius"] - slot_circles[1]["radius"]) > 0.01:
+        raise RuntimeError("Slot end radii do not match.")
+    slot_radius = sum(item["radius"] for item in slot_circles) / 2.0
+    slot_centers = [item["center"] for item in slot_circles]
+    slot_centers.sort(key=lambda point: (point - App.Vector(center[0], center[1], point.z)).dot(App.Vector(ux, uy, 0)))
+
+    bounds = shape.BoundBox
+    return {
+        "center_xy_mm": center,
+        "u": (ux, uy),
+        "v": (vx, vy),
+        "width_mm": width,
+        "length_mm": length,
+        "thickness_mm": float(bounds.ZLength),
+        "z_min_mm": float(bounds.ZMin),
+        "hole_centers": hole_centers,
+        "hole_radii_mm": hole_radii,
+        "slot_centers": slot_centers,
+        "slot_radius_mm": slot_radius,
+    }
+
+
+def build_plate(parameters):
+    center = parameters["center_xy_mm"]
+    ux, uy = parameters["u"]
+    vx, vy = parameters["v"]
+    width = parameters["width_mm"]
+    length = parameters["length_mm"]
+    origin = [
+        center[0] - ux * width / 2.0 - vx * length / 2.0,
+        center[1] - uy * width / 2.0 - vy * length / 2.0,
+        parameters["z_min_mm"],
+    ]
+
+    def local(point):
+        dx = float(point.x) - origin[0]
+        dy = float(point.y) - origin[1]
+        return [dx * ux + dy * uy, dx * vx + dy * vy]
+
+    holes = [
+        {"center_mm": local(point), "radius_mm": radius}
+        for point, radius in zip(parameters["hole_centers"], parameters["hole_radii_mm"])
+    ]
+    slot = [local(point) for point in parameters["slot_centers"]]
+    return build_slotted_plate_shape({
+        "component_id": "verification-plate",
+        "origin_mm": origin,
+        "u_axis_xy": [ux, uy],
+        "width_mm": width,
+        "length_mm": length,
+        "thickness_mm": parameters["thickness_mm"],
+        "holes": holes,
+        "slot_start_mm": slot[0],
+        "slot_end_mm": slot[1],
+        "slot_radius_mm": parameters["slot_radius_mm"],
+    })
+
+
+def compare(source, rebuilt):
+    a = source.BoundBox
+    b = rebuilt.BoundBox
+    bounds_delta = max(
+        abs(float(a.XMin - b.XMin)), abs(float(a.XMax - b.XMax)),
+        abs(float(a.YMin - b.YMin)), abs(float(a.YMax - b.YMax)),
+        abs(float(a.ZMin - b.ZMin)), abs(float(a.ZMax - b.ZMax)),
+    )
+    volume_delta = abs(float(source.Volume) - float(rebuilt.Volume))
+    return {
+        "source_faces": len(source.Faces),
+        "rebuilt_faces": len(rebuilt.Faces),
+        "source_edges": len(source.Edges),
+        "rebuilt_edges": len(rebuilt.Edges),
+        "source_volume_mm3": round(float(source.Volume), 4),
+        "rebuilt_volume_mm3": round(float(rebuilt.Volume), 4),
+        "volume_delta_mm3": round(volume_delta, 6),
+        "bounds_delta_mm": round(bounds_delta, 6),
+        "valid": bool(rebuilt.isValid()),
+        "solid_count": len(rebuilt.Solids),
+        "passed": (
+            rebuilt.isValid()
+            and len(rebuilt.Solids) == 1
+            and bounds_delta <= TOLERANCE_MM
+            and volume_delta <= max(1.0, float(source.Volume) * 0.00001)
+        ),
+    }
+
+
+def main():
+    results = []
+    for filename in SOURCE_FILES:
+        path = os.path.join(SOURCE_DIR, filename)
+        if not os.path.isfile(path):
+            raise RuntimeError("Missing source reference: " + path)
+        doc = App.openDocument(path)
+        try:
+            for obj in doc.Objects:
+                label = (getattr(obj, "Label", "") + " " + getattr(obj, "Name", "")).lower()
+                if "slotted tread mounting plate" not in label or not hasattr(obj, "Shape"):
+                    continue
+                parameters = extract_plate_parameters(obj.Shape)
+                rebuilt = build_plate(parameters)
+                result = compare(obj.Shape, rebuilt)
+                result.update({
+                    "source_file": filename,
+                    "component": obj.Label,
+                    "parameters": {
+                        "width_mm": round(parameters["width_mm"], 5),
+                        "length_mm": round(parameters["length_mm"], 5),
+                        "thickness_mm": round(parameters["thickness_mm"], 5),
+                        "hole_radii_mm": [round(value, 5) for value in parameters["hole_radii_mm"]],
+                        "slot_radius_mm": round(parameters["slot_radius_mm"], 5),
+                        "slot_center_distance_mm": round((parameters["slot_centers"][1] - parameters["slot_centers"][0]).Length, 5),
+                    },
+                })
+                results.append(result)
+        finally:
+            App.closeDocument(doc.Name)
+    failures = [item for item in results if not item["passed"]]
+    report = {
+        "schema": "sahaab.slotted-plate-profile-check.v1",
+        "component_count": len(results),
+        "passed_count": len(results) - len(failures),
+        "failed_count": len(failures),
+        "components": results,
+    }
+    os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)
+    with open(REPORT_PATH, "w") as stream:
+        json.dump(report, stream, indent=2, sort_keys=True)
+    print("Sahaab slotted plate reconstruction: %d/%d passed" % (report["passed_count"], report["component_count"]))
+    if len(results) != 72 or failures:
+        raise RuntimeError("Expected 72 valid slotted plate reconstructions; found %d with %d failures." % (len(results), len(failures)))
+
+
+try:
+    main()
+except Exception as exc:
+    print("SAHAAB_PLATE_PROFILE_ERROR=" + json.dumps({"error": str(exc), "traceback": traceback.format_exc()}))
+    raise

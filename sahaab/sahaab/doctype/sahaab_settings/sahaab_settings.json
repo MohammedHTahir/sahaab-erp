@@ -1,0 +1,72 @@
+{
+  "actions": [],
+  "autoname": "",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "default_cad_units",
+    "default_waste_factor_pct",
+    "cad_engine_url",
+    "enable_auto_bom_sync",
+    "enable_flow_ai",
+    "studio_specialties"
+  ],
+  "fields": [
+    {
+      "fieldname": "default_cad_units",
+      "label": "Default CAD Units",
+      "fieldtype": "Select",
+      "options": "mm\ncm\nin",
+      "default": "mm"
+    },
+    {
+      "fieldname": "default_waste_factor_pct",
+      "label": "Default Material Waste Factor (%)",
+      "fieldtype": "Percent",
+      "default": "12"
+    },
+    {
+      "fieldname": "cad_engine_url",
+      "label": "Precision CAD Engine URL (CadQuery/FreeCAD)",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "enable_auto_bom_sync",
+      "label": "Auto-Sync Cutlist to ERPNext BOM",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "enable_flow_ai",
+      "label": "Enable Sahaab Flow AI",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "studio_specialties",
+      "label": "Studio Specialties",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "issingle": 1,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Sahaab Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

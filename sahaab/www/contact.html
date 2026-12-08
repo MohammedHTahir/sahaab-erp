@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Contact Sales & Studio Engineering — Sahaab") }}</title>
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+</head>
+<body class="sh-web">
+  {% include "sahaab/templates/includes/marketing_nav.html" %}
+  <div class="sh-container">
+    <div class="sh-form-box">
+      <h1 style="margin:0 0 8px">{{ _("Talk to Our CAD & Studio ERP Engineers") }}</h1>
+      <p style="color:var(--sh-muted);font-size:14px;margin:0 0 22px">
+        {{ _("Need custom parametric furniture generators, CNC post-processors, or multi-showroom onboarding? Send us a message.") }}
+      </p>
+      <form onsubmit="event.preventDefault(); document.getElementById('c-ok').style.display='block';">
+        <label>{{ _("Your Name") }}</label>
+        <input type="text" required placeholder="Alex Mercer" />
+        <label>{{ _("Work Email") }}</label>
+        <input type="email" required placeholder="alex@studio.com" />
+        <label>{{ _("How can we help your studio?") }}</label>
+        <textarea rows="4" required placeholder="Tell us about your staircases, custom furniture, AutoCAD workflows, and team size..."></textarea>
+        <button type="submit" class="sh-btn sh-btn-primary" style="width:100%">{{ _("Send Inquiry") }}</button>
+        <div id="c-ok" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:#ecfdf5;color:#065f46;font-size:13px">
+          ✅ {{ _("Thank you! Our Sahaab engineering team will reply within 1 business day (hello@sahaab.app).") }}
+        </div>
+      </form>
+    </div>
+  </div>
+  {% include "sahaab/templates/includes/marketing_footer.html" %}
+</body>
+</html>

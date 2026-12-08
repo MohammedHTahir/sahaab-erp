@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Sahaab — Browser 3D CAD & ERP for Interior Designers, Staircases & Custom Furniture") }}</title>
+  <meta name="description" content="{{ _('Design bespoke staircases, custom furniture, and cabinetry right in your browser, import AutoCAD .DXF/.DWG and .STEP models, and generate cutlists, BOMs, quotations, work orders, and site handovers in one platform.') }}" />
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+</head>
+<body class="sh-web">
+  {% include "sahaab/templates/includes/marketing_nav.html" %}
+
+  <!-- Hero with Live Interactive 3D CAD Preview -->
+  <section class="sh-hero">
+    <div class="sh-container sh-hero-grid">
+      <div>
+        <div class="sh-eyebrow">
+          <span>◆</span> {{ _("Browser 3D CAD + Full Interior & Workshop ERP · 41 Languages") }}
+        </div>
+        <h1>
+          {{ _("Design in 3D CAD.") }} <span>{{ _("Quote, Fabricate & Install in One Click.") }}</span>
+        </h1>
+        <p class="lead">
+          {{ _("The all-in-one cloud ERP built for interior design studios, bespoke staircase builders, and custom furniture workshops. Import AutoCAD .DXF/.DWG & .STEP models, model parametrically in your browser, and turn every 3D revision into CNC cutlists, BOMs, quotations, work orders, and site handovers.") }}
+        </p>
+        <div class="sh-hero-ctas">
+          <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Start 14-Day Free Trial →") }}</a>
+          <a href="#cad-studio" class="sh-btn sh-btn-outline">{{ _("Explore 3D CAD Engine") }}</a>
+        </div>
+        <div class="sh-trust-strip">
+          <span>✓ {{ _("AutoCAD .DXF / .DWG & .STEP / .FCStd") }}</span>
+          <span>✓ {{ _("Live Cutlist → BOM → Quotation") }}</span>
+          <span>✓ {{ _("41 Languages + Arabic & Persian RTL") }}</span>
+        </div>
+      </div>
+
+      <div class="sh-hero-cad-card">
+        <div class="sh-hero-cad-bar">
+          <strong>{{ _("Interactive 3D CAD Viewport") }}</strong>
+          <div class="sh-hero-cad-tabs" id="sh-hero-presets">
+            <button type="button" class="sh-hero-cad-tab active" data-preset="stair_straight">{{ _("Staircase") }}</button>
+            <button type="button" class="sh-hero-cad-tab" data-preset="stair_spiral">{{ _("Spiral") }}</button>
+            <button type="button" class="sh-hero-cad-tab" data-preset="dining_table">{{ _("Table") }}</button>
+            <button type="button" class="sh-hero-cad-tab" data-preset="cabinet_wardrobe">{{ _("Wardrobe") }}</button>
+          </div>
+        </div>
+        <div id="sh-hero-3d-canvas"></div>
+        <div class="sh-hero-cad-foot">
+          <span id="sh-hero-metrics">{{ _("Drag to orbit · Scroll to zoom · Live parametric geometry") }}</span>
+          <a href="/start-trial" style="color:#dfae75;font-weight:700;text-decoration:none">{{ _("Open Full CAD Studio →") }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browser 3D CAD Capabilities -->
+  <section class="sh-section alt" id="cad-studio">
+    <div class="sh-container">
+      <div class="sh-sec-head">
+        <h2>{{ _("FreeCAD & AutoCAD Power — Directly Inside Your ERP Browser") }}</h2>
+        <p>{{ _("Zero desktop installs or disconnected spreadsheets. Every 3D part carries real material pricing, waste factors, dimensions, and CNC cutlist data.") }}</p>
+      </div>
+      <div class="sh-grid-3">
+        <div class="sh-card">
+          <div class="sh-card-icon">📐</div>
+          <h3>{{ _("AutoCAD .DXF / .DWG & .STEP Import") }}</h3>
+          <p>{{ _("Drop .DXF, .OBJ, .STL, or .GLB directly into the browser for instant 3D editing and 2D-to-3D polyline extrusion. Connect Sahaab's CadQuery & FreeCAD worker for precision B-Rep .DWG, .STEP, .IGES, and .FCStd.") }}</p>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-icon">🪜</div>
+          <h3>{{ _("Parametric Staircases & Furniture") }}</h3>
+          <p>{{ _("Generate Straight, L-Shape, U-Shape, and Spiral staircases with live Blondel's Law (2R+G) engineering checks, plus custom dining tables, wardrobes, cabinetry, and acoustic wall slats.") }}</p>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-icon">⚡</div>
+          <h3>{{ _("1-Click Cutlist → BOM → Quotation") }}</h3>
+          <p>{{ _("Lock any 3D Design Revision to calculate timber board m², tempered glass m², steel linear meters, edge banding, and waste — then generate a full ERP BOM and branded client quotation in one click.") }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- End-to-End Studio ERP Solutions -->
+  <section class="sh-section" id="solutions">
+    <div class="sh-container">
+      <div class="sh-sec-head">
+        <h2>{{ _("Built for Every Stage from Laser Survey to Site Handover") }}</h2>
+        <p>{{ _("One unified operating system connecting your architects, 3D CAD engineers, CNC joinery workshop, procurement team, site installers, and finance.") }}</p>
+      </div>
+      <div class="sh-grid-3">
+        <div class="sh-card">
+          <div class="sh-card-icon">📏</div>
+          <h3>{{ _("Laser Site Surveys & Room Capture") }}</h3>
+          <p>{{ _("Capture floor-to-floor heights, slab thicknesses, opening dimensions, and site photos on mobile so CAD designers start from verified millimeter tolerances.") }}</p>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-icon">🏭</div>
+          <h3>{{ _("Workshop CNC & Timber Inventory") }}</h3>
+          <p>{{ _("Track solid oak slabs, walnut veneer sheets, tempered glass, and brushed brass hardware across warehouses, Work Orders, and supplier Purchase Orders.") }}</p>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-icon">🛠️</div>
+          <h3>{{ _("Site Installation QA & Snag Tracking") }}</h3>
+          <p>{{ _("Enforce mandatory QA checklists before client handover, log site snag punchlists with severity & photos, and export branded PDF handover certificates.") }}</p>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-icon">✨</div>
+          <h3>{{ _("Sahaab Flow Studio AI Copilot") }}</h3>
+          <p>{{ _("Query projects, Blondel staircase geometry, cutlists, low-stock timber, open snags, and overdue client invoices across 20 audited read-only studio tools.") }}</p>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-icon">🏦</div>
+          <h3>{{ _("Project Accounting & Bank Reconciliation") }}</h3>
+          <p>{{ _("Manage milestone deposits, multi-currency client invoices, supplier bills, and CSV bank statement reconciliation inside one clean ledger.") }}</p>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-icon">📱</div>
+          <h3>{{ _("Field Mobile App for Installers") }}</h3>
+          <p>{{ _("Native Expo iOS & Android app for site supervisors and surveyors with room measurements, checklists, snags, approvals, and 41 languages with full RTL.") }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 41-Language & RTL Global Showcase -->
+  <section class="sh-section dark" id="languages">
+    <div class="sh-container">
+      <div class="sh-sec-head">
+        <div class="sh-eyebrow" style="margin-bottom:12px">🌍 {{ _("41 Languages · Full RTL Support") }}</div>
+        <h2>{{ _("Run Your Interior Studio & Workshop in Your Team's Native Language") }}</h2>
+        <p>{{ _("Every screen — from the Browser 3D CAD Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting — switches cleanly across 41 languages including right-to-left Arabic and Persian. Click any language below to preview right now.") }}</p>
+      </div>
+      <div class="sh-lang-grid">
+        {% for l in (sahaab_languages or []) %}
+          <button type="button"
+                  class="sh-lang-chip {% if l.code == (sf_lang or 'en') %}active{% endif %}"
+                  onclick="window.sahaabSwitchWebsiteLanguage('{{ l.code }}')">
+            <span>{{ l.native_name }}</span>
+            <span style="opacity:.65;font-size:11px">{{ l.code }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Teaser -->
+  <section class="sh-section alt">
+    <div class="sh-container" style="text-align:center">
+      <h2 style="font-size:34px;margin:0 0 12px">{{ _("Ready to Unify 3D CAD and Your Studio ERP?") }}</h2>
+      <p style="color:var(--sh-muted);max-width:600px;margin:0 auto 26px">
+        {{ _("Launch an isolated Sahaab Studio workspace with preloaded sample villa staircase & furniture projects in under 60 seconds.") }}
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+        <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Start 14-Day Free Trial") }}</a>
+        <a href="/pricing" class="sh-btn sh-btn-dark">{{ _("View Plans & Pricing") }}</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "sahaab/templates/includes/marketing_footer.html" %}
+
+  {{ include_script("sahaab-cad-engine.bundle.js") }}
+  <script>
+    (function () {
+      const mount = document.getElementById("sh-hero-3d-canvas");
+      const metricsEl = document.getElementById("sh-hero-metrics");
+      if (!mount || !window.SahaabCADStudio) return;
+      try {
+        const vp = window.SahaabCADStudio.createViewport(mount, {
+          onChange: (st) => {
+            if (!metricsEl || !st.metrics) return;
+            const m = st.metrics;
+            metricsEl.textContent =
+              `${m.part_count || 0} {{ _("parts") }} · ${m.board_area_sqm || 0} m² {{ _("timber") }} · ${m.glass_area_sqm || 0} m² {{ _("glass") }} · ${m.steel_length_m || 0} m {{ _("steel") }}`;
+          },
+        });
+        vp.loadParametric("stair_straight", { floor_height_mm: 3000, horizontal_run_mm: 4200, width_mm: 1050, risers: 16 });
+        document.querySelectorAll("#sh-hero-presets .sh-hero-cad-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#sh-hero-presets .sh-hero-cad-tab").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            vp.loadParametric(btn.dataset.preset, {});
+          });
+        });
+      } catch (e) {
+        console.warn("Hero 3D preview fallback:", e);
+      }
+    })();
+  </script>
+</body>
+</html>

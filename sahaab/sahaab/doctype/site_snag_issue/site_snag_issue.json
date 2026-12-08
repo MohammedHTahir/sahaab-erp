@@ -1,0 +1,153 @@
+{
+  "actions": [],
+  "autoname": "SHSNG-.YYYY.-.####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "subject",
+    "site_installation",
+    "design_project",
+    "severity",
+    "status",
+    "col_1",
+    "assigned_to",
+    "reported_on",
+    "resolved_on",
+    "evidence_photo",
+    "sec_desc",
+    "issue_description",
+    "corrective_action"
+  ],
+  "fields": [
+    {
+      "fieldname": "subject",
+      "label": "Snag Subject",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "site_installation",
+      "label": "Site Installation",
+      "fieldtype": "Link",
+      "options": "Site Installation",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "design_project",
+      "label": "Interior Design Project",
+      "fieldtype": "Link",
+      "options": "Interior Design Project"
+    },
+    {
+      "fieldname": "severity",
+      "label": "Severity",
+      "fieldtype": "Select",
+      "options": "Minor\nMajor\nCritical",
+      "default": "Minor",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Open\nIn Progress\nResolved\nClosed",
+      "default": "Open",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "assigned_to",
+      "label": "Assigned To",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "reported_on",
+      "label": "Reported On",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "resolved_on",
+      "label": "Resolved On",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "evidence_photo",
+      "label": "Photo Evidence",
+      "fieldtype": "Attach Image"
+    },
+    {
+      "fieldname": "sec_desc",
+      "label": "Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "issue_description",
+      "label": "Issue Description",
+      "fieldtype": "Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "corrective_action",
+      "label": "Corrective Action",
+      "fieldtype": "Text"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Site Snag Issue",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "subject",
+  "search_fields": "site_installation,severity,status"
+}

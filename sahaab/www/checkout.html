@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Checkout — Sahaab Studio") }}</title>
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+</head>
+<body class="sh-web">
+  {% include "sahaab/templates/includes/marketing_nav.html" %}
+  <div class="sh-container">
+    <div class="sh-form-box" style="text-align:center">
+      <h2>{{ _("Upgrade Your Sahaab Studio Plan") }}</h2>
+      <p style="color:var(--sh-muted)">{{ _("Selected Plan") }}: <b>{{ plan|upper }}</b></p>
+      <p style="font-size:14px;color:var(--sh-muted)">
+        {{ _("Secure subscription billing powered by Paddle / Stripe. Taxes & VAT invoices are generated automatically.") }}
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:20px">
+        <a href="/start-trial?plan={{ plan }}" class="sh-btn sh-btn-primary">{{ _("Continue to Billing") }}</a>
+        <a href="{{ cancel_url }}" class="sh-btn sh-btn-dark">{{ _("Back") }}</a>
+      </div>
+    </div>
+  </div>
+  {% include "sahaab/templates/includes/marketing_footer.html" %}
+</body>
+</html>

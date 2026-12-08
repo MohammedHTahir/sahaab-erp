@@ -1,0 +1,542 @@
+"""Import a Sahaab source staircase assembly without replacing its geometry.
+
+Environment:
+  SAHAAB_SOURCE_DIR: directory containing the checked-in FCStd reference models
+  SAHAAB_OUTPUT_DIR: isolated output directory for this job
+  SAHAAB_STAIR_SHAPE: straight | l_shape | u_shape | spiral
+
+The source documents are concept/reference geometry. This script preserves their
+separate objects and placements; it does not claim engineering certification.
+"""
+from __future__ import print_function
+
+import hashlib
+import json
+import os
+import re
+import sys
+import traceback
+
+import FreeCAD as App
+import Part
+
+sys.path.insert(0, os.environ.get("SAHAAB_ENGINE_DIR", "/opt/sahaab/engine"))
+from source_component_extractors import extract_slotted_plate_profile, extract_wedge_profile
+from source_component_builders import build_slotted_plate_shape, build_wedge_shape
+from source_component_features import add_editable_source_feature
+
+SOURCE_MODELS = {
+    "straight": "Stair_Concept_Straight.FCStd",
+    "l_shape": "Stair_Concept_L_Shape.FCStd",
+    "u_shape": "Stair_Concept_U_Shape.FCStd",
+    "spiral": "Stair_Concept_Spiral.FCStd",
+}
+
+ROLE_RULES = (
+    ("tread", ("tread", "step")),
+    ("glass_panel", ("glass", "panel")),
+    ("handrail", ("rail", "handrail")),
+    ("steel_support", ("support", "stringer", "structure", "beam")),
+    ("base_detail", ("base", "bolt", "anchor", "plate", "fascia")),
+)
+
+
+def safe_id(value):
+    return re.sub(r"[^a-zA-Z0-9_-]+", "-", value).strip("-").lower()
+
+
+def group_role(obj):
+    text = (getattr(obj, "Label", "") + " " + getattr(obj, "Name", "")).lower()
+    for role, tokens in ROLE_RULES:
+        if any(token in text for token in tokens):
+            return role
+    return "stair_component"
+
+
+def parent_group_roles(doc):
+    result = {}
+    for obj in doc.Objects:
+        if obj.TypeId != "App::DocumentObjectGroup":
+            continue
+        role = group_role(obj)
+        for child in getattr(obj, "Group", []):
+            result.setdefault(child.Name, []).append(role)
+    return result
+
+
+def classify(obj, parents):
+    # Object-level labels are more specific than broad source groups such as
+    # "GlassAndRails", which intentionally contain more than one component role.
+    object_role = group_role(obj)
+    if object_role != "stair_component":
+        return object_role
+    roles = parents.get(obj.Name, [])
+    for role in ("tread", "glass_panel", "handrail", "steel_support", "base_detail"):
+        if role in roles:
+            return role
+    return object_role
+
+
+def add_string(obj, name, value):
+    if name not in obj.PropertiesList:
+        obj.addProperty("App::PropertyString", name, "Sahaab")
+    setattr(obj, name, value)
+
+
+def editable_box_bounds(shape):
+    """Return bounds only for a single, axis-aligned six-plane box solid."""
+    if shape.isNull() or not shape.isValid() or len(shape.Solids) != 1 or len(shape.Faces) != 6:
+        return None
+    axis_faces = {"x": 0, "y": 0, "z": 0}
+    for face in shape.Faces:
+        try:
+            u_min, u_max, v_min, v_max = face.ParameterRange
+            normal = face.normalAt(
+                (float(u_min) + float(u_max)) / 2.0,
+                (float(v_min) + float(v_max)) / 2.0,
+            )
+        except Exception:
+            return None
+        values = (abs(float(normal.x)), abs(float(normal.y)), abs(float(normal.z)))
+        axis = max(range(3), key=lambda index: values[index])
+        if values[axis] < 0.99999 or any(values[index] > 0.00001 for index in range(3) if index != axis):
+            return None
+        axis_faces[("x", "y", "z")[axis]] += 1
+    if axis_faces != {"x": 2, "y": 2, "z": 2}:
+        return None
+    bounds = shape.BoundBox
+    dimensions = (float(bounds.XLength), float(bounds.YLength), float(bounds.ZLength))
+    if any(value <= 0.001 for value in dimensions):
+        return None
+    box_volume = dimensions[0] * dimensions[1] * dimensions[2]
+    if abs(float(shape.Volume) - box_volume) > max(0.01, box_volume * 0.0001):
+        return None
+    return bounds
+
+
+def apply_component_dimensions(obj, size_mm):
+    """Resize a verified box solid around its local bounds centre.
+
+    The object's Placement is intentionally left untouched so an assembly
+    component keeps its installed position while its own dimensions change.
+    """
+    bounds = editable_box_bounds(obj.Shape)
+    if bounds is None:
+        raise RuntimeError("Component is not an axis-aligned box and cannot be dimension-edited safely: " + obj.Name)
+    current = (float(bounds.XLength), float(bounds.YLength), float(bounds.ZLength))
+    target = tuple(float(value) for value in size_mm)
+    if any(value < 10.0 or value > 10000.0 for value in target):
+        raise RuntimeError("Component dimensions must be between 10 and 10000 mm.")
+    factors = tuple(target[index] / current[index] for index in range(3))
+    matrix = App.Matrix()
+    matrix.A11 = factors[0]
+    matrix.A22 = factors[1]
+    matrix.A33 = factors[2]
+    matrix.A14 = float(bounds.Center.x) * (1.0 - factors[0])
+    matrix.A24 = float(bounds.Center.y) * (1.0 - factors[1])
+    matrix.A34 = float(bounds.Center.z) * (1.0 - factors[2])
+    resized = obj.Shape.transformGeometry(matrix)
+    if resized.isNull() or not resized.isValid() or len(resized.Solids) != 1 or resized.Volume <= 0:
+        raise RuntimeError("Native dimension edit produced invalid solid geometry: " + obj.Name)
+    obj.Shape = resized
+    for prop in ("SahaabDimensionX", "SahaabDimensionY", "SahaabDimensionZ"):
+        if prop not in obj.PropertiesList:
+            obj.addProperty("App::PropertyLength", prop, "Sahaab Dimensions")
+    obj.SahaabDimensionX = target[0]
+    obj.SahaabDimensionY = target[1]
+    obj.SahaabDimensionZ = target[2]
+    return editable_box_bounds(obj.Shape)
+
+
+def mesh_object(obj, component_id, role, dimensions_editable, editable_profile=None):
+    shape = obj.Shape
+    vertices, triangles = shape.tessellate(0.8)
+    if len(vertices) < 3 or not triangles:
+        raise RuntimeError("No tessellatable faces for " + obj.Name)
+    return {
+        "id": component_id,
+        "name": obj.Label,
+        "role": role,
+        "editable_dimensions": bool(dimensions_editable),
+        "editable_profile": editable_profile,
+        "dimensions_mm": {
+            "x": round(float(shape.BoundBox.XLength), 4),
+            "y": round(float(shape.BoundBox.YLength), 4),
+            "z": round(float(shape.BoundBox.ZLength), 4),
+        },
+        "volume_mm3": round(float(shape.Volume), 4),
+        "bounding_box_mm": {
+            "x": round(float(shape.BoundBox.XLength), 5),
+            "y": round(float(shape.BoundBox.YLength), 5),
+            "z": round(float(shape.BoundBox.ZLength), 5),
+        },
+        "vertices_mm": [[round(v.x, 5), round(v.y, 5), round(v.z, 5)] for v in vertices],
+        "triangles": [list(face) for face in triangles],
+    }
+
+
+def run():
+    shape_key = os.environ.get("SAHAAB_STAIR_SHAPE", "straight").lower()
+    if shape_key not in SOURCE_MODELS:
+        raise RuntimeError("SAHAAB_STAIR_SHAPE must be one of: " + ", ".join(sorted(SOURCE_MODELS)))
+    source_dir = os.environ.get("SAHAAB_SOURCE_DIR")
+    output_dir = os.environ.get("SAHAAB_OUTPUT_DIR")
+    if not source_dir or not output_dir:
+        raise RuntimeError("SAHAAB_SOURCE_DIR and SAHAAB_OUTPUT_DIR are required.")
+
+    source_path = os.path.join(source_dir, SOURCE_MODELS[shape_key])
+    if not os.path.isfile(source_path):
+        raise RuntimeError("Source staircase model not found: " + source_path)
+    os.makedirs(output_dir, exist_ok=True)
+
+    spec_path = os.environ.get("SAHAAB_SPEC_PATH")
+    if spec_path:
+        if not os.path.isfile(spec_path):
+            raise RuntimeError("SAHAAB_SPEC_PATH does not point to a readable design specification.")
+        with open(spec_path, "r", encoding="utf-8") as stream:
+            design_spec = json.load(stream)
+    else:
+        # Keep the standalone source-import/round-trip CI path backwards compatible.
+        design_spec = {"source_model": True, "shape": shape_key, "component_transforms": [], "component_dimensions": [], "component_profiles": []}
+    if (
+        not isinstance(design_spec, dict)
+        or design_spec.get("source_model") is not True
+        or design_spec.get("shape") != shape_key
+        or ("component_transforms" in design_spec and not isinstance(design_spec["component_transforms"], list))
+        or len(design_spec.get("component_transforms", [])) > 200
+        or ("component_dimensions" in design_spec and not isinstance(design_spec["component_dimensions"], list))
+        or len(design_spec.get("component_dimensions", [])) > 200
+        or ("component_profiles" in design_spec and not isinstance(design_spec["component_profiles"], list))
+        or len(design_spec.get("component_profiles", [])) > 200
+    ):
+        raise RuntimeError("Invalid source component edit specification.")
+    transforms = {}
+    for item in design_spec.get("component_transforms", []):
+        if (
+            not isinstance(item, dict)
+            or set(item.keys()) != set(("component_id", "offset_mm"))
+            or not isinstance(item.get("component_id"), str)
+            or not isinstance(item.get("offset_mm"), list)
+            or len(item["offset_mm"]) != 3
+            or any(
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or value != value
+                or abs(value) > 5000
+                for value in item["offset_mm"]
+            )
+        ):
+            raise RuntimeError("Invalid or duplicate source component offset.")
+        if item["component_id"] in transforms:
+            raise RuntimeError("Duplicate source component transform: " + item["component_id"])
+        transforms[item["component_id"]] = item["offset_mm"]
+    dimensions = {}
+    for item in design_spec.get("component_dimensions", []):
+        if (
+            not isinstance(item, dict)
+            or set(item.keys()) != set(("component_id", "size_mm"))
+            or not isinstance(item.get("component_id"), str)
+            or not isinstance(item.get("size_mm"), list)
+            or len(item["size_mm"]) != 3
+            or item["component_id"] in dimensions
+            or item["component_id"] in transforms
+            or any(
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or value != value
+                or value < 10
+                or value > 10000
+                for value in item["size_mm"]
+            )
+        ):
+            raise RuntimeError("Invalid or duplicate source component dimensions.")
+        dimensions[item["component_id"]] = item["size_mm"]
+
+    profiles = {}
+    profile_ranges = {
+        "wedge": {"inner_radius_mm": (10.0, 5000.0), "outer_radius_mm": (20.0, 10000.0), "sweep_angle_deg": (0.1, 180.0), "thickness_mm": (5.0, 500.0)},
+        "slotted_plate": {"width_mm": (30.0, 3000.0), "length_mm": (30.0, 5000.0), "thickness_mm": (3.0, 250.0), "slot_radius_mm": (2.0, 250.0)},
+    }
+    for item in design_spec.get("component_profiles", []):
+        if (
+            not isinstance(item, dict)
+            or set(item.keys()) != set(("component_id", "kind", "parameters"))
+            or not isinstance(item.get("component_id"), str)
+            or not item["component_id"]
+            or item["component_id"] in profiles
+            or item["component_id"] in dimensions
+            or item.get("kind") not in profile_ranges
+            or not isinstance(item.get("parameters"), dict)
+            or not item["parameters"]
+        ):
+            raise RuntimeError("Invalid or duplicate native component profile edit.")
+        for key, value in item["parameters"].items():
+            limits = profile_ranges[item["kind"]].get(key)
+            if (
+                limits is None or isinstance(value, bool)
+                or not isinstance(value, (int, float)) or value != value
+                or value < limits[0] or value > limits[1]
+            ):
+                raise RuntimeError("A native profile parameter is unsupported or outside its safe range.")
+        parameters = item["parameters"]
+        if item["kind"] == "wedge" and "inner_radius_mm" in parameters and "outer_radius_mm" in parameters and parameters["outer_radius_mm"] <= parameters["inner_radius_mm"]:
+            raise RuntimeError("A wedge outer radius must exceed its inner radius.")
+        profiles[item["component_id"]] = {"kind": item["kind"], "parameters": dict(parameters)}
+
+    requested_dimensions = dict(dimensions)
+    doc = App.openDocument(source_path)
+    try:
+        doc.recompute()
+        parents = parent_group_roles(doc)
+        source_key = os.path.splitext(os.path.basename(source_path))[0]
+        components = []
+        export_objects = []
+        profile_errors = []
+        seen_ids = set()
+
+        for obj in doc.Objects:
+            if obj.TypeId == "App::DocumentObjectGroup" or not hasattr(obj, "Shape"):
+                continue
+            shape = obj.Shape
+            if shape.isNull() or not shape.isValid() or not shape.Solids or shape.Volume <= 0:
+                continue
+
+            component_id = safe_id(source_key + "-" + obj.Name)
+            if component_id in seen_ids:
+                raise RuntimeError("Duplicate stable component ID: " + component_id)
+            seen_ids.add(component_id)
+            role = classify(obj, parents)
+
+            target_size = dimensions.pop(component_id, None)
+            if target_size is not None:
+                apply_component_dimensions(obj, target_size)
+
+            offset = transforms.pop(component_id, None)
+            if offset is not None:
+                placement = obj.Placement
+                placement.Base = placement.Base + App.Vector(float(offset[0]), float(offset[1]), float(offset[2]))
+                obj.Placement = placement
+
+            add_string(obj, "SahaabComponentId", component_id)
+            if "SahaabOffsetX" not in obj.PropertiesList:
+                obj.addProperty("App::PropertyLength", "SahaabOffsetX", "Sahaab Editing")
+                obj.addProperty("App::PropertyLength", "SahaabOffsetY", "Sahaab Editing")
+                obj.addProperty("App::PropertyLength", "SahaabOffsetZ", "Sahaab Editing")
+            obj.SahaabOffsetX = float(offset[0]) if offset is not None else 0.0
+            obj.SahaabOffsetY = float(offset[1]) if offset is not None else 0.0
+            obj.SahaabOffsetZ = float(offset[2]) if offset is not None else 0.0
+            add_string(obj, "SahaabRole", role)
+            add_string(obj, "SahaabSourceFile", os.path.basename(source_path))
+            add_string(obj, "SahaabUnits", "mm")
+
+            dimensions_editable = editable_box_bounds(obj.Shape) is not None
+            export_obj = obj
+            editable_profile = None
+
+            # Replace only the two source component families whose reconstruction
+            # has already been proven against every checked-in reference instance.
+            label_text = (getattr(obj, "Label", "") + " " + getattr(obj, "Name", "")).lower()
+            profile_kind = None
+            if "wedge tread" in label_text:
+                profile_kind = "wedge"
+            elif "slotted tread mounting plate" in label_text:
+                profile_kind = "slotted_plate"
+
+            if profile_kind is not None:
+                try:
+                    if profile_kind == "wedge":
+                        editable_profile = extract_wedge_profile(obj.Shape, component_id)
+                        tolerance = 0.03
+                    else:
+                        editable_profile = extract_slotted_plate_profile(obj.Shape, component_id, App)
+                        tolerance = 0.05
+                    profile_edit = profiles.pop(component_id, None)
+                    profile_was_edited = False
+                    if profile_edit is not None:
+                        if profile_edit["kind"] != profile_kind:
+                            raise RuntimeError("Native profile edit kind does not match source component " + component_id)
+                        profile_was_edited = any(
+                            key not in editable_profile or abs(float(editable_profile[key]) - float(value)) > 1e-9
+                            for key, value in profile_edit["parameters"].items()
+                        )
+                        editable_profile.update(profile_edit["parameters"])
+                    candidate_shape = build_wedge_shape(editable_profile) if profile_kind == "wedge" else build_slotted_plate_shape(editable_profile)
+                    source_box = obj.Shape.BoundBox
+                    candidate_box = candidate_shape.BoundBox
+                    bounds_delta = max(
+                        abs(float(source_box.XMin - candidate_box.XMin)),
+                        abs(float(source_box.XMax - candidate_box.XMax)),
+                        abs(float(source_box.YMin - candidate_box.YMin)),
+                        abs(float(source_box.YMax - candidate_box.YMax)),
+                        abs(float(source_box.ZMin - candidate_box.ZMin)),
+                        abs(float(source_box.ZMax - candidate_box.ZMax)),
+                    )
+                    volume_delta = abs(float(obj.Shape.Volume) - float(candidate_shape.Volume))
+                    if (
+                        not candidate_shape.isValid()
+                        or len(candidate_shape.Solids) != 1
+                        or (not profile_was_edited and bounds_delta > tolerance)
+                        or (not profile_was_edited and volume_delta > max(1.0, float(obj.Shape.Volume) * 0.00001))
+                    ):
+                        raise RuntimeError("Editable profile candidate did not match its retained source BRep.")
+                    candidate = add_editable_source_feature(doc, obj, editable_profile, profile_kind)
+                    candidate.Placement = obj.Placement
+                    candidate.Label = obj.Label + " · editable"
+                    for prop, value in (
+                        ("SahaabRole", role),
+                        ("SahaabSourceFile", os.path.basename(source_path)),
+                        ("SahaabUnits", "mm"),
+                        ("SahaabOffsetX", float(offset[0]) if offset is not None else 0.0),
+                        ("SahaabOffsetY", float(offset[1]) if offset is not None else 0.0),
+                        ("SahaabOffsetZ", float(offset[2]) if offset is not None else 0.0),
+                    ):
+                        if prop not in candidate.PropertiesList:
+                            candidate.addProperty("App::PropertyString" if prop in ("SahaabRole", "SahaabSourceFile", "SahaabUnits") else "App::PropertyLength", prop, "Sahaab Editing")
+                        setattr(candidate, prop, value)
+                    # Retain the imported object as a hidden fallback in the FCStd;
+                    # preview and STEP use only the verified editable candidate.
+                    # ViewObject is unavailable in headless FreeCAD CLI imports.
+                    # When a GUI view exists, hide the retained fallback; STEP/preview
+                    # always use export_obj (the verified editable candidate) either way.
+                    source_view = getattr(obj, "ViewObject", None)
+                    if source_view is not None:
+                        source_view.Visibility = False
+                    # The hidden fallback must not compete with the editable
+                    # feature for the stable component ID during FCStd checks.
+                    add_string(obj, "SahaabBackupComponentId", component_id)
+                    obj.SahaabComponentId = ""
+                    export_obj = candidate
+                    dimensions_editable = True
+                except Exception as profile_error:
+                    # Never discard a source component when profile extraction fails.
+                    # The untouched source BRep remains the exported fallback.
+                    editable_profile = None
+                    profile_errors.append(component_id + ": " + str(profile_error))
+                    add_string(obj, "SahaabEditableProfileError", str(profile_error))
+
+            components.append(mesh_object(export_obj, component_id, role, dimensions_editable, editable_profile))
+            export_objects.append(export_obj)
+
+        if not components:
+            raise RuntimeError("The source document contained no valid solid components.")
+        editable_wedges = [item for item in components if item.get("editable_profile") and "inner_radius_mm" in item["editable_profile"]]
+        editable_plates = [item for item in components if item.get("editable_profile") and "slot_radius_mm" in item["editable_profile"]]
+        expected_wedges = 18 if shape_key == "spiral" else 0
+        if len(editable_wedges) != expected_wedges or len(editable_plates) != 18:
+            raise RuntimeError(
+                "Expected %d editable wedge profiles and 18 editable plate profiles; found %d and %d."
+                % (expected_wedges, len(editable_wedges), len(editable_plates))
+                + " Profile errors: " + " | ".join(profile_errors[:12])
+            )
+        if transforms:
+            raise RuntimeError("One or more component IDs were not found in the selected source model: " + ", ".join(sorted(transforms)))
+        if dimensions:
+            raise RuntimeError("One or more dimension-edit component IDs were not found in the selected source model: " + ", ".join(sorted(dimensions)))
+        if profiles:
+            raise RuntimeError("One or more native profile component IDs were not found in the selected source model: " + ", ".join(sorted(profiles)))
+
+        canonical_spec = json.dumps(
+            design_spec, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        )
+        spec_hash = hashlib.sha256(canonical_spec.encode("utf-8")).hexdigest()
+        root = doc.getObject("SahaabSourceMetadata")
+        if root is None:
+            root = doc.addObject("App::DocumentObjectGroup", "SahaabSourceMetadata")
+        root.Label = "Sahaab source model metadata"
+        add_string(root, "SahaabSourceFile", os.path.basename(source_path))
+        add_string(root, "SahaabShape", shape_key)
+        add_string(root, "SahaabSpecHash", spec_hash)
+        add_string(root, "SahaabUnits", "mm")
+        doc.recompute()
+
+        stem = "sahaab-" + shape_key + "-source"
+        fcstd_path = os.path.join(output_dir, stem + ".FCStd")
+        step_path = os.path.join(output_dir, stem + ".step")
+        preview_path = os.path.join(output_dir, stem + ".preview.json")
+
+        doc.saveAs(fcstd_path)
+        Part.export(export_objects, step_path)
+        preview = {
+            "schema": "sahaab.cad-preview.v1",
+            "source_model": os.path.basename(source_path),
+            "stair_shape": shape_key,
+            "component_count": len(components),
+            "design_spec": design_spec,
+            "components": components,
+            "engineering_status": "reference_geometry_requires_professional_review",
+        }
+        with open(preview_path, "w", encoding="utf-8") as stream:
+            json.dump(preview, stream, separators=(",", ":"))
+
+        App.closeDocument(doc.Name)
+        reopened = App.openDocument(fcstd_path)
+        try:
+            reopened.recompute()
+            restored = [
+                obj for obj in reopened.Objects
+                if getattr(obj, "SahaabComponentId", "")
+            ]
+            if len(restored) != len(components):
+                raise RuntimeError("Native document round-trip lost component metadata.")
+            restored_by_id = {
+                getattr(obj, "SahaabComponentId", ""): obj
+                for obj in restored
+            }
+            for obj in restored:
+                if obj.Shape.isNull() or not obj.Shape.isValid() or not obj.Shape.Solids:
+                    raise RuntimeError("Invalid component after FCStd reopen: " + obj.Name)
+            for component_id, expected_size in requested_dimensions.items():
+                obj = restored_by_id.get(component_id)
+                if obj is None:
+                    raise RuntimeError("FCStd round-trip lost a dimension-edited component: " + component_id)
+                stored = (
+                    float(obj.SahaabDimensionX),
+                    float(obj.SahaabDimensionY),
+                    float(obj.SahaabDimensionZ),
+                )
+                actual = (
+                    float(obj.Shape.BoundBox.XLength),
+                    float(obj.Shape.BoundBox.YLength),
+                    float(obj.Shape.BoundBox.ZLength),
+                )
+                if any(abs(stored[index] - float(expected_size[index])) > 0.02 for index in range(3)):
+                    raise RuntimeError("FCStd round-trip lost component dimension properties: " + component_id)
+                if any(abs(actual[index] - float(expected_size[index])) > 0.02 for index in range(3)):
+                    raise RuntimeError("FCStd round-trip changed resized BRep dimensions: " + component_id)
+        finally:
+            App.closeDocument(reopened.Name)
+
+        result = {
+            "status": "ok",
+            "shape": shape_key,
+            "source": os.path.basename(source_path),
+            "fcstd": os.path.basename(fcstd_path),
+            "step": os.path.basename(step_path),
+            "preview": os.path.basename(preview_path),
+            "component_count": len(components),
+            "stable_component_ids": sorted(seen_ids),
+            "freecad_version": App.Version()[0],
+        }
+        with open(os.path.join(output_dir, "result.json"), "w", encoding="utf-8") as stream:
+            json.dump(result, stream)
+        print("SAHAAB_SOURCE_IMPORT_RESULT=" + json.dumps(result))
+    finally:
+        try:
+            App.closeDocument(doc.Name)
+        except Exception:
+            pass
+
+
+try:
+    run()
+except Exception as exc:
+    payload = {"status": "error", "error": str(exc), "traceback": traceback.format_exc()}
+    output_dir = os.environ.get("SAHAAB_OUTPUT_DIR", "/tmp")
+    try:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "error.json"), "w", encoding="utf-8") as stream:
+            json.dump(payload, stream)
+    except Exception:
+        pass
+    print("SAHAAB_SOURCE_IMPORT_ERROR=" + json.dumps(payload))
+    raise

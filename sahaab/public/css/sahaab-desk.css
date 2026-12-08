@@ -1,0 +1,55 @@
+/* Sahaab Architectural Desk Theme */
+body.sahaab-desk {
+  --sh-ink: #111827;
+  --sh-bronze: #b47b44;
+  --sh-canvas: #f6f5f2;
+  --sh-border: #e5e2db;
+}
+body.sahaab-desk .sahaab-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: #111827;
+}
+body.sahaab-desk .sahaab-brand img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+body.sahaab-desk .sh-lang-dlg { display: grid; gap: 12px; }
+body.sahaab-desk .sh-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+body.sahaab-desk .sh-lang-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid #e5e2db;
+  background: #ffffff;
+  text-align: start;
+  cursor: pointer;
+}
+body.sahaab-desk .sh-lang-opt strong { display: block; font-size: 13px; color: #111827; }
+body.sahaab-desk .sh-lang-opt small { display: block; font-size: 11px; color: #64748b; }
+body.sahaab-desk .sh-lang-opt.is-active { border-color: #b47b44; background: #fdf8f2; }
+body.sahaab-desk .sh-rtl-tag {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+body.sahaab-desk a[href*="docs.frappe.io"],
+body.sahaab-desk a[href*="erpnext.com"],
+body.sahaab-desk a[href*="frappeframework.com"] {
+  display: none !important;
+}

@@ -1,0 +1,168 @@
+"""Headless regression check for the user-facing StairConceptBuilder macro."""
+from __future__ import print_function
+
+import json
+import os
+import traceback
+
+import FreeCAD as App
+
+MACRO_PATH = os.environ.get("SAHAAB_CONCEPT_MACRO", "/reference/StairConceptBuilder.FCMacro")
+REPORT_PATH = os.environ.get("SAHAAB_CONCEPT_REPORT", "/reports/stair-concept-builder.json")
+OUTPUT_DIR = os.path.dirname(REPORT_PATH) or "/reports"
+
+OVERRIDES = [
+    {"step": 1, "width": 1450, "depth": 520, "thickness": 70},
+    {"step": 2, "width": 1320, "depth": 460, "thickness": 60},
+    {"step": 3, "width": 1180, "depth": 390, "thickness": 50},
+]
+
+
+def assert_close(actual, expected, label, tolerance=0.02):
+    if abs(float(actual) - float(expected)) > tolerance:
+        raise RuntimeError("%s: expected %.3f, got %.3f" % (label, expected, actual))
+
+
+def run_case(style):
+    shared_dimensions = {
+        "height": 3000,
+        "width": 1000,
+        "risers": 14,
+        "going": 300,
+        "tread_depth": 260,
+        "tread_thickness": 40,
+        "landing": True,
+        "glass_position": "No glass",
+        "glass_height": 1000,
+        "glass_panel_gap": 20,
+        "wood": "Walnut",
+        "tread_overrides": OVERRIDES,
+    }
+    output_file = os.path.join(OUTPUT_DIR, style.replace(" ", "_") + ".FCStd")
+    namespace = {
+        "__name__": "__main__",
+        "PRESELECTED_STYLE": style,
+        "PRESELECTED_SUPPORT": "Central Back Support",
+        "SHARED_DIMENSIONS": shared_dimensions,
+        "AUTO_SAVE_FREECAD_MODEL": True,
+        "OUTPUT_FILE": output_file,
+        "QUIET_FREECAD_MACRO": True,
+        "RUN_STAIR_BUILDER": True,
+    }
+    with open(MACRO_PATH, "r", encoding="utf-8") as stream:
+        source = stream.read()
+    exec(compile(source, MACRO_PATH, "exec"), namespace)
+
+    doc = App.ActiveDocument
+    if doc is None:
+        raise RuntimeError("%s did not leave an active FreeCAD document." % style)
+    doc.recompute()
+
+    treads = {
+        obj.Label: obj
+        for obj in doc.Objects
+        if obj.Label.startswith("Timber tread ")
+    }
+    if len(treads) != 13:
+        raise RuntimeError("%s produced %d treads, expected 13." % (style, len(treads)))
+
+    for item in OVERRIDES:
+        label = "Timber tread %02d" % item["step"]
+        obj = treads.get(label)
+        if obj is None:
+            raise RuntimeError("%s is missing %s." % (style, label))
+        bounds = obj.Shape.BoundBox
+        actual = (bounds.XLength, bounds.YLength, bounds.ZLength)
+        expected = (item["depth"], item["width"], item["thickness"])
+        for index, axis in enumerate(("X/depth", "Y/width", "Z/thickness")):
+            assert_close(actual[index], expected[index], "%s %s %s" % (style, label, axis))
+
+    default_tread = treads.get("Timber tread 04")
+    if default_tread is None:
+        raise RuntimeError("%s is missing the default-size fourth tread." % style)
+    default_bounds = default_tread.Shape.BoundBox
+    for axis, actual, expected in (
+        ("X/depth", default_bounds.XLength, 260),
+        ("Y/width", default_bounds.YLength, 1000),
+        ("Z/thickness", default_bounds.ZLength, 40),
+    ):
+        assert_close(actual, expected, "%s default tread %s" % (style, axis))
+
+    for step_number in range(1, 14):
+        flight_number = 1 if step_number <= 7 else 2
+        local_step = step_number if step_number <= 7 else step_number - 7
+        fascia_label = "Dark tread fascia F%d-%02d" % (flight_number, local_step)
+        fascia = next((obj for obj in doc.Objects if obj.Label == fascia_label), None)
+        if fascia is None:
+            raise RuntimeError("%s is missing %s." % (style, fascia_label))
+        expected_thickness = next(
+            (item["thickness"] for item in OVERRIDES if item["step"] == step_number),
+            40,
+        )
+        assert_close(
+            fascia.Shape.BoundBox.ZLength,
+            expected_thickness,
+            "%s %s fascia thickness" % (style, fascia_label),
+        )
+
+    brackets = [
+        obj for obj in doc.Objects
+        if obj.Label.startswith("Central spine tread bracket ")
+    ]
+    if len(brackets) != 13:
+        raise RuntimeError("%s generated %d central spine brackets, expected 13." % (style, len(brackets)))
+
+    spines = [
+        obj for obj in doc.Objects
+        if obj.Label.startswith("Central angled faceted steel spine Flight ")
+    ]
+    if len(spines) != 2:
+        raise RuntimeError("%s generated %d flight spines, expected 2." % (style, len(spines)))
+    for spine in spines:
+        if spine.Shape.isNull() or not spine.Shape.isValid() or not spine.Shape.Solids or spine.Shape.Volume <= 0:
+            raise RuntimeError("%s has invalid central spine geometry: %s." % (style, spine.Label))
+
+    legacy_blocks = [
+        obj for obj in doc.Objects
+        if obj.Label.startswith("Stepped steel support block ")
+    ]
+    if legacy_blocks:
+        raise RuntimeError("%s still contains %d box-style central support blocks." % (style, len(legacy_blocks)))
+
+    if not os.path.isfile(output_file) or os.path.getsize(output_file) < 128:
+        raise RuntimeError("%s did not save a valid FCStd output." % style)
+
+    result = {
+        "style": style,
+        "tread_count": len(treads),
+        "custom_treads": len(OVERRIDES),
+        "bracket_count": len(brackets),
+        "central_spine_flights": len(spines),
+        "legacy_box_support_blocks": len(legacy_blocks),
+        "fcstd_bytes": os.path.getsize(output_file),
+        "passed": True,
+    }
+    App.closeDocument(doc.Name)
+    return result
+
+
+def main():
+    if not os.path.isfile(MACRO_PATH):
+        raise RuntimeError("Stair concept macro was not found: " + MACRO_PATH)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    results = [run_case("U Shape"), run_case("U Shape Left")]
+    with open(REPORT_PATH, "w", encoding="utf-8") as stream:
+        json.dump({"schema": "sahaab.stair-concept-macro-check.v1",
+                   "passed_count": len(results), "failed_count": 0,
+                   "cases": results}, stream, indent=2, sort_keys=True)
+    print("Sahaab StairConceptBuilder macro: %d/%d U-shaped cases passed" % (len(results), len(results)))
+
+
+try:
+    main()
+except Exception as exc:
+    print("SAHAAB_STAIR_CONCEPT_MACRO_ERROR=" + json.dumps({
+        "error": str(exc),
+        "traceback": traceback.format_exc(),
+    }))
+    raise

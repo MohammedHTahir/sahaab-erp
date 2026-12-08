@@ -1,0 +1,166 @@
+{
+  "actions": [],
+  "autoname": "field:material_code",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "material_name",
+    "material_code",
+    "category",
+    "item",
+    "col_1",
+    "unit_uom",
+    "unit_rate",
+    "thickness_mm",
+    "waste_factor_pct",
+    "sec_pbr",
+    "hex_color",
+    "roughness",
+    "metalness",
+    "opacity"
+  ],
+  "fields": [
+    {
+      "fieldname": "material_name",
+      "label": "Material Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "material_code",
+      "label": "Material Code",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "category",
+      "label": "Category",
+      "fieldtype": "Select",
+      "options": "Timber & Veneer\nSheet Board (MDF/Plywood)\nStructural Steel\nTempered Glass\nNatural Stone\nUpholstery & Fabric\nHardware & Fittings",
+      "default": "Timber & Veneer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "item",
+      "label": "ERPNext Item",
+      "fieldtype": "Link",
+      "options": "Item"
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "unit_uom",
+      "label": "Pricing UOM",
+      "fieldtype": "Select",
+      "options": "m2\nm\nNos\nKg",
+      "default": "m2",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "unit_rate",
+      "label": "Standard Rate",
+      "fieldtype": "Currency",
+      "default": "120",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "thickness_mm",
+      "label": "Standard Thickness (mm)",
+      "fieldtype": "Float",
+      "default": "18"
+    },
+    {
+      "fieldname": "waste_factor_pct",
+      "label": "Waste Factor (%)",
+      "fieldtype": "Percent",
+      "default": "12"
+    },
+    {
+      "fieldname": "sec_pbr",
+      "label": "3D Viewport PBR Swatch",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "hex_color",
+      "label": "Swatch Hex Color",
+      "fieldtype": "Data",
+      "default": "#b08968"
+    },
+    {
+      "fieldname": "roughness",
+      "label": "Roughness (0-1)",
+      "fieldtype": "Float",
+      "default": "0.62"
+    },
+    {
+      "fieldname": "metalness",
+      "label": "Metalness (0-1)",
+      "fieldtype": "Float",
+      "default": "0.05"
+    },
+    {
+      "fieldname": "opacity",
+      "label": "Opacity (0-1)",
+      "fieldtype": "Float",
+      "default": "1.0"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Material Finish Profile",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "material_name",
+  "search_fields": "category,material_code,item"
+}

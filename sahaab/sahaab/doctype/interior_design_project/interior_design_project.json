@@ -1,0 +1,188 @@
+{
+  "actions": [],
+  "autoname": "SHD-.YYYY.-.####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "design_title",
+    "design_category",
+    "status",
+    "customer",
+    "company",
+    "col_1",
+    "lead_designer",
+    "site_survey",
+    "erpnext_project",
+    "active_revision",
+    "sec_comm",
+    "quotation",
+    "sales_order",
+    "bom",
+    "col_2",
+    "estimated_value",
+    "target_delivery_date",
+    "design_brief"
+  ],
+  "fields": [
+    {
+      "fieldname": "design_title",
+      "label": "Design Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "design_category",
+      "label": "Design Category",
+      "fieldtype": "Select",
+      "options": "Staircase\nBespoke Furniture\nKitchen & Cabinetry\nArchitectural Millwork\nWall Paneling & Doors\nFull Interior Fit-Out",
+      "default": "Staircase",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Draft\nIn Design\nClient Review\nApproved\nIn Fabrication\nInstalled\nCompleted\nCancelled",
+      "default": "Draft",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company"
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "lead_designer",
+      "label": "Lead Designer",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "site_survey",
+      "label": "Site Survey",
+      "fieldtype": "Link",
+      "options": "Site Survey"
+    },
+    {
+      "fieldname": "erpnext_project",
+      "label": "ERPNext Project",
+      "fieldtype": "Link",
+      "options": "Project"
+    },
+    {
+      "fieldname": "active_revision",
+      "label": "Active Revision",
+      "fieldtype": "Link",
+      "options": "Sahaab Design Revision"
+    },
+    {
+      "fieldname": "sec_comm",
+      "label": "Commercial & Production Links",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "quotation",
+      "label": "Quotation",
+      "fieldtype": "Link",
+      "options": "Quotation"
+    },
+    {
+      "fieldname": "sales_order",
+      "label": "Sales Order",
+      "fieldtype": "Link",
+      "options": "Sales Order"
+    },
+    {
+      "fieldname": "bom",
+      "label": "ERPNext BOM",
+      "fieldtype": "Link",
+      "options": "BOM"
+    },
+    {
+      "fieldname": "col_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "estimated_value",
+      "label": "Estimated Value",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "target_delivery_date",
+      "label": "Target Delivery Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "design_brief",
+      "label": "Design Brief & Client Notes",
+      "fieldtype": "Text"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Interior Design Project",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "design_title",
+  "search_fields": "customer,design_category,status"
+}

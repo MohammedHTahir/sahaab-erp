@@ -1,0 +1,264 @@
+"""FreeCAD headless macro: create a native editable straight-stair document.
+
+The API validates user input before invoking this macro. The macro validates it
+again because files and process boundaries are untrusted. Execute with the
+environment variables SAHAAB_SPEC_PATH and SAHAAB_OUTPUT_DIR.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import sys
+import traceback
+
+ENGINE_DIR = os.path.dirname(os.path.abspath(__file__))
+if ENGINE_DIR not in sys.path:
+    sys.path.insert(0, ENGINE_DIR)
+
+from design_spec import validate_design_spec  # noqa: E402
+
+import FreeCAD as App  # noqa: E402
+import Part  # noqa: E402
+import PartDesign  # noqa: F401,E402 — register PartDesign feature types
+
+
+def _add_component_group(doc, name, label, root):
+    group = doc.addObject("App::DocumentObjectGroup", name)
+    group.Label = label
+    root.addObject(group)
+    return group
+
+
+def _new_box_body(doc, group, internal_name, label, role, component_id,
+                  length, width, height, base, rotation=None):
+    body = doc.addObject("PartDesign::Body", internal_name + "Body")
+    body.Label = label
+    group.addObject(body)
+
+    feature = doc.addObject("PartDesign::AdditiveBox", internal_name)
+    body.addObject(feature)
+    feature.Label = label
+    feature.Length = float(length)
+    feature.Width = float(width)
+    feature.Height = float(height)
+    feature.Placement = App.Placement(
+        App.Vector(float(base[0]), float(base[1]), float(base[2])),
+        rotation if rotation is not None else App.Rotation(),
+    )
+    feature.addProperty("App::PropertyString", "SahaabComponentId", "Sahaab")
+    feature.SahaabComponentId = component_id
+    feature.addProperty("App::PropertyString", "SahaabRole", "Sahaab")
+    feature.SahaabRole = role
+    feature.addProperty("App::PropertyString", "SahaabUnits", "Sahaab")
+    feature.SahaabUnits = "mm"
+    doc.recompute()
+
+    shape = body.Shape
+    if shape.isNull() or not shape.isValid() or not shape.Solids:
+        raise RuntimeError("Invalid or empty FreeCAD solid for " + component_id)
+    if shape.Volume <= 0:
+        raise RuntimeError("Non-positive solid volume for " + component_id)
+    return body
+
+
+def _mesh_component(body, linear_deflection=1.0):
+    """Return the preview mesh using FreeCAD's one-argument tessellate API."""
+    shape = body.Shape
+    vertices, triangles = shape.tessellate(float(linear_deflection))
+    bounds = shape.BoundBox
+    return {
+        "id": body.Tip.SahaabComponentId,
+        "name": body.Label,
+        "role": body.Tip.SahaabRole,
+        "volume_mm3": round(float(shape.Volume), 4),
+        "bounding_box_mm": {
+            "x": round(float(bounds.XLength), 4),
+            "y": round(float(bounds.YLength), 4),
+            "z": round(float(bounds.ZLength), 4),
+        },
+        "vertices_mm": [[round(v.x, 5), round(v.y, 5), round(v.z, 5)] for v in vertices],
+        "triangles": [list(face) for face in triangles],
+    }
+
+
+def build():
+    spec_path = os.environ.get("SAHAAB_SPEC_PATH")
+    output_dir = os.environ.get("SAHAAB_OUTPUT_DIR")
+    if not spec_path or not output_dir:
+        raise RuntimeError("SAHAAB_SPEC_PATH and SAHAAB_OUTPUT_DIR are required.")
+    os.makedirs(output_dir, exist_ok=True)
+
+    with open(spec_path, "r", encoding="utf-8") as stream:
+        spec = validate_design_spec(json.load(stream))
+
+    spec_json = json.dumps(spec, sort_keys=True, separators=(",", ":"))
+    spec_hash = hashlib.sha256(spec_json.encode("utf-8")).hexdigest()
+    rise = spec["floor_height"] / spec["risers"]
+    going = spec["horizontal_run"] / spec["goings"]
+    slope_length = math.hypot(spec["horizontal_run"], spec["floor_height"])
+    slope_angle = math.degrees(math.atan2(spec["floor_height"], spec["horizontal_run"]))
+
+    doc = App.newDocument("SahaabStraightStair")
+    try:
+        root = doc.addObject("App::DocumentObjectGroup", "SahaabStaircase")
+        root.Label = "Sahaab Staircase"
+        root.addProperty("App::PropertyString", "SahaabSchema", "Sahaab")
+        root.SahaabSchema = spec["schema"]
+        root.addProperty("App::PropertyString", "SahaabSpecHash", "Sahaab")
+        root.SahaabSpecHash = spec_hash
+        root.addProperty("App::PropertyString", "SahaabUnits", "Sahaab")
+        root.SahaabUnits = "mm"
+
+        treads_group = _add_component_group(doc, "TimberTreads", "Timber treads", root)
+        supports_group = _add_component_group(doc, "SteelSupports", "Steel supports", root)
+        glass_group = _add_component_group(doc, "GlassBalustrade", "Glass balustrade", root)
+        rail_group = _add_component_group(doc, "Handrails", "Handrails", root)
+
+        bodies = []
+        for index in range(spec["goings"]):
+            x = index * going
+            z = (index + 1) * rise - spec["tread_thickness"]
+            body = _new_box_body(
+                doc, treads_group, "Tread%03d" % (index + 1),
+                "Timber tread %03d" % (index + 1), "tread",
+                "tread-%03d" % (index + 1),
+                spec["tread_depth"], spec["width"], spec["tread_thickness"],
+                (x, -spec["width"] / 2.0, z),
+            )
+            bodies.append(body)
+
+            if spec["support_system"] == "individual_supports":
+                support_height = max(70.0, rise * 0.72)
+                support_x = x + max(0.0, (spec["tread_depth"] - spec["support_width"]) / 2.0)
+                support_z = z - support_height
+                support = _new_box_body(
+                    doc, supports_group, "Support%03d" % (index + 1),
+                    "Steel support %03d" % (index + 1), "steel_support",
+                    "support-%03d" % (index + 1),
+                    spec["support_width"], spec["support_thickness"], support_height,
+                    (support_x, -spec["support_thickness"] / 2.0, support_z),
+                )
+                bodies.append(support)
+
+        if spec["support_system"] == "side_supported":
+            slope_rotation = App.Rotation(App.Vector(0, 1, 0), -slope_angle)
+            stringer_height = spec["support_width"]
+            for side, y in (
+                ("left", -spec["width"] / 2.0),
+                ("right", spec["width"] / 2.0 - spec["support_thickness"]),
+            ):
+                stringer = _new_box_body(
+                    doc, supports_group, "Stringer" + side.title(),
+                    side.title() + " side stringer", "side_stringer",
+                    "stringer-" + side,
+                    slope_length, spec["support_thickness"], stringer_height,
+                    (0.0, y, 0.0), slope_rotation,
+                )
+                bodies.append(stringer)
+
+        if spec["glass"] != "none":
+            sides = []
+            if spec["glass"] in ("left", "both"):
+                sides.append(("left", -spec["width"] / 2.0 - spec["glass_thickness"]))
+            if spec["glass"] in ("right", "both"):
+                sides.append(("right", spec["width"] / 2.0))
+
+            panel_rotation = App.Rotation(App.Vector(0, 1, 0), -slope_angle)
+            for side, y in sides:
+                panel = _new_box_body(
+                    doc, glass_group, "GlassPanel" + side.title(),
+                    side.title() + " glass panel", "glass_panel",
+                    "glass-" + side,
+                    slope_length, spec["glass_thickness"], spec["glass_height"],
+                    (0.0, y, 0.0), panel_rotation,
+                )
+                bodies.append(panel)
+
+                rail = _new_box_body(
+                    doc, rail_group, "Handrail" + side.title(),
+                    side.title() + " handrail", "handrail",
+                    "handrail-" + side,
+                    slope_length, spec["handrail_width"], spec["handrail_height"],
+                    (0.0, y - (spec["handrail_width"] - spec["glass_thickness"]) / 2.0,
+                     spec["glass_height"]), panel_rotation,
+                )
+                bodies.append(rail)
+
+        doc.recompute()
+        for body in bodies:
+            shape = body.Shape
+            if shape.isNull() or not shape.isValid() or len(shape.Solids) != 1 or shape.Volume <= 0:
+                raise RuntimeError("Component validation failed: " + body.Label)
+
+        fcstd_path = os.path.join(output_dir, "sahaab-straight-stair.FCStd")
+        step_path = os.path.join(output_dir, "sahaab-straight-stair.step")
+        preview_path = os.path.join(output_dir, "sahaab-straight-stair.preview.json")
+
+        doc.recompute()
+        doc.saveAs(fcstd_path)
+        Part.export(bodies, step_path)
+
+        preview = {
+            "schema": "sahaab.cad-preview.v1",
+            "design_spec": spec,
+            "design_spec_sha256": spec_hash,
+            "engine": {"name": "FreeCAD", "version": App.Version()[0]},
+            "component_count": len(bodies),
+            "components": [_mesh_component(body) for body in bodies],
+            "engineering_status": "concept_geometry_requires_professional_review",
+        }
+        with open(preview_path, "w", encoding="utf-8") as stream:
+            json.dump(preview, stream, separators=(",", ":"))
+
+        for required in (fcstd_path, step_path, preview_path):
+            if not os.path.isfile(required) or os.path.getsize(required) < 128:
+                raise RuntimeError("Expected CAD output missing or too small: " + required)
+
+        # Reopen the native file to catch save/serialization defects in this job.
+        App.closeDocument(doc.Name)
+        reopened = App.openDocument(fcstd_path)
+        try:
+            reopened.recompute()
+            reopened_bodies = [obj for obj in reopened.Objects if obj.TypeId == "PartDesign::Body"]
+            if len(reopened_bodies) != len(bodies):
+                raise RuntimeError("FCStd round-trip changed the component body count.")
+            for body in reopened_bodies:
+                if body.Shape.isNull() or not body.Shape.isValid() or not body.Shape.Solids:
+                    raise RuntimeError("FCStd round-trip produced invalid geometry: " + body.Label)
+        finally:
+            App.closeDocument(reopened.Name)
+
+        result = {
+            "status": "ok",
+            "document": os.path.basename(fcstd_path),
+            "step": os.path.basename(step_path),
+            "preview": os.path.basename(preview_path),
+            "component_count": len(bodies),
+            "design_spec_sha256": spec_hash,
+            "freecad_version": App.Version()[0],
+        }
+        with open(os.path.join(output_dir, "result.json"), "w", encoding="utf-8") as stream:
+            json.dump(result, stream)
+        print("SAHAAB_FREECAD_RESULT=" + json.dumps(result))
+    finally:
+        try:
+            App.closeDocument(doc.Name)
+        except Exception:
+            pass
+
+
+try:
+    build()
+except Exception as exc:
+    error = {"status": "error", "error": str(exc), "traceback": traceback.format_exc()}
+    output_dir = os.environ.get("SAHAAB_OUTPUT_DIR", "/tmp")
+    try:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "error.json"), "w", encoding="utf-8") as stream:
+            json.dump(error, stream)
+    except Exception:
+        pass
+    print("SAHAAB_FREECAD_ERROR=" + json.dumps(error))
+    raise

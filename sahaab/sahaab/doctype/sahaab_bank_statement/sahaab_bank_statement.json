@@ -1,0 +1,128 @@
+{
+  "actions": [],
+  "autoname": "SHBNK-.YYYY.-.#####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "statement_reference",
+    "bank_account",
+    "company",
+    "currency",
+    "period_start",
+    "period_end",
+    "imported_count",
+    "duplicate_count",
+    "import_status"
+  ],
+  "fields": [
+    {
+      "fieldname": "statement_reference",
+      "label": "Statement Reference",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "bank_account",
+      "label": "Bank Account",
+      "fieldtype": "Link",
+      "options": "Bank Account",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company"
+    },
+    {
+      "fieldname": "currency",
+      "label": "Currency",
+      "fieldtype": "Link",
+      "options": "Currency"
+    },
+    {
+      "fieldname": "period_start",
+      "label": "Period Start",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "period_end",
+      "label": "Period End",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "imported_count",
+      "label": "Imported Rows",
+      "fieldtype": "Int",
+      "default": "0",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "duplicate_count",
+      "label": "Duplicates Skipped",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "import_status",
+      "label": "Import Status",
+      "fieldtype": "Select",
+      "options": "Imported\nReconciled",
+      "default": "Imported",
+      "in_list_view": 1
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Sahaab Bank Statement",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "statement_reference"
+}

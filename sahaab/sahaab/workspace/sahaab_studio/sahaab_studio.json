@@ -1,0 +1,42 @@
+{
+  "charts": [],
+  "content": "[{\"id\":\"sh-hdr\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Sahaab Studio — Interior Design, 3D CAD &amp; Fabrication</b></span>\",\"col\":12}},{\"id\":\"sh-s1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"3D CAD Studio\",\"col\":4}},{\"id\":\"sh-s2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Operations Dashboard\",\"col\":4}},{\"id\":\"sh-s3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Interior Design Projects\",\"col\":4}},{\"id\":\"sh-s4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"CAD Model Library\",\"col\":4}},{\"id\":\"sh-s5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Workshop Cutlists\",\"col\":4}},{\"id\":\"sh-s6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Site Installations\",\"col\":4}}]",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "cube",
+  "is_hidden": 0,
+  "label": "Sahaab Studio",
+  "links": [
+    {"label": "Design & 3D CAD", "type": "Card Break"},
+    {"label": "Interior Design Project", "link_to": "Interior Design Project", "link_type": "DocType", "type": "Link"},
+    {"label": "Sahaab Design Revision", "link_to": "Sahaab Design Revision", "link_type": "DocType", "type": "Link"},
+    {"label": "CAD Model Asset", "link_to": "CAD Model Asset", "link_type": "DocType", "type": "Link"},
+    {"label": "Material Finish Profile", "link_to": "Material Finish Profile", "link_type": "DocType", "type": "Link"},
+    {"label": "Workshop & Fabrication", "type": "Card Break"},
+    {"label": "Cutlist Takeoff Sheet", "link_to": "Cutlist Takeoff Sheet", "link_type": "DocType", "type": "Link"},
+    {"label": "BOM", "link_to": "BOM", "link_type": "DocType", "type": "Link"},
+    {"label": "Work Order", "link_to": "Work Order", "link_type": "DocType", "type": "Link"},
+    {"label": "Quotation", "link_to": "Quotation", "link_type": "DocType", "type": "Link"},
+    {"label": "Sales Order", "link_to": "Sales Order", "link_type": "DocType", "type": "Link"},
+    {"label": "Clients & Site Execution", "type": "Card Break"},
+    {"label": "Interior Client Profile", "link_to": "Interior Client Profile", "link_type": "DocType", "type": "Link"},
+    {"label": "Site Survey", "link_to": "Site Survey", "link_type": "DocType", "type": "Link"},
+    {"label": "Site Installation", "link_to": "Site Installation", "link_type": "DocType", "type": "Link"},
+    {"label": "Site Snag Issue", "link_to": "Site Snag Issue", "link_type": "DocType", "type": "Link"}
+  ],
+  "modified": "2026-12-09 00:00:00.000000",
+  "module": "Sahaab",
+  "name": "Sahaab Studio",
+  "public": 1,
+  "shortcuts": [
+    {"color": "Blue", "label": "3D CAD Studio", "link_to": "cad-studio", "type": "Page"},
+    {"color": "Grey", "label": "Operations Dashboard", "link_to": "overview", "type": "Page"},
+    {"color": "Orange", "label": "Interior Design Projects", "link_to": "Interior Design Project", "type": "DocType"},
+    {"color": "Cyan", "label": "CAD Model Library", "link_to": "CAD Model Asset", "type": "DocType"},
+    {"color": "Green", "label": "Workshop Cutlists", "link_to": "Cutlist Takeoff Sheet", "type": "DocType"},
+    {"color": "Yellow", "label": "Site Installations", "link_to": "Site Installation", "type": "DocType"}
+  ],
+  "title": "Sahaab Studio"
+}

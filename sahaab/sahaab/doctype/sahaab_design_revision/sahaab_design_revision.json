@@ -1,0 +1,212 @@
+{
+  "actions": [],
+  "autoname": "SHREV-.YYYY.-.#####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "design_project",
+    "revision_number",
+    "revision_label",
+    "status",
+    "col_1",
+    "part_count",
+    "bbox_length_mm",
+    "bbox_width_mm",
+    "bbox_height_mm",
+    "sec_metrics",
+    "board_area_sqm",
+    "glass_area_sqm",
+    "steel_length_m",
+    "estimated_material_cost",
+    "col_2",
+    "approved_by_client",
+    "approved_on",
+    "thumbnail_data",
+    "sec_json",
+    "parametric_spec_json",
+    "scene_json",
+    "cutlist_json"
+  ],
+  "fields": [
+    {
+      "fieldname": "design_project",
+      "label": "Interior Design Project",
+      "fieldtype": "Link",
+      "options": "Interior Design Project",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "revision_number",
+      "label": "Revision Number",
+      "fieldtype": "Int",
+      "reqd": 1,
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "revision_label",
+      "label": "Revision Label",
+      "fieldtype": "Data",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Approval Status",
+      "fieldtype": "Select",
+      "options": "Draft\nSubmitted for Review\nClient Approved\nEngineering Frozen\nSuperseded",
+      "default": "Draft",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "part_count",
+      "label": "3D Part Count",
+      "fieldtype": "Int",
+      "default": "0"
+    },
+    {
+      "fieldname": "bbox_length_mm",
+      "label": "Length (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "bbox_width_mm",
+      "label": "Width (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "bbox_height_mm",
+      "label": "Height (mm)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "sec_metrics",
+      "label": "Material Takeoff Summary",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "board_area_sqm",
+      "label": "Timber / Board Area (m2)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "glass_area_sqm",
+      "label": "Glass Area (m2)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "steel_length_m",
+      "label": "Steel / Metal Length (m)",
+      "fieldtype": "Float",
+      "default": "0"
+    },
+    {
+      "fieldname": "estimated_material_cost",
+      "label": "Estimated Material Cost",
+      "fieldtype": "Currency",
+      "default": "0"
+    },
+    {
+      "fieldname": "col_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "approved_by_client",
+      "label": "Approved By Client",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "approved_on",
+      "label": "Approved On",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "thumbnail_data",
+      "label": "3D Preview Thumbnail",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "sec_json",
+      "label": "3D CAD Scene & Parametric Spec",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "parametric_spec_json",
+      "label": "Parametric Spec JSON",
+      "fieldtype": "Code",
+      "options": "JSON"
+    },
+    {
+      "fieldname": "scene_json",
+      "label": "3D Scene JSON",
+      "fieldtype": "Long Text"
+    },
+    {
+      "fieldname": "cutlist_json",
+      "label": "Computed Cutlist JSON",
+      "fieldtype": "Code",
+      "options": "JSON"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Sahaab Design Revision",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "revision_label",
+  "search_fields": "design_project,status"
+}

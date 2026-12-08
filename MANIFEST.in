@@ -1,0 +1,20 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include sahaab *.css
+recursive-include sahaab *.csv
+recursive-include sahaab *.html
+recursive-include sahaab *.ico
+recursive-include sahaab *.js
+recursive-include sahaab *.json
+recursive-include sahaab *.md
+recursive-include sahaab *.png
+recursive-include sahaab *.po
+recursive-include sahaab *.pot
+recursive-include sahaab *.py
+recursive-include sahaab *.svg
+recursive-include sahaab *.txt
+recursive-exclude sahaab *.pyc

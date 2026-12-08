@@ -1,0 +1,173 @@
+{
+  "actions": [],
+  "autoname": "SHINS-.YYYY.-.####",
+  "creation": "2026-12-09 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "installation_title",
+    "design_project",
+    "customer",
+    "status",
+    "col_1",
+    "lead_installer",
+    "scheduled_date",
+    "completed_on",
+    "work_order",
+    "delivery_note",
+    "sec_chk",
+    "checklist_items",
+    "sec_sign",
+    "client_signoff_name",
+    "client_signoff_date",
+    "handover_notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "installation_title",
+      "label": "Installation Title",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "design_project",
+      "label": "Interior Design Project",
+      "fieldtype": "Link",
+      "options": "Interior Design Project",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Scheduled\nIn Progress\nAwaiting Client Sign-Off\nHanded Over\nOn Hold",
+      "default": "Scheduled",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "lead_installer",
+      "label": "Lead Installer",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "scheduled_date",
+      "label": "Scheduled Date",
+      "fieldtype": "Date",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "completed_on",
+      "label": "Completed On",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "work_order",
+      "label": "Work Order",
+      "fieldtype": "Link",
+      "options": "Work Order"
+    },
+    {
+      "fieldname": "delivery_note",
+      "label": "Delivery Note",
+      "fieldtype": "Link",
+      "options": "Delivery Note"
+    },
+    {
+      "fieldname": "sec_chk",
+      "label": "Installation QA Checklist",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "checklist_items",
+      "label": "Checklist Items",
+      "fieldtype": "Table",
+      "options": "Site Installation Checklist Item"
+    },
+    {
+      "fieldname": "sec_sign",
+      "label": "Client Handover Sign-Off",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "client_signoff_name",
+      "label": "Client Representative Name",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "client_signoff_date",
+      "label": "Sign-Off Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "handover_notes",
+      "label": "Handover Notes & Evidence",
+      "fieldtype": "Text"
+    }
+  ],
+  "issingle": 0,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-12-09 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Sahaab",
+  "name": "Site Installation",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Studio Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Sahaab Interior Designer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Fabrication Engineer",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0
+    },
+    {
+      "role": "Sahaab Site Installer",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "installation_title",
+  "search_fields": "design_project,customer,status"
+}
