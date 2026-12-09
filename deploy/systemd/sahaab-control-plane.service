@@ -1,0 +1,22 @@
+[Unit]
+Description=Sahaab Multi-Tenant SaaS Control Plane (sahaab.app)
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=frappe
+Group=frappe
+WorkingDirectory=/home/frappe/medflow-bench/apps/sahaab/platform
+Environment=SAHAAB_BASE_DOMAIN=sahaab.app
+Environment=SAHAAB_BENCH_DIR=/home/frappe/medflow-bench
+Environment=SAHAAB_CP_DB=/home/frappe/sahaab-control-plane.sqlite3
+Environment=SAHAAB_DRY_RUN=0
+EnvironmentFile=-/home/frappe/sahaab-control-plane.env
+ExecStart=/home/frappe/medflow-bench/apps/sahaab/platform/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8090
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
