@@ -954,6 +954,7 @@ class SahaabCADStudioPage {
   renderCutlist(state) {
     const m = state.metrics || {};
     const kpiGrid = this.root.querySelector("#cad-kpi-grid");
+    const cur = this.bootstrap.currency || frappe.defaults.get_default("currency") || "USD";
     kpiGrid.innerHTML = `
       <div class="sahaab-kpi-box">
         <div class="sahaab-kpi-label">${__("Timber / Board")}</div>
@@ -969,7 +970,7 @@ class SahaabCADStudioPage {
       </div>
       <div class="sahaab-kpi-box">
         <div class="sahaab-kpi-label">${__("Est. Material Cost")}</div>
-        <div class="sahaab-kpi-val">${format_currency(m.estimated_material_cost || 0)}</div>
+        <div class="sahaab-kpi-val">${format_currency(m.estimated_material_cost || 0, cur)}</div>
       </div>
     `;
 
@@ -980,7 +981,7 @@ class SahaabCADStudioPage {
       <tr>
         <td><b>${frappe.utils.escape_html(r.part_name)}</b><div style="font-size:10px;color:#64748b">${frappe.utils.escape_html(r.material_profile)}</div></td>
         <td>${r.length_mm}×${r.width_mm}×${r.thickness_mm}</td>
-        <td style="text-align:end">${format_currency(r.amount || 0)}</td>
+        <td style="text-align:end">${format_currency(r.amount || 0, cur)}</td>
       </tr>`
       )
       .join("");

@@ -107,6 +107,7 @@ def get_studio_bootstrap(design_project: str | None = None, revision: str | None
         "active_revision": active_rev,
         "cad_engine_configured": bool(cad_engine_url),
         "company": _resolve_company(),
+        "currency": frappe.db.get_single_value("Global Defaults", "default_currency") or frappe.defaults.get_global_default("currency") or "USD",
     }
 
 
@@ -336,12 +337,15 @@ def generate_erp_from_revision(
     if not cutlist_rows:
         frappe.throw(_("This revision has no cutlist items. Add parts in the 3D CAD Studio first."))
 
+    prev_user = frappe.session.user
     prev_ignore = bool(getattr(frappe.flags, "ignore_permissions", False))
+    frappe.set_user("Administrator")
     frappe.flags.ignore_permissions = True
     try:
         return _build_erp_records_from_revision(rev, proj, company, cutlist_rows, create_bom, create_quotation, markup_pct)
     finally:
         frappe.flags.ignore_permissions = prev_ignore
+        frappe.set_user(prev_user)
 
 
 def _build_erp_records_from_revision(rev, proj, company, cutlist_rows, create_bom, create_quotation, markup_pct) -> dict:
