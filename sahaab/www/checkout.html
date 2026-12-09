@@ -3,25 +3,136 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ _("Checkout — Sahaab Studio") }}</title>
+  <title>{{ _("Secure Checkout — Sahaab Studio") }}</title>
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
   <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body class="sh-web">
   {% include "sahaab/templates/includes/marketing_nav.html" %}
   <div class="sh-container">
-    <div class="sh-form-box" style="text-align:center">
-      <h2>{{ _("Upgrade Your Sahaab Studio Plan") }}</h2>
-      <p style="color:var(--sh-muted)">{{ _("Selected Plan") }}: <b>{{ plan|upper }}</b></p>
-      <p style="font-size:14px;color:var(--sh-muted)">
-        {{ _("Secure subscription billing powered by Paddle / Stripe. Taxes & VAT invoices are generated automatically.") }}
-      </p>
-      <div style="display:flex;justify-content:center;gap:12px;margin-top:20px">
-        <a href="/start-trial?plan={{ plan }}" class="sh-btn sh-btn-primary">{{ _("Continue to Billing") }}</a>
-        <a href="{{ cancel_url }}" class="sh-btn sh-btn-dark">{{ _("Back") }}</a>
+    <div class="sh-form-box" style="max-width:560px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0f766e">
+          🔒 {{ _("Paddle Merchant-of-Record Checkout") }}
+        </span>
+        <span id="sh-paddle-env-pill" style="display:none;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e">
+          SANDBOX
+        </span>
       </div>
+
+      <h1 style="margin:0 0 6px;font-size:24px" id="sh-plan-name">{{ _("Upgrade Your Sahaab Studio Plan") }}</h1>
+      <p style="color:var(--sh-muted);font-size:14px;margin:0 0 18px" id="sh-plan-desc">
+        {{ _("Instant plan activation with automatic VAT/sales tax invoicing via Paddle.") }}
+      </p>
+
+      <div style="background:#faf8f4;border:1px solid #e2ddd3;border-radius:12px;padding:16px;margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <strong id="sh-plan-title" style="font-size:16px">{{ plan|upper }}</strong>
+          <div style="font-size:26px;font-weight:800;color:#141923" id="sh-plan-price">...</div>
+        </div>
+        <div style="font-size:12px;color:#64748b;margin-top:6px" id="sh-plan-quota"></div>
+        {% if tenant %}
+        <div style="font-size:12px;color:#0f766e;margin-top:6px;font-weight:600">
+          {{ _("Workspace") }}: {{ tenant }}.sahaab.app
+        </div>
+        {% endif %}
+      </div>
+
+      <div id="sh-checkout-email-wrap" style="margin-bottom:14px">
+        <label>{{ _("Billing Email") }}</label>
+        <input type="email" id="sh-billing-email" placeholder="owner@yourstudio.com" />
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button type="button" id="sh-pay-btn" class="sh-btn sh-btn-primary" style="width:100%" disabled>
+          {{ _("Loading Secure Checkout...") }}
+        </button>
+        <a href="{{ cancel_url }}" class="sh-btn sh-btn-dark" style="width:100%;text-align:center">
+          {{ _("Cancel & Return") }}
+        </a>
+      </div>
+      <div id="sh-checkout-msg" style="margin-top:14px;font-size:13px"></div>
     </div>
   </div>
   {% include "sahaab/templates/includes/marketing_footer.html" %}
+
+  <script>
+    (async function () {
+      const planCode = {{ plan|tojson }};
+      const tenantSlug = {{ tenant|tojson }};
+      const returnUrl = {{ return_url|tojson }};
+      const payBtn = document.getElementById("sh-pay-btn");
+      const msgEl = document.getElementById("sh-checkout-msg");
+      const emailEl = document.getElementById("sh-billing-email");
+
+      try {
+        const resp = await fetch(`/api/v1/billing/config?plan=${encodeURIComponent(planCode)}&tenant=${encodeURIComponent(tenantSlug)}`);
+        const cfg = await resp.json();
+        if (!resp.ok) throw new Error(cfg.detail || "Failed to load billing config");
+
+        document.getElementById("sh-plan-title").textContent = cfg.plan.name;
+        document.getElementById("sh-plan-price").textContent = `$${cfg.plan.price_usd}/mo`;
+        document.getElementById("sh-plan-quota").textContent =
+          `Up to ${cfg.plan.max_users} studio seats · ${cfg.plan.max_projects} active 3D CAD design projects`;
+
+        if (cfg.owner_email) emailEl.value = cfg.owner_email;
+        if (cfg.paddle_env === "sandbox") {
+          document.getElementById("sh-paddle-env-pill").style.display = "inline-block";
+        }
+
+        if (!cfg.client_token_configured || !cfg.client_token) {
+          payBtn.disabled = true;
+          payBtn.textContent = "{{ _('Paddle Client Token Not Configured Yet') }}";
+          msgEl.innerHTML = `<div style="padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e">
+            ⚙️ {{ _("Paddle catalog prices are active") }} (<code>${cfg.price_id}</code>). {{ _("Set") }} <code>PADDLE_CLIENT_TOKEN</code> {{ _("in") }} <code>/home/frappe/sahaab-control-plane.env</code> {{ _("to open the Paddle overlay.") }}
+          </div>`;
+          return;
+        }
+
+        if (cfg.paddle_env === "sandbox") {
+          Paddle.Environment.set("sandbox");
+        }
+        Paddle.Initialize({
+          token: cfg.client_token,
+          eventCallback: function (ev) {
+            if (ev && ev.name === "checkout.completed") {
+              msgEl.innerHTML = `<div style="padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;color:#065f46">
+                ✅ {{ _("Payment confirmed! Activating your upgraded workspace...") }}
+              </div>`;
+              setTimeout(() => { window.location.href = returnUrl; }, 1600);
+            }
+          },
+        });
+
+        payBtn.disabled = false;
+        payBtn.textContent = `{{ _("Pay") }} $${cfg.plan.price_usd}/mo & {{ _("Activate") }} →`;
+
+        payBtn.addEventListener("click", function () {
+          const email = (emailEl.value || "").trim();
+          const opts = {
+            items: [{ priceId: cfg.price_id, quantity: 1 }],
+            customData: {
+              app: "sahaab",
+              tenant_slug: tenantSlug || "root",
+              plan_code: cfg.plan.code,
+            },
+            settings: {
+              displayMode: "overlay",
+              theme: "light",
+              locale: "{{ (sf_lang or 'en')[:2] }}",
+              successUrl: returnUrl,
+            },
+          };
+          if (email) opts.customer = { email };
+          Paddle.Checkout.open(opts);
+        });
+      } catch (err) {
+        payBtn.disabled = true;
+        payBtn.textContent = "{{ _('Checkout Unavailable') }}";
+        msgEl.innerHTML = `<div style="padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;color:#991b1b">${err.message || err}</div>`;
+      }
+    })();
+  </script>
 </body>
 </html>

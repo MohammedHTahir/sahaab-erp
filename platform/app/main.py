@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 from .config import PLANS, RESERVED_SLUGS, get_settings
 from .models import get_conn, init_db, now_iso, trial_end_iso
-from .provisioner import provision_bench_site
+from .provisioner import provision_bench_site, sync_tenant_subscription_to_site
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,31}$")
 
@@ -161,6 +161,31 @@ def create_app() -> FastAPI:
                 raise HTTPException(status_code=404, detail="Tenant not found")
             return dict(row)
 
+    @app.get("/api/v1/billing/config")
+    def billing_config(plan: str = "workshop", tenant: str = ""):
+        settings = get_settings()
+        init_db(settings.db_path)
+        plan_code = plan if plan in PLANS else "workshop"
+        plan_info = PLANS[plan_code]
+        owner_email = ""
+        studio_name = ""
+        if tenant:
+            with get_conn(settings.db_path) as conn:
+                row = conn.execute("SELECT owner_email, studio_name FROM tenants WHERE slug = ?", (tenant.lower(),)).fetchone()
+                if row:
+                    owner_email = row["owner_email"]
+                    studio_name = row["studio_name"]
+        return {
+            "paddle_env": settings.paddle_env,
+            "client_token_configured": bool(settings.paddle_client_token),
+            "client_token": settings.paddle_client_token,
+            "price_id": settings.price_id_for(plan_code),
+            "plan": plan_info,
+            "tenant_slug": tenant.lower(),
+            "owner_email": owner_email,
+            "studio_name": studio_name,
+        }
+
     @app.post("/api/v1/billing/checkout")
     def create_checkout(payload: CheckoutRequest):
         settings = get_settings()
@@ -168,10 +193,13 @@ def create_app() -> FastAPI:
         if payload.plan_code not in PLANS:
             raise HTTPException(status_code=400, detail="Unknown plan_code")
         cancel = quote(payload.cancel_url or f"https://{settings.base_domain}/pricing", safe="")
+        ret = quote(payload.return_url or f"https://{payload.tenant_slug}.{settings.base_domain}/desk/sahaab/subscription-billing?upgraded=1", safe="")
         return {
             "tenant_slug": payload.tenant_slug,
             "plan_code": payload.plan_code,
-            "checkout_url": f"https://{settings.base_domain}/checkout?plan={payload.plan_code}&tenant={payload.tenant_slug}&cancel_url={cancel}",
+            "price_id": settings.price_id_for(payload.plan_code),
+            "paddle_env": settings.paddle_env,
+            "checkout_url": f"https://{settings.base_domain}/checkout?plan={payload.plan_code}&tenant={payload.tenant_slug}&return_url={ret}&cancel_url={cancel}",
         }
 
     @app.post("/api/v1/webhooks/paddle")
@@ -188,6 +216,7 @@ def create_app() -> FastAPI:
         custom = (event.get("data") or {}).get("custom_data") or {}
         slug = str(custom.get("tenant_slug") or "").lower()
         plan_code = str(custom.get("plan_code") or "")
+        synced_status = None
 
         with get_conn(settings.db_path) as conn:
             if event_id and conn.execute("SELECT event_id FROM webhook_events WHERE event_id = ?", (event_id,)).fetchone():
@@ -197,7 +226,8 @@ def create_app() -> FastAPI:
                     "INSERT INTO webhook_events (event_id, event_type, tenant_slug, received_at) VALUES (?, ?, ?, ?)",
                     (event_id, event_type, slug, now_iso()),
                 )
-            if slug and event_type in ("subscription.activated", "subscription.updated"):
+            if slug and event_type in ("subscription.activated", "subscription.updated", "transaction.completed"):
+                synced_status = "active"
                 plan = PLANS.get(plan_code)
                 if plan:
                     conn.execute(
@@ -206,10 +236,17 @@ def create_app() -> FastAPI:
                     )
                 else:
                     conn.execute("UPDATE tenants SET subscription_status='active' WHERE slug=?", (slug,))
+            elif slug and event_type == "subscription.past_due":
+                synced_status = "past_due"
+                conn.execute("UPDATE tenants SET subscription_status='past_due' WHERE slug=?", (slug,))
             elif slug and event_type == "subscription.canceled":
+                synced_status = "cancelled"
                 conn.execute("UPDATE tenants SET subscription_status='cancelled' WHERE slug=?", (slug,))
 
-        return {"ok": True, "event_type": event_type, "tenant_slug": slug}
+        if slug and synced_status:
+            sync_tenant_subscription_to_site(settings, slug, plan_code or None, synced_status)
+
+        return {"ok": True, "event_type": event_type, "tenant_slug": slug, "subscription_status": synced_status}
 
     return app
 

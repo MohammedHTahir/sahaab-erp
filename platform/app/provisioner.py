@@ -131,3 +131,31 @@ def provision_bench_site(
     except Exception as exc:
         _set_status(settings.db_path, slug, "failed", str(exc))
         return {"site_name": site_name, "mode": "live", "status": "failed", "error": str(exc)}
+
+
+def sync_tenant_subscription_to_site(
+    settings: Settings,
+    slug: str,
+    plan_code: str | None,
+    subscription_status: str,
+) -> bool:
+    """Propagate Paddle subscription updates directly into the tenant's Frappe site_config.json."""
+    if settings.dry_run_provisioning or not slug:
+        return False
+    site_name = f"{slug}.{settings.base_domain}"
+    site_cfg_path = Path(settings.bench_dir) / "sites" / site_name / "site_config.json"
+    if not site_cfg_path.exists():
+        return False
+    cfg = json.loads(site_cfg_path.read_text(encoding="utf-8"))
+    cfg["sahaab_subscription_status"] = subscription_status
+    if plan_code and plan_code in PLANS:
+        plan = PLANS[plan_code]
+        cfg["sahaab_plan_code"] = plan_code
+        cfg["sahaab_max_users"] = plan["max_users"]
+        cfg["sahaab_max_projects"] = plan["max_projects"]
+    site_cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+    bench = _bench_bin(settings)
+    env = os.environ.copy()
+    env["PATH"] = f"{Path(settings.bench_dir).parent / '.local' / 'bin'}:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
+    subprocess.run([bench, "--site", site_name, "clear-cache"], cwd=settings.bench_dir, env=env, check=False)
+    return True

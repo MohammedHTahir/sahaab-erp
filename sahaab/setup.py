@@ -31,6 +31,7 @@ WORKSPACE_OWNER_ROLES = (
     "Purchase User",
     "Accounts Manager",
     "Accounts User",
+    "Flow User",
 )
 
 DEFAULT_MATERIALS = (
@@ -193,10 +194,19 @@ def configure_sahaab_branding():
         pass
 
 
+def _sync_flow_safe():
+    try:
+        from sahaab.flow.agents import sync_flow_configuration
+        sync_flow_configuration()
+    except Exception:
+        pass
+
+
 def after_install():
     ensure_roles()
     seed_default_materials()
     configure_sahaab_branding()
+    _sync_flow_safe()
     frappe.db.commit()
 
 
@@ -204,4 +214,5 @@ def after_migrate():
     ensure_roles()
     seed_default_materials()
     configure_sahaab_branding()
+    _sync_flow_safe()
     frappe.db.commit()

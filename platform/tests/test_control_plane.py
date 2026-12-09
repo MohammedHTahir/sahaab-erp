@@ -58,6 +58,13 @@ def test_provision_checkout_and_signed_paddle_webhook(tmp_path: Path, monkeypatc
     })
     assert dup.status_code == 409
 
+    # Billing config returns Paddle environment & Sandbox price ID
+    bcfg = client.get("/api/v1/billing/config?plan=atelier&tenant=atelier-noor")
+    assert bcfg.status_code == 200
+    assert bcfg.json()["plan"]["code"] == "atelier"
+    assert bcfg.json()["price_id"].startswith("pri_")
+    assert bcfg.json()["owner_email"] == "layla@atelier-noor.example"
+
     # Checkout URL includes clean cancel_url
     chk = client.post("/api/v1/billing/checkout", json={
         "tenant_slug": "atelier-noor",

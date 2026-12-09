@@ -84,3 +84,13 @@ sahaab_flow_tools = [
     "sahaab.flow.tools.estimate_material_takeoff",
     "sahaab.flow.tools.get_overdue_invoices",
 ]
+
+flow_agents = ["sahaab.flow.agents.get_agents"]
+
+override_whitelisted_methods = {
+    "frappe.flow.api.boot": "sahaab.flow.native_api.boot",
+    "frappe.flow.api.create_session": "sahaab.flow.native_api.create_session",
+    "frappe.flow.api.set_model": "sahaab.flow.native_api.set_model",
+    "frappe.flow.api.list_sessions": "sahaab.flow.native_api.list_sessions",
+    "frappe.flow.api.session": "sahaab.flow.native_api.session",
+}

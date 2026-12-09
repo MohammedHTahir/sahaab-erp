@@ -88,21 +88,23 @@ def create_upgrade_checkout(plan_code: str) -> dict:
         frappe.throw(_("Authentication required"), frappe.AuthenticationError)
 
     conf = frappe.local.conf or {}
-    cp_url = str(conf.get("sahaab_control_plane_url") or "").rstrip("/")
+    cp_url = str(conf.get("sahaab_control_plane_url") or "https://sahaab.app").rstrip("/")
     tenant_slug = str(conf.get("sahaab_tenant_slug") or "")
-    site_host = frappe.utils.get_url()
+    site_host = frappe.utils.get_url().rstrip("/")
+    return_url = f"{site_host}/desk/sahaab/subscription-billing?upgraded=1"
     cancel_url = f"{site_host}/desk/sahaab/subscription-billing?cancelled=1"
 
-    if not cp_url or not tenant_slug:
+    if not tenant_slug:
+        from urllib.parse import quote
         return {
-            "checkout_url": f"https://sahaab.app/checkout?plan={plan_code}&cancel_url={cancel_url}",
-            "mode": "hosted_fallback",
+            "checkout_url": f"{cp_url}/checkout?plan={plan_code}&return_url={quote(return_url, safe='')}&cancel_url={quote(cancel_url, safe='')}",
+            "mode": "hosted_direct",
         }
 
     payload = json.dumps({
         "tenant_slug": tenant_slug,
         "plan_code": plan_code,
-        "return_url": f"{site_host}/desk/sahaab/subscription-billing?upgraded=1",
+        "return_url": return_url,
         "cancel_url": cancel_url,
     }).encode("utf-8")
     req = Request(
