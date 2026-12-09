@@ -90,12 +90,22 @@ if ! grep -q "sahaab.app" "${CADDYFILE}"; then
   cat >> "${CADDYFILE}" <<'EOF'
 
 # Sahaab Root Marketing + Self-Service Signup (sahaab.app)
-sahaab.app, www.sahaab.app {
+sahaab.app {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
 	import medflow_security_headers
 	handle /api/v1/* {
 		reverse_proxy 127.0.0.1:8090
 	}
 	import frappe_upstream
+}
+
+www.sahaab.app {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+	redir https://sahaab.app{uri} permanent
 }
 
 # Sahaab Wildcard Tenant Studios (*.sahaab.app)
