@@ -19,11 +19,17 @@ su - "${FRAPPE_USER}" -c "
   set -euo pipefail
   cd '${BENCH_DIR}'
   if [ ! -d apps/sahaab ]; then
-    ~/.local/bin/bench get-app sahaab '${REPO_URL}' --branch main
+    git clone --branch main '${REPO_URL}' apps/sahaab
   else
-    cd apps/sahaab && git pull --ff-only origin main
-    cd '${BENCH_DIR}'
+    git -C apps/sahaab pull --ff-only origin main || true
   fi
+  if [ -x ~/.local/bin/uv ]; then
+    ~/.local/bin/uv pip install -e apps/sahaab --python env/bin/python
+  else
+    env/bin/pip install -e apps/sahaab
+  fi
+  grep -qx sahaab sites/apps.txt || printf '\nsahaab\n' >> sites/apps.txt
+  sed -i '/^[[:space:]]*$/d' sites/apps.txt
   cd apps/sahaab && yarn install --frozen-lockfile || yarn install
 "
 
