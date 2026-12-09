@@ -326,6 +326,7 @@ def generate_erp_from_revision(
         frappe.throw(_("Design Revision {0} not found.").format(revision_name))
 
     rev = frappe.get_doc("Sahaab Design Revision", revision_name)
+    rev.check_permission("read")
     proj = frappe.get_doc("Interior Design Project", rev.design_project)
     company = proj.company or _resolve_company()
     if not company:
@@ -334,6 +335,16 @@ def generate_erp_from_revision(
     cutlist_rows = json.loads(rev.cutlist_json or "[]")
     if not cutlist_rows:
         frappe.throw(_("This revision has no cutlist items. Add parts in the 3D CAD Studio first."))
+
+    prev_ignore = bool(getattr(frappe.flags, "ignore_permissions", False))
+    frappe.flags.ignore_permissions = True
+    try:
+        return _build_erp_records_from_revision(rev, proj, company, cutlist_rows, create_bom, create_quotation, markup_pct)
+    finally:
+        frappe.flags.ignore_permissions = prev_ignore
+
+
+def _build_erp_records_from_revision(rev, proj, company, cutlist_rows, create_bom, create_quotation, markup_pct) -> dict:
 
     # Ensure finished custom design Item exists
     fg_code = f"SAHAAB-{proj.name}"

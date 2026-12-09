@@ -84,6 +84,7 @@ def complete_studio_setup(
 
     frappe.db.set_single_value("Global Defaults", "default_company", company_name)
     frappe.db.set_single_value("Global Defaults", "default_currency", currency)
+    frappe.db.set_single_value("System Settings", "currency", currency)
 
     # Ensure active Fiscal Year exists for the current year so Quotations, Sales Orders & Invoices work immediately
     cur_year = frappe.utils.now_datetime().year
