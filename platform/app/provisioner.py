@@ -91,19 +91,27 @@ def provision_bench_site(
 
         # Create the studio owner User account & grant workspace roles inside the new site
         py_bin = str(Path(settings.bench_dir) / "env" / "bin" / "python")
-        bootstrap_code = (
-            "import json, os, sys, frappe; "
-            "os.chdir(sys.argv[1]); "
-            "frappe.init(site=sys.argv[2]); frappe.connect(); frappe.set_user('Administrator'); "
-            "payload = json.loads(sys.argv[3]); "
-            "email = payload['email']; name = payload['name']; pw = payload['password']; lang = payload['language'] or 'en'; "
-            "if not frappe.db.exists('User', email): "
-            "    u = frappe.get_doc({'doctype': 'User', 'email': email, 'first_name': name, 'enabled': 1, 'user_type': 'System User', 'language': lang, 'send_welcome_email': 0}); "
-            "    u.insert(ignore_permissions=True); "
-            "from frappe.utils.password import update_password; update_password(email, pw); "
-            "from sahaab.setup import grant_workspace_owner_roles; grant_workspace_owner_roles(email); "
-            "frappe.db.commit(); frappe.destroy()"
-        )
+        bootstrap_code = "\n".join([
+            "import json, os, sys, frappe",
+            "os.chdir(sys.argv[1])",
+            "frappe.init(site=sys.argv[2])",
+            "frappe.connect()",
+            "frappe.set_user('Administrator')",
+            "payload = json.loads(sys.argv[3])",
+            "email = payload['email']",
+            "name = payload['name']",
+            "pw = payload['password']",
+            "lang = payload['language'] or 'en'",
+            "if not frappe.db.exists('User', email):",
+            "    u = frappe.get_doc({'doctype': 'User', 'email': email, 'first_name': name, 'enabled': 1, 'user_type': 'System User', 'language': lang, 'send_welcome_email': 0})",
+            "    u.insert(ignore_permissions=True)",
+            "from frappe.utils.password import update_password",
+            "update_password(email, pw)",
+            "from sahaab.setup import grant_workspace_owner_roles",
+            "grant_workspace_owner_roles(email)",
+            "frappe.db.commit()",
+            "frappe.destroy()",
+        ])
         payload = json.dumps({"email": owner_email, "name": owner_name, "password": user_pw, "language": language})
         ures = subprocess.run(
             [py_bin, "-c", bootstrap_code, str(Path(settings.bench_dir) / "sites"), site_name, payload],
