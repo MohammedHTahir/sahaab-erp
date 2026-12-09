@@ -8,7 +8,8 @@ import json
 import re
 from urllib.parse import quote
 
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from .config import PLANS, RESERVED_SLUGS, get_settings
@@ -23,6 +24,7 @@ class ProvisionRequest(BaseModel):
     slug: str = Field(..., min_length=3, max_length=32)
     full_name: str = Field(..., min_length=2, max_length=120)
     email: str = Field(..., min_length=5, max_length=160)
+    password: str = Field(default="", max_length=128)
     plan_code: str = Field(default="workshop")
     language: str = Field(default="en")
 
@@ -50,6 +52,10 @@ def verify_paddle_signature(raw_body: bytes, signature_header: str, secret: str)
 def create_app() -> FastAPI:
     app = FastAPI(title="Sahaab Control Plane", version="1.0.0")
 
+    @app.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception):
+        return JSONResponse(status_code=500, content={"detail": f"Server error: {str(exc)[:240]}"})
+
     @app.get("/health")
     def health():
         return {"status": "ok", "service": "sahaab-control-plane"}
@@ -59,7 +65,7 @@ def create_app() -> FastAPI:
         return {"plans": list(PLANS.values())}
 
     @app.post("/api/v1/trials/provision")
-    def provision_trial(payload: ProvisionRequest):
+    def provision_trial(payload: ProvisionRequest, background_tasks: BackgroundTasks):
         settings = get_settings()
         init_db(settings.db_path)
 
@@ -68,19 +74,30 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=400, detail="Invalid or reserved workspace subdomain slug.")
         if payload.plan_code not in PLANS:
             raise HTTPException(status_code=400, detail="Unknown plan_code.")
+        if payload.password and len(payload.password.strip()) < 8:
+            raise HTTPException(status_code=400, detail="Password must be at least 8 characters.")
+        if not settings.dry_run_provisioning and not settings.db_root_password:
+            raise HTTPException(
+                status_code=503,
+                detail="Provisioner database credentials are not configured yet on the server.",
+            )
 
         plan = PLANS[payload.plan_code]
         trial_end = trial_end_iso(14)
+        initial_status = "ready" if settings.dry_run_provisioning else "provisioning"
 
         with get_conn(settings.db_path) as conn:
-            exists = conn.execute("SELECT slug FROM tenants WHERE slug = ?", (slug,)).fetchone()
+            exists = conn.execute("SELECT slug, provisioning_status FROM tenants WHERE slug = ?", (slug,)).fetchone()
             if exists:
-                raise HTTPException(status_code=409, detail="Workspace subdomain is already taken.")
+                if exists["provisioning_status"] == "failed":
+                    conn.execute("DELETE FROM tenants WHERE slug = ?", (slug,))
+                else:
+                    raise HTTPException(status_code=409, detail="Workspace subdomain is already taken.")
             conn.execute(
                 """
                 INSERT INTO tenants
-                (slug, studio_name, owner_name, owner_email, plan_code, subscription_status, language, max_users, max_projects, trial_ends_on, created_at)
-                VALUES (?, ?, ?, ?, ?, 'trialing', ?, ?, ?, ?, ?)
+                (slug, studio_name, owner_name, owner_email, plan_code, subscription_status, provisioning_status, provisioning_error, language, max_users, max_projects, trial_ends_on, created_at)
+                VALUES (?, ?, ?, ?, ?, 'trialing', ?, '', ?, ?, ?, ?, ?)
                 """,
                 (
                     slug,
@@ -88,6 +105,7 @@ def create_app() -> FastAPI:
                     payload.full_name.strip(),
                     payload.email.strip().lower(),
                     payload.plan_code,
+                    initial_status,
                     payload.language or "en",
                     plan["max_users"],
                     plan["max_projects"],
@@ -96,14 +114,42 @@ def create_app() -> FastAPI:
                 ),
             )
 
-        res = provision_bench_site(settings, slug, payload.plan_code, payload.email.strip().lower(), trial_end)
+        if settings.dry_run_provisioning:
+            res = provision_bench_site(
+                settings, slug, payload.plan_code, payload.full_name.strip(),
+                payload.email.strip().lower(), payload.password, payload.language or "en", trial_end
+            )
+        else:
+            background_tasks.add_task(
+                provision_bench_site,
+                settings, slug, payload.plan_code, payload.full_name.strip(),
+                payload.email.strip().lower(), payload.password, payload.language or "en", trial_end,
+            )
+            res = {"site_name": f"{slug}.{settings.base_domain}", "mode": "live", "status": "provisioning"}
+
         return {
             "slug": slug,
             "workspace_url": f"https://{slug}.{settings.base_domain}",
             "plan_code": payload.plan_code,
             "trial_ends_on": trial_end,
+            "provisioning_status": initial_status,
             "provisioning": res,
         }
+
+    @app.get("/api/v1/trials/status/{slug}")
+    def get_trial_status(slug: str):
+        settings = get_settings()
+        init_db(settings.db_path)
+        with get_conn(settings.db_path) as conn:
+            row = conn.execute(
+                "SELECT slug, studio_name, owner_email, plan_code, provisioning_status, provisioning_error, trial_ends_on FROM tenants WHERE slug = ?",
+                (slug.lower(),),
+            ).fetchone()
+            if not row:
+                raise HTTPException(status_code=404, detail="Workspace not found")
+            data = dict(row)
+            data["workspace_url"] = f"https://{data['slug']}.{settings.base_domain}"
+            return data
 
     @app.get("/api/v1/tenants/{slug}")
     def get_tenant(slug: str):

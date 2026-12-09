@@ -31,6 +31,9 @@
         <label>{{ _("Work Email") }}</label>
         <input type="email" id="email" required placeholder="layla@atelier-noor.com" />
 
+        <label>{{ _("Workspace Password (min. 8 characters)") }}</label>
+        <input type="password" id="password" required minlength="8" placeholder="Choose a secure password" />
+
         <label>{{ _("Plan") }}</label>
         <select id="plan_code">
           <option value="starter">{{ _("Starter Studio ($49/mo)") }}</option>
@@ -59,12 +62,44 @@
       }
     });
     document.getElementById("slug").addEventListener("input", (e) => { e.target.dataset.touched = "1"; });
+
+    async function pollProvisionStatus(slug, workspaceUrl, msgEl, btnEl) {
+      for (let i = 0; i < 90; i++) {
+        await new Promise((r) => setTimeout(r, 3000));
+        try {
+          const sr = await fetch("/api/v1/trials/status/" + encodeURIComponent(slug));
+          const st = await sr.json();
+          if (st.provisioning_status === "ready") {
+            msgEl.innerHTML = `<div style="padding:14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;color:#065f46">
+              ✅ <b>{{ _("Your 3D CAD Studio is ready!") }}</b><br>
+              <a href="${workspaceUrl}/login" style="display:inline-block;margin-top:10px;padding:9px 16px;background:#0f766e;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">
+                {{ _("Open") }} ${workspaceUrl} →
+              </a>
+            </div>`;
+            return;
+          }
+          if (st.provisioning_status === "failed") {
+            msgEl.innerHTML = `<div style="padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;color:#991b1b">
+              ⚠️ {{ _("Provisioning failed") }}: ${st.provisioning_error || "Unknown error"}
+            </div>`;
+            btnEl.disabled = false;
+            return;
+          }
+        } catch (e) {}
+      }
+      msgEl.innerHTML = `<div style="padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e">
+        ⏳ {{ _("Still finishing setup in the background. Open") }} <a href="${workspaceUrl}/login">${workspaceUrl}</a> {{ _("in a minute.") }}
+      </div>`;
+    }
+
     document.getElementById("sh-trial-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("sh-trial-btn");
       const msg = document.getElementById("sh-trial-msg");
       btn.disabled = true;
-      msg.innerHTML = "{{ _('Provisioning your isolated Sahaab Studio workspace...') }}";
+      msg.innerHTML = `<div style="padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;color:#334155">
+        ⏳ {{ _("Starting your isolated Sahaab Studio workspace...") }}
+      </div>`;
       try {
         const res = await fetch("/api/v1/trials/provision", {
           method: "POST",
@@ -74,17 +109,30 @@
             slug: document.getElementById("slug").value,
             full_name: document.getElementById("full_name").value,
             email: document.getElementById("email").value,
+            password: document.getElementById("password").value,
             plan_code: document.getElementById("plan_code").value,
             language: "{{ sf_lang or 'en' }}"
           })
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Provisioning request failed");
-        msg.innerHTML = `<div style="padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;color:#065f46">
-          ✅ {{ _("Workspace requested!") }} <b>${data.workspace_url || ""}</b>
-        </div>`;
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch (_) { throw new Error(rawText.slice(0, 200) || ("HTTP " + res.status)); }
+        if (!res.ok) throw new Error(data.detail || ("Provisioning error (HTTP " + res.status + ")"));
+        if (data.provisioning_status === "ready") {
+          msg.innerHTML = `<div style="padding:14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;color:#065f46">
+            ✅ <b>{{ _("Your 3D CAD Studio is ready!") }}</b><br>
+            <a href="${data.workspace_url}/login" style="display:inline-block;margin-top:10px;padding:9px 16px;background:#0f766e;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">
+              {{ _("Open") }} ${data.workspace_url} →
+            </a>
+          </div>`;
+        } else {
+          msg.innerHTML = `<div style="padding:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e40af">
+            ⚙️ {{ _("Provisioning your isolated database, ERP & 3D CAD Studio at") }} <b>${data.workspace_url}</b> (~60–90s)...
+          </div>`;
+          pollProvisionStatus(data.slug, data.workspace_url, msg, btn);
+        }
       } catch (err) {
-        msg.innerHTML = `<div style="color:#b91c1c">${err.message || err}</div>`;
+        msg.innerHTML = `<div style="padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;color:#991b1b">${err.message || err}</div>`;
         btn.disabled = false;
       }
     });

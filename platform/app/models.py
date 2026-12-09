@@ -18,6 +18,8 @@ def init_db(db_path: str) -> None:
                 owner_email TEXT NOT NULL,
                 plan_code TEXT NOT NULL,
                 subscription_status TEXT NOT NULL DEFAULT 'trialing',
+                provisioning_status TEXT NOT NULL DEFAULT 'provisioning',
+                provisioning_error TEXT NOT NULL DEFAULT '',
                 language TEXT NOT NULL DEFAULT 'en',
                 max_users INTEGER NOT NULL DEFAULT 5,
                 max_projects INTEGER NOT NULL DEFAULT 25,
@@ -26,6 +28,13 @@ def init_db(db_path: str) -> None:
             )
             """
         )
+        # Ensure columns exist on upgraded SQLite DBs
+        cols = {row[1] for row in conn.execute("PRAGMA table_info(tenants)").fetchall()}
+        if "provisioning_status" not in cols:
+            conn.execute("ALTER TABLE tenants ADD COLUMN provisioning_status TEXT NOT NULL DEFAULT 'ready'")
+        if "provisioning_error" not in cols:
+            conn.execute("ALTER TABLE tenants ADD COLUMN provisioning_error TEXT NOT NULL DEFAULT ''")
+
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS webhook_events (

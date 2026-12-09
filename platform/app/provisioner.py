@@ -3,47 +3,123 @@
 from __future__ import annotations
 
 import json
+import os
+import secrets
 import subprocess
 from pathlib import Path
 
 from .config import PLANS, Settings
+from .models import get_conn
+
+
+def _bench_bin(settings: Settings) -> str:
+    candidate = Path(settings.bench_dir).parent / ".local" / "bin" / "bench"
+    return str(candidate) if candidate.exists() else "bench"
+
+
+def _set_status(db_path: str, slug: str, status: str, error: str = "") -> None:
+    with get_conn(db_path) as conn:
+        conn.execute(
+            "UPDATE tenants SET provisioning_status = ?, provisioning_error = ? WHERE slug = ?",
+            (status, (error or "")[:800], slug),
+        )
 
 
 def provision_bench_site(
     settings: Settings,
     slug: str,
     plan_code: str,
+    owner_name: str,
     owner_email: str,
+    owner_password: str,
+    language: str,
     trial_ends_on: str,
 ) -> dict:
     site_name = f"{slug}.{settings.base_domain}"
     plan = PLANS[plan_code]
     if settings.dry_run_provisioning:
+        _set_status(settings.db_path, slug, "ready", "")
         return {"site_name": site_name, "mode": "dry_run", "status": "ready"}
 
-    bench_bin = Path(settings.bench_dir).parent / ".local" / "bin" / "bench"
-    cmd = [
-        str(bench_bin),
-        "new-site",
-        site_name,
-        "--install-app",
-        "erpnext",
-        "--install-app",
-        "sahaab",
-    ]
-    subprocess.run(cmd, cwd=settings.bench_dir, check=True)
+    if not settings.db_root_password:
+        err = "MARIADB_ROOT_PASSWORD is not configured in /home/frappe/sahaab-control-plane.env."
+        _set_status(settings.db_path, slug, "failed", err)
+        return {"site_name": site_name, "mode": "live", "status": "failed", "error": err}
 
-    site_cfg_path = Path(settings.bench_dir) / "sites" / site_name / "site_config.json"
-    cfg = json.loads(site_cfg_path.read_text(encoding="utf-8"))
-    cfg.update({
-        "sahaab_tenant_slug": slug,
-        "sahaab_plan_code": plan_code,
-        "sahaab_subscription_status": "trialing",
-        "sahaab_trial_ends_on": trial_ends_on,
-        "sahaab_max_users": plan["max_users"],
-        "sahaab_max_projects": plan["max_projects"],
-        "sahaab_owner_email": owner_email,
-        "sahaab_control_plane_url": f"https://{settings.base_domain}",
-    })
-    site_cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-    return {"site_name": site_name, "mode": "live", "status": "ready"}
+    bench = _bench_bin(settings)
+    env = os.environ.copy()
+    env["PATH"] = f"{Path(settings.bench_dir).parent / '.local' / 'bin'}:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
+
+    admin_pw = secrets.token_urlsafe(18)
+    user_pw = (owner_password or "").strip() or secrets.token_urlsafe(14)
+
+    try:
+        site_dir = Path(settings.bench_dir) / "sites" / site_name
+        if not site_dir.exists():
+            cmd = [
+                bench,
+                "new-site",
+                site_name,
+                "--db-root-username",
+                settings.db_root_username,
+                "--db-root-password",
+                settings.db_root_password,
+                "--admin-password",
+                admin_pw,
+                "--install-app",
+                "erpnext",
+                "--install-app",
+                "sahaab",
+            ]
+            res = subprocess.run(cmd, cwd=settings.bench_dir, env=env, capture_output=True, text=True)
+            if res.returncode != 0:
+                raise RuntimeError((res.stderr or res.stdout or "bench new-site failed")[-600:])
+
+        site_cfg_path = site_dir / "site_config.json"
+        cfg = json.loads(site_cfg_path.read_text(encoding="utf-8"))
+        cfg.update({
+            "sahaab_tenant_slug": slug,
+            "sahaab_plan_code": plan_code,
+            "sahaab_subscription_status": "trialing",
+            "sahaab_trial_ends_on": trial_ends_on,
+            "sahaab_max_users": plan["max_users"],
+            "sahaab_max_projects": plan["max_projects"],
+            "sahaab_owner_email": owner_email,
+            "sahaab_control_plane_url": f"https://{settings.base_domain}",
+        })
+        site_cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+        # Create the studio owner User account & grant workspace roles inside the new site
+        py_bin = str(Path(settings.bench_dir) / "env" / "bin" / "python")
+        bootstrap_code = (
+            "import json, os, sys, frappe; "
+            "os.chdir(sys.argv[1]); "
+            "frappe.init(site=sys.argv[2]); frappe.connect(); frappe.set_user('Administrator'); "
+            "payload = json.loads(sys.argv[3]); "
+            "email = payload['email']; name = payload['name']; pw = payload['password']; lang = payload['language'] or 'en'; "
+            "if not frappe.db.exists('User', email): "
+            "    u = frappe.get_doc({'doctype': 'User', 'email': email, 'first_name': name, 'enabled': 1, 'user_type': 'System User', 'language': lang, 'send_welcome_email': 0}); "
+            "    u.insert(ignore_permissions=True); "
+            "from frappe.utils.password import update_password; update_password(email, pw); "
+            "from sahaab.setup import grant_workspace_owner_roles; grant_workspace_owner_roles(email); "
+            "frappe.db.commit(); frappe.destroy()"
+        )
+        payload = json.dumps({"email": owner_email, "name": owner_name, "password": user_pw, "language": language})
+        ures = subprocess.run(
+            [py_bin, "-c", bootstrap_code, str(Path(settings.bench_dir) / "sites"), site_name, payload],
+            cwd=settings.bench_dir,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        if ures.returncode != 0:
+            raise RuntimeError((ures.stderr or ures.stdout or "owner user setup failed")[-500:])
+
+        subprocess.run([bench, "--site", site_name, "enable-scheduler"], cwd=settings.bench_dir, env=env, check=False)
+        subprocess.run([bench, "--site", site_name, "clear-cache"], cwd=settings.bench_dir, env=env, check=False)
+
+        _set_status(settings.db_path, slug, "ready", "")
+        return {"site_name": site_name, "mode": "live", "status": "ready"}
+    except Exception as exc:
+        _set_status(settings.db_path, slug, "failed", str(exc))
+        return {"site_name": site_name, "mode": "live", "status": "failed", "error": str(exc)}

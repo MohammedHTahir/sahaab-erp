@@ -21,6 +21,8 @@ class Settings:
     base_domain: str = os.getenv("SAHAAB_BASE_DOMAIN", "sahaab.app")
     db_path: str = os.getenv("SAHAAB_CP_DB", "/tmp/sahaab-control-plane.sqlite3")
     bench_dir: str = os.getenv("SAHAAB_BENCH_DIR", "/home/frappe/sahaab-bench")
+    db_root_username: str = os.getenv("MARIADB_ROOT_USER", "root")
+    db_root_password: str = os.getenv("MARIADB_ROOT_PASSWORD", "")
     paddle_webhook_secret: str = os.getenv("PADDLE_WEBHOOK_SECRET", "")
     dry_run_provisioning: bool = os.getenv("SAHAAB_DRY_RUN", "1") == "1"
 
@@ -30,6 +32,8 @@ def get_settings() -> Settings:
         base_domain=os.getenv("SAHAAB_BASE_DOMAIN", "sahaab.app"),
         db_path=os.getenv("SAHAAB_CP_DB", "/tmp/sahaab-control-plane.sqlite3"),
         bench_dir=os.getenv("SAHAAB_BENCH_DIR", "/home/frappe/sahaab-bench"),
+        db_root_username=os.getenv("MARIADB_ROOT_USER", "root"),
+        db_root_password=os.getenv("MARIADB_ROOT_PASSWORD", ""),
         paddle_webhook_secret=os.getenv("PADDLE_WEBHOOK_SECRET", ""),
         dry_run_provisioning=os.getenv("SAHAAB_DRY_RUN", "1") == "1",
     )
