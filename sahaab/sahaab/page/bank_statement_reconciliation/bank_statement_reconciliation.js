@@ -14,19 +14,20 @@ frappe.pages["bank-statement-reconciliation"].on_page_load = async function (wra
 
     $(page.body).html(`
       <div style="max-width:1040px;margin:12px auto">
-        <div style="background:#fff;border:1px solid #e2ddd3;border-radius:14px;padding:18px;margin-bottom:16px">
-          <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="background:#ffffff;border:1px solid #eae6de;border-radius:16px;padding:18px 20px;margin-bottom:16px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
             <div>
-              <h4 style="margin:0">${__("Import Studio Bank Statement (CSV)")}</h4>
-              <div style="font-size:12px;color:#64748b">${__("Columns: date, description, reference, amount (positive = deposit, negative = withdrawal)")}</div>
+              <h4 style="margin:0;color:#181715;font-weight:600">${__("Import Studio Bank Statement (CSV)")}</h4>
+              <div style="font-size:12px;color:#68645c;margin-top:3px">${__("Columns: date, description, reference, amount (positive = deposit, negative = withdrawal)")}</div>
             </div>
             <button class="btn btn-primary" id="bank-import-btn">${__("+ Import CSV Statement")}</button>
           </div>
         </div>
 
-        <div style="background:#fff;border:1px solid #e2ddd3;border-radius:14px;padding:18px">
-          <h4 style="margin-top:0">${__("Bank Statement Transactions")} (${data.transactions.length})</h4>
-          <table class="table table-bordered" style="font-size:12px">
+        <div style="background:#ffffff;border:1px solid #eae6de;border-radius:16px;padding:18px 20px">
+          <h4 style="margin-top:0;color:#181715;font-weight:600">${__("Bank Statement Transactions")} (${data.transactions.length})</h4>
+          <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+          <table class="table table-bordered" style="font-size:12px;min-width:600px">
             <thead>
               <tr>
                 <th>${__("Date")}</th>
@@ -40,20 +41,21 @@ frappe.pages["bank-statement-reconciliation"].on_page_load = async function (wra
               ${(data.transactions || []).map((t) => `
                 <tr>
                   <td>${frappe.utils.escape_html(t.transaction_date || "")}</td>
-                  <td><b>${frappe.utils.escape_html(t.description || "")}</b><div style="color:#64748b">${frappe.utils.escape_html(t.reference_number || "")}</div></td>
-                  <td style="text-align:end">${format_currency(t.amount || 0)}</td>
+                  <td><b>${frappe.utils.escape_html(t.description || "")}</b><div style="color:#68645c">${frappe.utils.escape_html(t.reference_number || "")}</div></td>
+                  <td style="text-align:end;font-variant-numeric:tabular-nums">${format_currency(t.amount || 0)}</td>
                   <td><span class="indicator-pill ${t.match_status === "Reconciled" ? "green" : "orange"}">${frappe.utils.escape_html(t.match_status || "Unmatched")}</span></td>
                   <td>
                     ${t.match_status === "Reconciled"
                       ? `<span>${frappe.utils.escape_html(t.matched_payment_entry || __("Reconciled"))}</span>`
-                      : `<div style="display:flex;gap:6px">
+                      : `<div style="display:flex;gap:6px;flex-wrap:wrap">
                            <select class="form-control input-xs match-pe" data-txn="${t.name}"><option value="">${__("Mark Reconciled (Optional PE)...")}</option>${peOpts}</select>
                            <button class="btn btn-xs btn-default match-btn" data-txn="${t.name}">${__("Reconcile")}</button>
                          </div>`}
                   </td>
-                </tr>`).join("") || `<tr><td colspan="5" style="text-align:center;color:#94a3b8">${__("No bank transactions imported yet.")}</td></tr>`}
+                </tr>`).join("") || `<tr><td colspan="5" style="text-align:center;color:#8c877e">${__("No bank transactions imported yet.")}</td></tr>`}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     `);

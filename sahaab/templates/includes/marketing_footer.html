@@ -2,26 +2,27 @@
   <div class="sh-container">
     <div class="sh-footer-grid">
       <div>
-        <div class="sh-brand-link" style="margin-bottom:10px">
+        <div class="sh-brand-link" style="margin-bottom:12px">
           <img src="/assets/sahaab/images/sahaab-mark.svg" alt="Sahaab" />
-          <span>SAHAAB</span>
+          <span>sahaab</span>
         </div>
-        <p style="font-size:13px;max-width:300px;margin:0">
-          {{ _("Browser-based 3D CAD & Complete ERP for interior design studios, bespoke staircase makers, custom furniture workshops, and architectural millwork teams.") }}
+        <p style="font-size:13.5px;max-width:300px;margin:0;color:var(--sh-muted);line-height:1.6">
+          {{ _("Connected 3D Stair Studio & ERP workspace for staircase builders, interior design studios, and custom joinery workshops.") }}
         </p>
       </div>
       <div>
         <h4>{{ _("Product") }}</h4>
-        <a href="/#cad-studio">{{ _("Browser 3D CAD Studio") }}</a>
-        <a href="/#solutions">{{ _("Staircases & Furniture") }}</a>
+        <a href="/#cad-studio">{{ _("3D Stair Studio") }}</a>
+        <a href="/#solutions">{{ _("Platform") }}</a>
+        <a href="/#workflow">{{ _("How it works") }}</a>
         <a href="/pricing">{{ _("Pricing") }}</a>
-        <a href="/start-trial">{{ _("14-Day Free Trial") }}</a>
+        <a href="/start-trial">{{ _("Start free trial") }}</a>
       </div>
       <div>
         <h4>{{ _("Global & Support") }}</h4>
         <a href="/#languages">{{ _("41 Languages & RTL") }}</a>
-        <a href="/contact">{{ _("Contact Sales") }}</a>
-        <a href="/login">{{ _("Workspace Login") }}</a>
+        <a href="/contact">{{ _("Book a walkthrough") }}</a>
+        <a href="/login">{{ _("Workspace Sign in") }}</a>
       </div>
       <div>
         <h4>{{ _("Legal") }}</h4>
@@ -30,7 +31,7 @@
         <a href="/refund">{{ _("Refund Policy") }}</a>
       </div>
     </div>
-    <div style="border-top:1px solid #1e293b;padding-top:18px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <div class="sh-footer-bottom">
       <span>© {{ frappe.utils.now_datetime().year }} Sahaab · Bekheet LLC. {{ _("All rights reserved.") }}</span>
       <span>sahaab.app</span>
     </div>

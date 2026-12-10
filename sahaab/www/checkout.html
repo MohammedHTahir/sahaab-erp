@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ _("Secure Checkout — Sahaab Studio") }}</title>
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
-  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261210" />
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body class="sh-web">
@@ -13,10 +15,10 @@
   <div class="sh-container">
     <div class="sh-form-box" style="max-width:560px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0f766e">
-          🔒 {{ _("Paddle Merchant-of-Record Checkout") }}
+        <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sh-sage)">
+          {{ _("Paddle Merchant-of-Record Checkout") }}
         </span>
-        <span id="sh-paddle-env-pill" style="display:none;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e">
+        <span id="sh-paddle-env-pill" style="display:none;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#fdf6e5;border:1px solid #efe0b8;color:#966218">
           SANDBOX
         </span>
       </div>
@@ -26,14 +28,14 @@
         {{ _("Instant plan activation with automatic VAT/sales tax invoicing via Paddle.") }}
       </p>
 
-      <div style="background:#faf8f4;border:1px solid #e2ddd3;border-radius:12px;padding:16px;margin-bottom:18px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline">
-          <strong id="sh-plan-title" style="font-size:16px">{{ plan|upper }}</strong>
-          <div style="font-size:26px;font-weight:800;color:#141923" id="sh-plan-price">...</div>
+      <div style="background:var(--sh-canvas);border:1px solid var(--sh-border);border-radius:12px;padding:16px;margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <strong id="sh-plan-title" style="font-size:16px;color:var(--sh-ink)">{{ plan|upper }}</strong>
+          <div style="font-size:26px;font-weight:700;color:var(--sh-ink);font-variant-numeric:tabular-nums" id="sh-plan-price">...</div>
         </div>
-        <div style="font-size:12px;color:#64748b;margin-top:6px" id="sh-plan-quota"></div>
+        <div style="font-size:12.5px;color:var(--sh-muted);margin-top:6px" id="sh-plan-quota"></div>
         {% if tenant %}
-        <div style="font-size:12px;color:#0f766e;margin-top:6px;font-weight:600">
+        <div style="font-size:12px;color:var(--sh-terracotta);margin-top:6px;font-weight:600">
           {{ _("Workspace") }}: {{ tenant }}.sahaab.app
         </div>
         {% endif %}
@@ -48,7 +50,7 @@
         <button type="button" id="sh-pay-btn" class="sh-btn sh-btn-primary" style="width:100%" disabled>
           {{ _("Loading Secure Checkout...") }}
         </button>
-        <a href="{{ cancel_url }}" class="sh-btn sh-btn-dark" style="width:100%;text-align:center">
+        <a href="{{ cancel_url }}" class="sh-btn sh-btn-outline" style="width:100%;text-align:center">
           {{ _("Cancel & Return") }}
         </a>
       </div>

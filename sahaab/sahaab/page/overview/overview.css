@@ -1,151 +1,1099 @@
+/* Sahaab ERP Operations Dashboard — Warm Architectural Minimalist Workspace */
 .sahaab-home {
-  padding: 24px 28px 44px !important;
-  background: #f6f5f2;
+  padding: 0 !important;
+  background: #faf9f6;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #181715;
+  min-height: calc(100vh - 60px);
 }
-.sahaab-home .sh-hero {
+
+.sahaab-home *,
+.sahaab-home *::before,
+.sahaab-home *::after {
+  box-sizing: border-box;
+}
+
+.sahaab-home h1,
+.sahaab-home h2,
+.sahaab-home h3,
+.sahaab-home .sh-kpi-num {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==================== WORKSPACE SHELL ==================== */
+.sh-erp-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: calc(100vh - 64px);
+  background: #faf9f6;
+  border: 1px solid #eae6de;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(24, 23, 21, 0.025), 0 18px 46px rgba(24, 23, 21, 0.04);
+}
+
+/* ==================== LEFT SIDEBAR ==================== */
+.sh-erp-sidebar {
+  background: #f6f4ef;
+  border-inline-end: 1px solid #eae6de;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 14px 14px;
+  min-width: 0;
+}
+
+.sh-erp-brand-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  padding: 34px 38px;
-  border-radius: 18px;
-  background: linear-gradient(125deg, #111827 0%, #1f2937 56%, #4a3728 100%);
-  color: #ffffff;
-  box-shadow: 0 18px 42px rgba(17, 24, 39, 0.22);
+  padding: 2px 6px 14px;
 }
-.sahaab-home .sh-eyebrow {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #e6c29f;
-}
-.sahaab-home .sh-hero h1 {
-  margin: 10px 0 8px;
-  color: #ffffff;
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-}
-.sahaab-home .sh-hero p {
-  max-width: 720px;
-  margin: 0;
-  color: rgba(248, 250, 252, 0.86);
-  font-size: 14px;
-  line-height: 1.65;
-}
-.sahaab-home .sh-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+
+.sh-erp-brand {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
-  margin-top: 20px;
+  text-decoration: none;
+  color: #181715;
 }
-.sahaab-home .sh-btn-primary {
-  padding: 10px 20px;
-  border-radius: 10px;
-  border: 0;
-  background: linear-gradient(135deg, #c8945e, #a8713c);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 750;
-  cursor: pointer;
+
+.sh-erp-brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
 }
-.sahaab-home .sh-btn-ghost {
-  padding: 10px 18px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 13px;
+
+.sh-erp-brand-name {
+  display: block;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 17px;
   font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #181715;
+}
+
+.sh-erp-brand-ver {
+  display: block;
+  font-size: 10.5px;
+  color: #8c877e;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.sh-erp-sidebar-close {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e5e0d7;
+  background: #ffffff;
+  color: #181715;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
-.sahaab-home .sh-hero-mark {
-  flex: 0 0 84px;
-  width: 84px;
-  height: 84px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.1);
+
+.sh-erp-studio-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #e7e2d9;
+  margin-bottom: 16px;
+}
+
+.sh-erp-studio-pill-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sh-erp-studio-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f5f2ec;
+  border: 1px solid #e8e4dc;
   display: grid;
   place-items: center;
+  color: #68645c;
+  flex-shrink: 0;
 }
-.sahaab-home .sh-sec { margin-top: 30px; }
-.sahaab-home .sh-sec-head h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #111827; }
-.sahaab-home .sh-sec-head p { margin: 0 0 14px; font-size: 12.5px; color: #64748b; }
-.sahaab-home .sh-metrics {
+
+.sh-erp-studio-pill strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #181715;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-erp-studio-pill small {
+  display: block;
+  font-size: 11px;
+  color: #8c877e;
+}
+
+.sh-erp-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sh-erp-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #5b574f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.sh-erp-nav-item:hover {
+  background: #eeeae1;
+  color: #181715;
+}
+
+.sh-erp-nav-item.is-active {
+  background: #eee7dc;
+  color: #181715;
+  font-weight: 600;
+}
+
+.sh-erp-nav-item.is-active::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -14px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #9d5d2e;
+}
+
+[dir="rtl"] .sh-erp-nav-item.is-active::before {
+  border-radius: 3px 0 0 3px;
+}
+
+.sh-erp-nav-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sh-erp-nav-main svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  color: #7c776e;
+}
+
+.sh-erp-nav-item.is-active .sh-erp-nav-main svg {
+  color: #8c5327;
+}
+
+.sh-erp-nav-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: #8c877e;
+  margin-top: 1px;
+}
+
+.sh-erp-nav-sub.is-live {
+  color: #2f6f4e;
+  font-weight: 500;
+}
+
+.sh-erp-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #68645c;
+  background: #e9e4da;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-erp-user-card {
+  margin-top: 18px;
+  background: #ffffff;
+  border: 1px solid #eae5dc;
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.sh-erp-user-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sh-erp-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #181715;
+  color: #faf9f6;
+  font-size: 12px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sh-erp-user-name {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #181715;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-erp-user-role {
+  display: block;
+  font-size: 11px;
+  color: #8c877e;
+}
+
+.sh-erp-shop-status {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #f0ece4;
+  font-size: 11px;
+  color: #5b574f;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sh-erp-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f6f4e;
+  flex-shrink: 0;
+}
+
+/* ==================== MAIN DASHBOARD CANVAS ==================== */
+.sh-erp-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #faf9f6;
+}
+
+.sh-erp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #eae6de;
+}
+
+.sh-erp-topbar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sh-erp-menu-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #e5e0d7;
+  background: #faf9f6;
+  color: #181715;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sh-erp-title-block h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #181715;
+  line-height: 1.2;
+}
+
+.sh-erp-title-block span {
+  display: block;
+  font-size: 12px;
+  color: #8c877e;
+}
+
+.sh-erp-floor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f5f2ec;
+  border: 1px solid #e8e4dc;
+  font-size: 12px;
+  font-weight: 500;
+  color: #49453e;
+}
+
+.sh-erp-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.sh-erp-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sh-erp-search-wrap svg {
+  position: absolute;
+  inset-inline-start: 11px;
+  color: #8c877e;
+  pointer-events: none;
+}
+
+.sh-erp-search {
+  width: 272px;
+  padding: 8px 36px 8px 32px;
+  border-radius: 9px;
+  border: 1px solid #e5e0d7;
+  background: #faf9f6;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #181715;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+[dir="rtl"] .sh-erp-search {
+  padding: 8px 32px 8px 36px;
+}
+
+.sh-erp-search:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #a86432;
+}
+
+.sh-erp-kbd {
+  position: absolute;
+  inset-inline-end: 9px;
+  font-size: 10.5px;
+  color: #8c877e;
+  pointer-events: none;
+}
+
+.sh-erp-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 9px;
+  border: 1px solid #181715;
+  background: #181715;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s ease;
+  white-space: nowrap;
+}
+
+.sh-erp-btn-dark:hover {
+  background: #2e2c28;
+}
+
+.sh-erp-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid #e5e0d7;
+  background: #ffffff;
+  color: #2e2c28;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sh-erp-icon-btn:hover {
+  background: #f5f2ec;
+  border-color: #d7d1c5;
+}
+
+/* ==================== DASHBOARD CONTENT GRID ==================== */
+.sh-erp-content {
+  padding: 20px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Demo data first-run strip */
+.sh-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 13px;
+  border: 1px solid #e9d9c6;
+  background: #fbf6ee;
+}
+
+.sh-demo-bar.is-active {
+  border-color: #cbe5d6;
+  background: #f2f9f5;
+}
+
+.sh-demo-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f2e4d3;
+  color: #8c5327;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.sh-demo-bar.is-active .sh-demo-pill {
+  background: #dff0e6;
+  color: #2f6f4e;
+}
+
+.sh-demo-bar p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #5b574f;
+}
+
+.sh-demo-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 4 Top KPI Cards */
+.sh-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
-.sahaab-home .sh-metric {
+
+.sh-kpi-card {
+  background: #ffffff;
+  border: 1px solid #eae6de;
+  border-radius: 14px;
+  padding: 17px 18px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   justify-content: space-between;
-  min-height: 126px;
-  padding: 18px 20px;
-  border-radius: 14px;
-  border: 1px solid #e5e2db;
-  background: #ffffff;
+  min-height: 142px;
   text-align: start;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
-.sahaab-home .sh-metric:hover,
-.sahaab-home .sh-shortcut:hover {
-  transform: translateY(-2px);
-  border-color: #c8945e;
-  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.08);
+
+.sh-kpi-card:hover {
+  border-color: #d6cfc2;
+  box-shadow: 0 8px 22px rgba(24, 23, 21, 0.045);
+  transform: translateY(-1px);
 }
-.sahaab-home .sh-metric-label { font-size: 12px; font-weight: 700; color: #64748b; }
-.sahaab-home .sh-metric-value { font-size: 30px; font-weight: 800; color: #111827; margin: 4px 0; }
-.sahaab-home .sh-metric-foot { font-size: 11.5px; font-weight: 700; color: #a8713c; }
-.sahaab-home .sh-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.sahaab-home .sh-shortcut {
+
+.sh-kpi-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: 13px;
-  border: 1px solid #e5e2db;
-  background: #ffffff;
-  text-align: start;
-  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #68645c;
 }
-.sahaab-home .sh-shortcut strong { display: block; font-size: 13.5px; color: #111827; }
-.sahaab-home .sh-shortcut small { display: block; margin-top: 3px; font-size: 11.5px; color: #64748b; }
-.sahaab-home .sh-arrow { color: #a8713c; font-weight: 800; }
-[dir="rtl"] .sahaab-home .sh-arrow { transform: scaleX(-1); }
-.sahaab-home .sh-demo-bar {
-  margin-top: 18px;
+
+.sh-kpi-arrow {
+  color: #9e988e;
+  font-size: 14px;
+}
+
+.sh-kpi-val-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 18px;
-  padding: 16px 20px;
-  border-radius: 14px;
-  border: 1px solid #e5d4c0;
-  background: #fffcf7;
+  gap: 8px;
+  margin: 8px 0 10px;
 }
-.sahaab-home .sh-demo-bar.is-active { border-color: #bbf7d0; background: #f0fdf4; }
-.sahaab-home .sh-demo-pill {
-  display: inline-block;
-  padding: 3px 9px;
+
+.sh-kpi-num {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #181715;
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-kpi-num .sh-kpi-denom {
+  color: #9e988e;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.sh-kpi-delta {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #2f6f4e;
+  white-space: nowrap;
+}
+
+/* Segmented progress bar */
+.sh-seg-bar {
+  display: flex;
+  height: 7px;
   border-radius: 999px;
-  background: #f5ebe0;
-  color: #9a5b25;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  overflow: hidden;
+  background: #efece5;
+  gap: 2px;
 }
-.sahaab-home .sh-demo-bar p { margin: 5px 0 0; font-size: 12.5px; color: #475569; }
-.sahaab-home .sh-demo-btns { display: flex; gap: 8px; flex-shrink: 0; }
-@media (max-width: 1100px) { .sahaab-home .sh-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.sh-seg-part {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.sh-kpi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 9px;
+  font-size: 11px;
+  color: #78736a;
+}
+
+.sh-dot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Sparkline */
+.sh-sparkline {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+/* Stepper inside Shop Floor card */
+.sh-stage-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: start;
+  position: relative;
+  margin-top: 4px;
+}
+
+.sh-stage-stepper::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 12%;
+  right: 12%;
+  height: 1.5px;
+  background: #e5dfd5;
+}
+
+.sh-stage-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #78736a;
+}
+
+.sh-stage-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #9d5d2e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #9d5d2e;
+}
+
+.sh-stage-node.is-idle .sh-stage-dot {
+  background: #d8d2c7;
+  box-shadow: 0 0 0 1px #d8d2c7;
+}
+
+/* ==================== MIDDLE 2-COLUMN ROW ==================== */
+.sh-mid-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.sh-panel {
+  background: #ffffff;
+  border: 1px solid #eae6de;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sh-panel-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #181715;
+  letter-spacing: -0.015em;
+}
+
+.sh-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0ece4;
+  margin-bottom: 6px;
+}
+
+.sh-filter-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sh-filter-tab {
+  position: relative;
+  padding: 4px 0 8px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #8c877e;
+  cursor: pointer;
+}
+
+.sh-filter-tab:hover {
+  color: #181715;
+}
+
+.sh-filter-tab.is-active {
+  color: #181715;
+  font-weight: 600;
+}
+
+.sh-filter-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 2px;
+  background: #181715;
+  border-radius: 2px;
+}
+
+.sh-table-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sh-mini-search {
+  width: 148px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e0d7;
+  background: #faf9f6;
+  font-family: inherit;
+  font-size: 12px;
+  color: #181715;
+}
+
+.sh-mini-search:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #a86432;
+}
+
+.sh-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sh-proj-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+.sh-proj-table th {
+  text-align: start;
+  padding: 10px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #8c877e;
+  border-bottom: 1px solid #f0ece4;
+}
+
+.sh-proj-table th.is-num,
+.sh-proj-table td.is-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-proj-table td {
+  padding: 12px 8px;
+  font-size: 12.5px;
+  color: #2e2c28;
+  border-bottom: 1px solid #f5f2ec;
+  vertical-align: middle;
+}
+
+.sh-proj-table tbody tr {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.sh-proj-table tbody tr:hover {
+  background: #faf8f4;
+}
+
+.sh-proj-table tbody tr.is-selected {
+  background: #f7f3eb;
+}
+
+.sh-proj-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sh-proj-name {
+  display: block;
+  font-weight: 600;
+  color: #181715;
+}
+
+.sh-proj-meta {
+  display: block;
+  font-size: 11px;
+  color: #8c877e;
+  margin-top: 2px;
+}
+
+.sh-proj-val {
+  font-weight: 600;
+  color: #181715;
+  white-space: nowrap;
+}
+
+.sh-proj-table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+/* Architectural Status Pills */
+.sh-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.sh-status-pill.tone-woodshop {
+  background: #fbf1e8;
+  border-color: #edd3be;
+  color: #8c4e24;
+}
+
+.sh-status-pill.tone-cnc {
+  background: #fdf6e5;
+  border-color: #efe0b8;
+  color: #966218;
+}
+
+.sh-status-pill.tone-approved {
+  background: #ecf6f0;
+  border-color: #cbe5d6;
+  color: #2f6f4e;
+}
+
+.sh-status-pill.tone-staged {
+  background: #f3f1ec;
+  border-color: #dfdcd4;
+  color: #5e5a52;
+}
+
+/* Right Column: Current Project Focus / 3D Spec */
+.sh-focus-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sh-focus-subrow span {
+  font-size: 12.5px;
+  color: #5b574f;
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sh-focus-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 16px;
+  align-items: center;
+  flex: 1;
+}
+
+.sh-focus-preview {
+  position: relative;
+  border-radius: 12px;
+  background: #f2efe9;
+  border: 1px solid #e8e3da;
+  min-height: 224px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sh-focus-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sh-spec-item small {
+  display: block;
+  font-size: 11px;
+  color: #8c877e;
+}
+
+.sh-spec-item strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #181715;
+  margin-top: 1px;
+}
+
+/* ==================== BOTTOM 2-COLUMN ROW ==================== */
+.sh-bot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.sh-queue-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+}
+
+.sh-queue-node {
+  background: #faf9f6;
+  border: 1px solid #e8e4dc;
+  border-radius: 11px;
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.sh-queue-node:hover {
+  border-color: #d6cfc2;
+  background: #f5f2ec;
+}
+
+.sh-queue-node strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #181715;
+}
+
+.sh-queue-node small {
+  display: block;
+  font-size: 11.5px;
+  color: #78736a;
+  margin-top: 3px;
+}
+
+.sh-mat-alloc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.sh-mat-ring-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sh-mat-ring-item svg {
+  flex-shrink: 0;
+}
+
+.sh-mat-ring-item strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #181715;
+  line-height: 1.25;
+}
+
+.sh-mat-ring-item small {
+  display: block;
+  font-size: 11px;
+  color: #8c877e;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile drawer overlay */
+.sh-erp-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 23, 21, 0.35);
+  z-index: 1030;
+}
+
+.sh-erp-backdrop.is-open {
+  display: block;
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 1220px) {
+  .sh-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sh-mid-grid,
+  .sh-bot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sh-erp-shell {
+    grid-template-columns: 1fr;
+    border-radius: 12px;
+  }
+  .sh-erp-menu-btn {
+    display: inline-flex;
+  }
+  .sh-erp-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 272px;
+    max-width: 84vw;
+    z-index: 1040;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: 0 24px 60px rgba(24, 23, 21, 0.18);
+    overflow-y: auto;
+  }
+  [dir="rtl"] .sh-erp-sidebar {
+    transform: translateX(105%);
+  }
+  .sh-erp-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .sh-erp-sidebar-close {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 720px) {
-  .sahaab-home .sh-metrics, .sahaab-home .sh-shortcuts { grid-template-columns: 1fr; }
-  .sahaab-home .sh-hero-mark { display: none; }
+  .sh-erp-topbar {
+    padding: 14px 16px;
+  }
+  .sh-erp-content {
+    padding: 16px;
+  }
+  .sh-erp-search {
+    width: 100%;
+  }
+  .sh-erp-search-wrap {
+    flex: 1 1 100%;
+  }
+  .sh-erp-topbar-right {
+    width: 100%;
+  }
+  .sh-kpi-grid,
+  .sh-focus-body,
+  .sh-queue-track,
+  .sh-mat-alloc-grid {
+    grid-template-columns: 1fr;
+  }
+  .sh-focus-preview {
+    min-height: 190px;
+  }
 }

@@ -476,11 +476,11 @@ function createViewport(container, { materials = [], onSelect, onChange, onMeasu
     if (m && m.material_code) matMap[m.material_code] = m;
   }
 
-  const width = Math.max(320, container.clientWidth || 900);
-  const height = Math.max(460, container.clientHeight || 620);
+  const width = Math.max(200, container.clientWidth || 900);
+  const height = Math.max(200, container.clientHeight || 460);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#f3f2ee");
+  scene.background = new THREE.Color("#f2efe9");
 
   const perspCam = new THREE.PerspectiveCamera(42, width / height, 5, 250000);
   perspCam.position.set(4200, 3200, 4800);
@@ -506,8 +506,8 @@ function createViewport(container, { materials = [], onSelect, onChange, onMeasu
   container.appendChild(renderer.domElement);
 
   // Studio Architectural Lighting
-  scene.add(new THREE.HemisphereLight(0xfffdf8, 0x7c7970, 1.35));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.75);
+  scene.add(new THREE.HemisphereLight(0xfffdf8, 0x8a8275, 1.4));
+  const sun = new THREE.DirectionalLight(0xfff9f0, 1.8);
   sun.position.set(4500, 7500, 4000);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -518,12 +518,12 @@ function createViewport(container, { materials = [], onSelect, onChange, onMeasu
   sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
   scene.add(sun);
 
-  const fill = new THREE.DirectionalLight(0xdbeafe, 0.55);
+  const fill = new THREE.DirectionalLight(0xe6eef2, 0.52);
   fill.position.set(-4000, 3000, -3500);
   scene.add(fill);
 
   // Architectural Grid (10m x 10m, 200mm cells) + Axes
-  const grid = new THREE.GridHelper(12000, 60, 0x94a3b8, 0xd6d3cb);
+  const grid = new THREE.GridHelper(12000, 60, 0xc4bbb0, 0xe3ddd2);
   scene.add(grid);
   const axes = new THREE.AxesHelper(900);
   scene.add(axes);
@@ -934,13 +934,15 @@ function createViewport(container, { materials = [], onSelect, onChange, onMeasu
 
   // Resize & Render Loop
   const onResize = () => {
-    const w = Math.max(320, container.clientWidth);
-    const h = Math.max(460, container.clientHeight);
+    const w = Math.max(200, container.clientWidth);
+    const h = Math.max(200, container.clientHeight);
     perspCam.aspect = w / h;
     perspCam.updateProjectionMatrix();
     renderer.setSize(w, h);
   };
   window.addEventListener("resize", onResize);
+  const resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
+  if (resizeObserver) resizeObserver.observe(container);
 
   let raf = 0;
   const tick = () => {
@@ -1186,6 +1188,7 @@ function createViewport(container, { materials = [], onSelect, onChange, onMeasu
     dispose() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      if (resizeObserver) resizeObserver.disconnect();
       clearParts();
       renderer.dispose();
     },
