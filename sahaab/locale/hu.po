@@ -22,20 +22,61 @@ msgstr ""
 msgid "+ Import CSV Statement"
 msgstr "+ CSV-kivonat importálása"
 
+msgid "01 · Browser 3D CAD & AutoCAD Import"
+msgstr "01 · Böngészős 3D CAD és AutoCAD-importálás"
+
+msgid "02 · Custom Furniture & Cabinetry"
+msgstr "02 · Egyedi bútorok és szekrények"
+
+msgid "03 · Workshop CNC & Inventory"
+msgstr "03 · Műhely-CNC és készletgazdálkodás"
+
+msgid "04 · Site Surveys, QA & Mobile Field App"
+msgstr "04 · Helyszíni felmérés, minőségbiztosítás és mobilalkalmazás"
+
+msgid "1-Click BOM & Quote"
+msgstr "1 kattintásos BOM és árajánlat"
+
+msgid "1-Click Bill of Materials (BOM) generation"
+msgstr "1 kattintásos anyagjegyzék- (BOM) generálás"
+
+msgid "1-Click Branded Design Proposals"
+msgstr "1 kattintásos arculatos tervezési ajánlatok"
+
+msgid "1-Click Client Quotations, Sales Orders & Invoices"
+msgstr "1 kattintásos ügyfél-árajánlatok, vevői rendelések és számlák"
+
 #: sahaab/www/index.html:78
 msgid "1-Click Cutlist → BOM → Quotation"
 msgstr "1 kattintásos szabáslista → BOM → árajánlat"
+
+msgid "1-Click Cutlist, BOM & Quote"
+msgstr "1 kattintásos szabásjegyzék, BOM és árajánlat"
+
+msgid "1-Click Cutlists, BOMs & Client Quotations"
+msgstr "1 kattintásos szabásjegyzékek, BOM-ok és ügyfél-árajánlatok"
 
 #: sahaab/www/pricing.html:29
 msgid "1-Click Workshop Cutlists, BOMs & Quotations"
 msgstr "1 kattintásos műhelyi szabáslisták, BOM-ok és árajánlatok"
 
+msgid "1-click Workshop Cutlist & Takeoff Sheet + ERP Bill of Materials + Supplier Purchase Orders"
+msgstr "1 kattintásos műhely-szabásjegyzék és anyagkimutatás + ERP-anyagjegyzék + beszállítói beszerzési rendelések"
+
+msgid "1-click immutable Revision → Workshop Cutlist → ERP BOM → Client Quote"
+msgstr "1 kattintásos módosíthatatlan revízió → műhely-szabásjegyzék → ERP BOM → ügyfél-árajánlat"
+
 #: sahaab/www/terms.html:16
 msgid "1. Your Intellectual Property & CAD Files"
 msgstr "1. Az Ön szellemi tulajdona és CAD-fájljai"
 
-#: sahaab/templates/includes/marketing_footer.html:18 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+msgid "12 real-time KPIs covering active projects, 3D revisions, cutlists, work orders, open quotes, installations, and snags."
+msgstr "12 valós idejű KPI az aktív projektekhez, 3D revíziókhoz, szabásjegyzékekhez, munkarendelésekhez, nyitott árajánlatokhoz, telepítésekhez és hibalistákhoz."
+
+#: sahaab/templates/includes/marketing_footer.html:18
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "14-Day Free Trial"
 msgstr "14 napos ingyenes próbaidőszak"
@@ -44,9 +85,18 @@ msgstr "14 napos ingyenes próbaidőszak"
 msgid "14-day free trial with full Browser 3D CAD Studio & ERP. No credit card required."
 msgstr "14 napos ingyenes próbaidőszak teljes böngészős 3D CAD Stúdióval és ERP-vel. Bankkártya nem szükséges."
 
+msgid "15 Steps"
+msgstr "15 lépcsőfok"
+
+msgid "16 Steps"
+msgstr "16 lépcsőfok"
+
 #: sahaab/www/terms.html:18
 msgid "2. Engineering Disclaimer"
 msgstr "2. Mérnöki felelősségkizárás"
+
+msgid "20 Audited Studio Tools"
+msgstr "20 auditált stúdióeszköz"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:685
 msgid "2D AutoCAD .DXF Extrusion Height (mm)"
@@ -56,9 +106,21 @@ msgstr "2D AutoCAD .DXF kihúzási magasság (mm)"
 msgid "2D DXF polylines extrude cleanly into editable 3D millwork solids"
 msgstr "A 2D DXF polivonalak tisztán kihúzhatók szerkeszthető 3D asztalosipari testekké"
 
+msgid "3,000 mm rise · 300° sweep"
+msgstr "3,000 mm emelkedés · 300° ívszög"
+
+msgid "3,000 mm rise · 4,200 mm run"
+msgstr "3,000 mm emelkedés · 4,200 mm futáshossz"
+
+msgid "3,250 mm total rise"
+msgstr "3,250 mm teljes emelkedés"
+
 #: sahaab/www/terms.html:20
 msgid "3. Subscriptions & Cancellation"
 msgstr "3. Előfizetések és lemondás"
+
+msgid "3D CAD & AutoCAD Revision"
+msgstr "3D CAD és AutoCAD revízió"
 
 #: sahaab/api/dashboard.py:39
 msgid "3D CAD Revisions"
@@ -71,10 +133,13 @@ msgid "3D CAD Scene & Parametric Spec"
 msgstr "3D CAD-jelenet és parametrikus specifikáció"
 
 #. Label of a shortcut in the Sahaab Studio Workspace
-#: sahaab/sahaab/page/cad_studio/cad_studio.js:6 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:34
-#: sahaab/templates/includes/marketing_nav.html:8 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:6
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:34
+#: sahaab/templates/includes/marketing_nav.html:8 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "3D CAD Studio"
 msgstr "3D CAD Stúdió"
 
@@ -103,6 +168,12 @@ msgstr "3D nyomtatás / CNC .STL"
 msgid "3D Scene JSON"
 msgstr "3D jelenet JSON"
 
+msgid "3D Stair & Furniture Studio — Live Interactive Preview"
+msgstr "3D Lépcső- és Bútorstúdió — Élő interaktív előnézet"
+
+msgid "3D Stair Studio"
+msgstr "3D Lépcsőstúdió"
+
 #. Label of the sec_pbr (Section Break) field in DocType 'Material & Finish
 #. Profile'
 #: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:87
@@ -113,14 +184,24 @@ msgstr "3D nézetablak PBR-mintája"
 msgid "3D Web Model .GLB"
 msgstr "3D webmodell .GLB"
 
-#: sahaab/templates/includes/marketing_nav.html:10 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "4 Bays"
+msgstr "4 mező"
+
+msgid "41 Lang"
+msgstr "41 nyelv"
+
+#: sahaab/templates/includes/marketing_nav.html:10 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "41 Languages"
 msgstr "41 nyelv"
 
-#: sahaab/templates/includes/marketing_footer.html:22 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:22
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "41 Languages & RTL"
 msgstr "41 nyelv és RTL"
@@ -137,14 +218,38 @@ msgstr "41 nyelv + teljes arab/perzsa RTL"
 msgid "41 Languages · Full RTL Support"
 msgstr "41 nyelv · Teljes RTL-támogatás"
 
+msgid "41 languages natively supported + Arabic & Persian RTL"
+msgstr "41 nyelv natív támogatása + arab és perzsa RTL"
+
+msgid "42 mm Slab"
+msgstr "42 mm-es lap"
+
+msgid "7 Parametric Builders"
+msgstr "7 parametrikus tervezőmodul"
+
 #. Header text in the Sahaab Studio Workspace
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json
 msgid "<span class=\"h4\"><b>Sahaab Studio — Interior Design, 3D CAD &amp; Fabrication</b></span>"
 msgstr "<span class=\"h4\"><b>Sahaab Studio — Belsőépítészet, 3D CAD &amp; gyártás</b></span>"
 
+msgid "AI, Finance, Billing & Global"
+msgstr "AI, pénzügy, számlázás és globális funkciók"
+
+msgid "About"
+msgstr "Rólunk"
+
+msgid "Absolutely. Every studio provisioned on sahaab.app receives its own subdomain (*.sahaab.app), isolated MariaDB database, and private file storage. Your CAD drawings, pricing markups, client list, and Sahaab Flow AI queries are never shared with other tenants."
+msgstr "Természetesen. A sahaab.app felületén létrehozott minden stúdió saját aldomaint (*.sahaab.app), elkülönített MariaDB-adatbázist és privát fájltárolót kap. A CAD-rajzok, az árrések, az ügyféllista és a Sahaab Flow AI lekérdezések soha nem kerülnek megosztásra más bérlőkkel."
+
+msgid "Accurate Industry Translation"
+msgstr "Pontos szakmai fordítás"
+
 #: sahaab/public/js/sahaab-forms.js:47
 msgid "Actions"
 msgstr "Műveletek"
+
+msgid "Activate"
+msgstr "Aktiválás"
 
 #. Option for the 'Status' (Select) field in DocType 'Sahaab Flow Conversation'
 #: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:33
@@ -158,6 +263,9 @@ msgstr "Aktív 3D CAD műszaki összegzés"
 #: sahaab/api/dashboard.py:33
 msgid "Active Design Projects"
 msgstr "Aktív tervezési projektek"
+
+msgid "Active Projects"
+msgstr "Aktív projektek"
 
 #. Label of the active_revision (Link) field in DocType 'Interior Design
 #. Project'
@@ -173,22 +281,55 @@ msgstr "Aktív munkalapok"
 msgid "Active Workspace Plan"
 msgstr "Aktív munkaterület-csomag"
 
+msgid "Administrator"
+msgstr "Adminisztrátor"
+
+msgid "All"
+msgstr "Összes"
+
 #: sahaab/sahaab/doctype/site_installation/site_installation.py:12
 #, python-brace-format
 msgid "All required installation QA checklist items must Pass before handover: {0}"
 msgstr "Az átadás előtt minden kötelező helyszíni minőség-ellenőrzési tételnek meg kell felelnie: {0}"
 
-#: sahaab/templates/includes/marketing_footer.html:34 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:34
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "All rights reserved."
 msgstr "Minden jog fenntartva."
 
 #: sahaab/www/privacy.html:19
 msgid "All traffic is encrypted via TLS. For data export or deletion requests, contact privacy@sahaab.app."
+msgstr "Minden adatforgalom TLS-sel titkosított. Adatexportálási vagy törlési kérelmekkel forduljon a privacy@sahaab.app címhez."
+
+msgid "American Black Walnut"
+msgstr "Amerikai fekete dió"
+
+msgid ""
+"American Black Walnut (32 mm) Takeoff\n"
+"• Net Area: 18.00 m²\n"
+"• Workshop Waste Factor (15%): +2.70 m² → Gross 20.70 m²\n"
+"• Standard Rate: $240.00 / m²\n"
+"• Estimated Material Cost: $4,968.00\n"
+"• Suggested Client Quote (45% markup): $7,203.60"
 msgstr ""
-"Minden adatforgalom TLS-sel titkosított. Adatexportálási vagy törlési kérelmekkel forduljon a privacy@sahaab.app "
-"címhez."
+"Amerikai fekete dió (32 mm) anyagkimutatás\n"
+"• Nettó terület: 18.00 m²\n"
+"• Műhelyi hulladékszázalék (15%): +2.70 m² → Bruttó 20.70 m²\n"
+"• Egységár: $240.00 / m²\n"
+"• Becsült anyagköltség: $4,968.00\n"
+"• Javasolt ügyfélár (45% árrés): $7,203.60"
+
+msgid "American Black Walnut (32 mm) Takeoff\\n• Net Area: 18.00 m²\\n• Workshop Waste Factor (15%): +2.70 m² → Gross 20.70 m²\\n• Standard Rate: $240.00 / m²\\n• Estimated Material Cost: $4,968.00\\n• Suggested Client Quote (45% markup): $7,203.60"
+msgstr "Amerikai fekete dió (32 mm) anyagkimutatás\\n• Nettó terület: 18.00 m²\\n• Műhelyi hulladékszázalék (15%): +2.70 m² → Bruttó 20.70 m²\\n• Egységár: $240.00 / m²\\n• Becsült anyagköltség: $4,968.00\\n• Javasolt ügyfélár (45% árrés): $7,203.60"
+
+msgid "American Walnut"
+msgstr "Amerikai dió"
+
+msgid "American Walnut & Tempered Glass"
+msgstr "Amerikai dió és edzett üveg"
 
 #. Label of the amount (Currency) field in DocType 'Cutlist Line Item'
 #. Label of the amount (Currency) field in DocType 'Sahaab Approval Request'
@@ -202,10 +343,16 @@ msgstr ""
 msgid "Amount"
 msgstr "Összeg"
 
+msgid "An audited architectural & ERP copilot docked right inside Desk"
+msgstr "Közvetlenül a Desk felületébe dokkolt, auditált építészeti és ERP-asszisztens"
+
 #. Label of the approval_rule (Link) field in DocType 'Sahaab Approval Request'
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:34
 msgid "Approval Rule"
 msgstr "Jóváhagyási szabály"
+
+msgid "Approval Rules & Margin Protection"
+msgstr "Jóváhagyási szabályok és árrésvédelem"
 
 #. Label of the approval_sla_hours (Int) field in DocType 'Sahaab Approval
 #. Rule'
@@ -251,10 +398,16 @@ msgstr "Jóváhagyó szerepköre"
 msgid "Architectural 3D Design Proposal"
 msgstr "Építészeti 3D tervezési ajánlat"
 
+msgid "Architectural Craft Meets ERP Precision"
+msgstr "Az építészeti kézművesség és az ERP-precizitás találkozása"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Architectural Element"
 msgstr "Építészeti elem"
+
+msgid "Architectural Lexicon"
+msgstr "Építészeti szakszótár"
 
 #. Option for the 'Design Category' (Select) field in DocType 'Interior Design
 #. Project'
@@ -275,6 +428,9 @@ msgstr "Építészeti előbeállítás"
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:85
 msgid "Architectural Style"
 msgstr "Építészeti stílus"
+
+msgid "Architectural Timber & Glass"
+msgstr "Építészeti fa és üveg"
 
 #. Option for the 'Client Type' (Select) field in DocType 'Interior Client
 #. Profile'
@@ -301,13 +457,17 @@ msgstr "Terület m²"
 msgid "Arguments JSON"
 msgstr "Argumentumok JSON"
 
+msgid "Assembly"
+msgstr "Összeállítás"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:582
 #, python-brace-format
 msgid "Assembly Collision Check ({0} overlaps)"
 msgstr "Összeállítási ütközésvizsgálat ({0} átfedés)"
 
 #. Label of the asset_name (Data) field in DocType 'CAD Model Asset'
-#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:26 sahaab/sahaab/page/cad_studio/cad_studio.js:1140
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:26
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1140
 msgid "Asset Name"
 msgstr "Eszköz neve"
 
@@ -334,10 +494,12 @@ msgstr "Asszisztens"
 msgid "Attempts"
 msgstr "Próbálkozások"
 
-#: sahaab/api/banking.py:16 sahaab/api/banking.py:46 sahaab/api/banking.py:87 sahaab/api/billing.py:60
-#: sahaab/api/billing.py:88 sahaab/api/cad_studio.py:18 sahaab/api/dashboard.py:28 sahaab/api/data_import.py:44
-#: sahaab/api/data_import.py:62 sahaab/api/setup_wizard.py:16 sahaab/api/setup_wizard.py:43 sahaab/flow/agents.py:23
-#: sahaab/flow/tools.py:29
+#: sahaab/api/banking.py:16 sahaab/api/banking.py:46 sahaab/api/banking.py:87
+#: sahaab/api/billing.py:60 sahaab/api/billing.py:88
+#: sahaab/api/cad_studio.py:18 sahaab/api/dashboard.py:28
+#: sahaab/api/data_import.py:44 sahaab/api/data_import.py:62
+#: sahaab/api/setup_wizard.py:16 sahaab/api/setup_wizard.py:43
+#: sahaab/flow/agents.py:23 sahaab/flow/tools.py:29
 msgid "Authentication required"
 msgstr "Hitelesítés szükséges"
 
@@ -350,6 +512,9 @@ msgstr "Szabáslista automatikus szinkronizálása az ERPNext BOM-mal"
 msgid "AutoCAD .DXF (2D/3D)"
 msgstr "AutoCAD .DXF (2D/3D)"
 
+msgid "AutoCAD .DXF / .DWG"
+msgstr "AutoCAD .DXF / .DWG"
+
 #: sahaab/www/index.html:33
 msgid "AutoCAD .DXF / .DWG & .STEP / .FCStd"
 msgstr "AutoCAD .DXF / .DWG és .STEP / .FCStd"
@@ -358,13 +523,32 @@ msgstr "AutoCAD .DXF / .DWG és .STEP / .FCStd"
 msgid "AutoCAD .DXF / .DWG & .STEP Import"
 msgstr "AutoCAD .DXF / .DWG és .STEP importálás"
 
+msgid "AutoCAD .DXF / .DWG & .STEP Support"
+msgstr "AutoCAD .DXF / .DWG és .STEP támogatás"
+
+msgid "Automated Millimeter Cutlists"
+msgstr "Automatizált milliméter-pontos szabásjegyzékek"
+
+msgid "Automated Workshop Cutlist & Takeoff Sheets (mm)"
+msgstr "Automatizált műhely-szabásjegyzékek és anyagkimutatások (mm)"
+
+msgid "Automatic Arabic & Persian RTL"
+msgstr "Automatikus arab és perzsa RTL"
+
+msgid "Automatically adds timber, veneer, and glass waste percentages before raising Purchase Orders."
+msgstr "Automatikusan hozzáadja a fa-, furnér- és üveghulladék-százalékokat a beszerzési rendelések kiállítása előtt."
+
+msgid "Available slot"
+msgstr "Szabad időpont"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:53
 msgid "Awaiting Client Sign-Off"
 msgstr "Ügyfél jóváhagyására vár"
 
 #. Label of a Link in the Sahaab Studio Workspace
-#: sahaab/public/js/sahaab-forms.js:41 sahaab/sahaab/page/cad_studio/cad_studio.js:1129
+#: sahaab/public/js/sahaab-forms.js:41
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1129
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:19
 msgid "BOM"
 msgstr "Anyagjegyzék"
@@ -403,19 +587,30 @@ msgstr "Banki tranzakció"
 msgid "Bank statement imported"
 msgstr "Bankszámlakivonat importálva"
 
+msgid "Before Sahaab"
+msgstr "A Sahaab előtt"
+
 #: sahaab/www/privacy.html:15
-msgid ""
-"Bekheet LLC respects your studio's confidentiality. Every Sahaab workspace runs with an isolated database and tenant "
-"storage directory."
-msgstr ""
-"A Bekheet LLC tiszteletben tartja stúdiója bizalmas adatait. Minden Sahaab munkaterület elkülönített adatbázissal és "
-"bérlői tárhelykönyvtárral működik."
+msgid "Bekheet LLC respects your studio's confidentiality. Every Sahaab workspace runs with an isolated database and tenant storage directory."
+msgstr "A Bekheet LLC tiszteletben tartja stúdiója bizalmas adatait. Minden Sahaab munkaterület elkülönített adatbázissal és bérlői tárhelykönyvtárral működik."
+
+msgid "Bespoke Dining Tables, Wardrobes & Acoustic Wall Slats"
+msgstr "Egyedi étkezőasztalok, gardróbok és akusztikus falpanelek"
 
 #. Option for the 'Design Category' (Select) field in DocType 'Interior Design
 #. Project'
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
 msgid "Bespoke Furniture"
 msgstr "Egyedi bútorok"
+
+msgid "Bespoke Furniture & Millwork"
+msgstr "Egyedi bútorok és belsőépítészeti faipar"
+
+msgid "Bespoke floating American Walnut and low-iron tempered glass architectural staircase with matte-black steel stringer"
+msgstr "Egyedi lebegő amerikai dió és alacsony vastartalmú edzett üveg építészeti lépcső matt fekete acél oldaltartóval"
+
+msgid "Billing Email"
+msgstr "Számlázási e-mail-cím"
 
 #. Option for the 'Wall / Slab Structure' (Select) field in DocType 'Site
 #. Survey'
@@ -428,25 +623,84 @@ msgstr "Falazás / Kőművesmunka"
 msgid "Blondel 2R+G = {0} mm (recommended 600–650 mm)."
 msgstr "Blondel 2R+G = {0} mm (ajánlott: 600–650 mm)."
 
+msgid ""
+"Blondel Comfort Check — PASS\n"
+"• Riser Height (R): 188.2 mm (comfortable residential range)\n"
+"• Going Depth (G): 275.0 mm (16 goings)\n"
+"• Blondel Formula (2R + G): 651.5 mm (within 600–655 mm comfort envelope)\n"
+"• Pitch Angle: 34.4°\n"
+"\n"
+"Recommendation: Ready to lock Design Revision & generate CNC stringer + tread cutlist."
+msgstr ""
+"Blondel-kényelmi ellenőrzés — MEGFELELT\n"
+"• Fellépés magassága (R): 188.2 mm (kényelmes lakóépületi tartomány)\n"
+"• Belépés mélysége (G): 275.0 mm (16 belépés)\n"
+"• Blondel-képlet (2R + G): 651.5 mm (a 600–655 mm-es kényelmi tartományon belül)\n"
+"• Emelkedési szög: 34.4°\n"
+"\n"
+"Javaslat: Kész a tervezési revízió zárolására, valamint a CNC-oldaltartó és lépcsőfok-szabásjegyzék generálására."
+
+msgid "Blondel Comfort Check — PASS\\n• Riser Height (R): 188.2 mm (comfortable residential range)\\n• Going Depth (G): 275.0 mm (16 goings)\\n• Blondel Formula (2R + G): 651.5 mm (within 600–655 mm comfort envelope)\\n• Pitch Angle: 34.4°\\n\\nRecommendation: Ready to lock Design Revision & generate CNC stringer + tread cutlist."
+msgstr "Blondel-kényelmi ellenőrzés — MEGFELELT\\n• Fellépés magassága (R): 188.2 mm (kényelmes lakóépületi tartomány)\\n• Belépés mélysége (G): 275.0 mm (16 belépés)\\n• Blondel-képlet (2R + G): 651.5 mm (a 600–655 mm-es kényelmi tartományon belül)\\n• Emelkedési szög: 34.4°\\n\\nJavaslat: Kész a tervezési revízió zárolására, valamint a CNC-oldaltartó és lépcsőfok-szabásjegyzék generálására."
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:793
 msgid "Blondel Stair Engineering"
 msgstr "Blondel-féle lépcsőtervezés"
+
+msgid "Blondel's Law (2R+G) staircase engineering validator"
+msgstr "Blondel-szabály (2R+G) szerinti lépcsőmérnöki ellenőrző"
 
 #: sahaab/sahaab/page/overview/overview.js:22
 msgid "Board m², linear metal, glass takeoffs synced to ERPNext BOM & Quotations"
 msgstr "Lapanyag m², folyóméteres fém- és üvegkimutatások szinkronizálva az ERPNext BOM-mal és árajánlatokkal"
 
+msgid "Book a walkthrough"
+msgstr "Bemutató foglalása"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:310
 msgid "Box"
 msgstr "Doboz"
+
+msgid "Branded Design Proposal & Site Handover PDFs"
+msgstr "Arculatos tervezési ajánlat és helyszíni átadási PDF-ek"
+
+msgid "Branded PDF Design Proposals & Client Quotations with exact timber, glass, and metal specs"
+msgstr "Arculatos PDF tervezési ajánlatok és ügyfél-árajánlatok pontos fa-, üveg- és fémspecifikációkkal"
+
+msgid "Branded PDF Site Handover Certificate with dual supervisor + client sign-off blocks"
+msgstr "Arculatos PDF helyszíni átadási jegyzőkönyv művezetői és ügyféli aláírási mezőkkel"
+
+msgid "Branded Proposal PDFs"
+msgstr "Arculatos ajánlati PDF-ek"
+
+msgid "Branded Workshop Cutlist PDF for shop supervisors"
+msgstr "Arculatos műhely-szabásjegyzék PDF az üzemvezetők számára"
+
+msgid "Brass Hardware"
+msgstr "Sárgaréz vasalatok"
+
+msgid "Brass Plinth"
+msgstr "Sárgaréz lábazat"
+
+msgid "Brass Pulls"
+msgstr "Sárgaréz fogantyúk"
+
+msgid "Browser 3D CAD"
+msgstr "Böngészős 3D CAD"
+
+msgid "Browser 3D CAD & AutoCAD"
+msgstr "Böngészős 3D CAD és AutoCAD"
 
 #: sahaab/www/index.html:20
 msgid "Browser 3D CAD + Full Interior & Workshop ERP · 41 Languages"
 msgstr "Böngészős 3D CAD + Teljes belsőépítészeti és műhelyi ERP · 41 nyelv"
 
-#: sahaab/sahaab/page/overview/overview.js:19 sahaab/templates/includes/marketing_footer.html:15
-#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33 sahaab/www/index.html:162 sahaab/www/pricing.html:71
-#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+#: sahaab/sahaab/page/overview/overview.js:19
+#: sahaab/templates/includes/marketing_footer.html:15
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Browser 3D CAD Studio"
 msgstr "Böngészős 3D CAD Stúdió"
 
@@ -454,24 +708,43 @@ msgstr "Böngészős 3D CAD Stúdió"
 msgid "Browser 3D CAD Studio (.DXF, .OBJ, .STL, .GLB)"
 msgstr "Böngészős 3D CAD Stúdió (.DXF, .OBJ, .STL, .GLB)"
 
+msgid "Browser 3D CAD Studio + AutoCAD .DXF/.DWG/.STEP import on any device"
+msgstr "Böngészős 3D CAD Stúdió + AutoCAD .DXF/.DWG/.STEP importálás bármilyen eszközön"
+
+msgid "Browser 3D Stair Studio (.DXF, .OBJ, .STL, .GLB)"
+msgstr "Böngészős 3D Lépcsőstúdió (.DXF, .OBJ, .STL, .GLB)"
+
 #. Option for the 'CAD Engine' (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
 msgid "Browser Three.js"
 msgstr "Böngészős Three.js"
 
-#: sahaab/templates/includes/marketing_footer.html:10 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:10
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
-msgid ""
-"Browser-based 3D CAD & Complete ERP for interior design studios, bespoke staircase makers, custom furniture "
-"workshops, and architectural millwork teams."
-msgstr ""
-"Böngészőalapú 3D CAD és teljes körű ERP belsőépítészeti stúdióknak, egyedi lépcsőgyártóknak, egyedi bútorműhelyeknek "
-"és épületasztalos csapatoknak."
+msgid "Browser-based 3D CAD & Complete ERP for interior design studios, bespoke staircase makers, custom furniture workshops, and architectural millwork teams."
+msgstr "Böngészőalapú 3D CAD és teljes körű ERP belsőépítészeti stúdióknak, egyedi lépcsőgyártóknak, egyedi bútorműhelyeknek és épületasztalos csapatoknak."
+
+msgid "Brushed Brass"
+msgstr "Szálcsiszolt sárgaréz"
+
+msgid "Build from verified millimeter cutlists with zero drawing ambiguity"
+msgstr "Gyártás ellenőrzött, milliméter-pontos szabásjegyzékek alapján, rajzi félreértések nélkül"
 
 #: sahaab/www/index.html:89
 msgid "Built for Every Stage from Laser Survey to Site Handover"
 msgstr "Minden munkafázishoz tervezve a lézeres felméréstől a helyszíni átadásig"
+
+msgid "Built for Every Team Member"
+msgstr "Minden csapattag számára tervezve"
+
+msgid "Built-in Sahaab Flow AI (Ctrl+I), Bank Reconciliation & 41 languages with RTL"
+msgstr "Beépített Sahaab Flow AI (Ctrl+I), banki egyeztetés és 41 nyelv RTL-támogatással"
+
+msgid "CAD & Configuration"
+msgstr "CAD és konfiguráció"
 
 #. Label of the engine (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:48
@@ -486,6 +759,9 @@ msgstr "CAD-motor hiba"
 #, python-brace-format
 msgid "CAD Engine conversion failed: {0}"
 msgstr "A CAD-motor konverziója sikertelen: {0}"
+
+msgid "CAD Export for CNC & 3D Print"
+msgstr "CAD-exportálás CNC-hez és 3D nyomtatáshoz"
 
 #. Label of the source_format (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:41
@@ -519,6 +795,30 @@ msgstr "CAD-modell könyvtár"
 msgid "CAD Source File"
 msgstr "CAD-forrásfájl"
 
+msgid "CNC & Joinery Floor"
+msgstr "CNC és asztalosüzem"
+
+msgid "CNC Fabrication Work Orders & stock consumption"
+msgstr "CNC gyártási munkarendelések és készletfelhasználás"
+
+msgid "CNC Work Orders"
+msgstr "CNC munkarendelések"
+
+msgid "CNC Work Orders, Multi-Warehouse Stock & Purchasing"
+msgstr "CNC munkarendelések, több raktáras készletkezelés és beszerzés"
+
+msgid "CNC Workshop & Site Handover"
+msgstr "CNC műhely és helyszíni átadás"
+
+msgid "CNC fabrication Work Orders with production progress, material issue & cost variance"
+msgstr "CNC gyártási munkarendelések gyártási előrehaladással, anyagkiadással és költségeltéréssel"
+
+msgid "CSV Bank Statement Reconciliation"
+msgstr "CSV bankkivonat-egyeztetés"
+
+msgid "CSV Bank Statement import & invoice reconciliation"
+msgstr "CSV bankkivonat-importálás és számlaegyeztetés"
+
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:69
 msgid "CSV Content"
 msgstr "CSV-tartalom"
@@ -534,6 +834,9 @@ msgstr "Szekrénymodul"
 msgid "Cached Preview Mesh JSON"
 msgstr "Gyorsítótárazott előnézeti háló JSON"
 
+msgid "CadQuery & FreeCAD .DWG / .STEP / .IGES / .FCStd worker"
+msgstr "CadQuery és FreeCAD .DWG / .STEP / .IGES / .FCStd feldolgozó"
+
 #: sahaab/www/pricing.html:44
 msgid "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd Engine"
 msgstr "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd motor"
@@ -542,6 +845,12 @@ msgstr "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd motor"
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
 msgid "CadQuery / OCCT"
 msgstr "CadQuery / OCCT"
+
+msgid "Can we import existing AutoCAD .DXF, .DWG, and FreeCAD .STEP models?"
+msgstr "Importálhatunk meglévő AutoCAD .DXF, .DWG és FreeCAD .STEP modelleket?"
+
+msgid "Cancel & Return"
+msgstr "Mégse és vissza"
 
 #. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
 #. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
@@ -554,12 +863,11 @@ msgid "Cancelled"
 msgstr "Visszavonva"
 
 #: sahaab/www/index.html:96
-msgid ""
-"Capture floor-to-floor heights, slab thicknesses, opening dimensions, and site photos on mobile so CAD designers "
-"start from verified millimeter tolerances."
-msgstr ""
-"Rögzítse a szintmagasságokat, födémvastagságokat, nyílásméreteket és helyszíni fotókat mobilon, hogy a CAD-tervezők "
-"ellenőrzött milliméteres tűréshatárokból indulhassanak."
+msgid "Capture floor-to-floor heights, slab thicknesses, opening dimensions, and site photos on mobile so CAD designers start from verified millimeter tolerances."
+msgstr "Rögzítse a szintmagasságokat, födémvastagságokat, nyílásméreteket és helyszíni fotókat mobilon, hogy a CAD-tervezők ellenőrzött milliméteres tűréshatárokból indulhassanak."
+
+msgid "Capture laser site surveys and close handovers cleanly on mobile"
+msgstr "Lézeres helyszíni felmérések rögzítése és tiszta átadás lezárása mobilon"
 
 #. Label of the category (Select) field in DocType 'Material Finish Profile'
 #: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:41
@@ -571,6 +879,9 @@ msgstr "Kategória"
 msgid "Centimeters (cm)"
 msgstr "Centiméter (cm)"
 
+msgid "Check Blondel staircase comfort for 3,200 mm rise, 4,400 mm run, 17 risers"
+msgstr "Ellenőrizd a Blondel-lépcsőkényelmet 3,200 mm emelkedés, 4,400 mm futáshossz, 17 fellépés esetén"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:348
 msgid "Check Collisions"
 msgstr "Ütközések ellenőrzése"
@@ -579,6 +890,9 @@ msgstr "Ütközések ellenőrzése"
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:97
 msgid "Checklist Items"
 msgstr "Ellenőrzőlista tételei"
+
+msgid "Checkout Unavailable"
+msgstr "Fizetés nem érhető el"
 
 #: sahaab/www/checkout.html:6
 msgid "Checkout — Sahaab Studio"
@@ -593,11 +907,12 @@ msgstr "CAD-fájl kiválasztása"
 msgid "Clear width {0} mm is narrow; minimum 900 mm recommended for residential stairs."
 msgstr "A(z) {0} mm-es szabad szélesség szűk; lakóépületi lépcsőkhöz legalább 900 mm ajánlott."
 
+msgid "Click a prompt to preview audited Flow AI execution"
+msgstr "Kattintson egy utasításra az auditált Flow AI végrehajtás előnézetéhez"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:451
 msgid "Click any part in the 3D viewport or Parts Tree to inspect materials, position, rotation, and scale."
-msgstr ""
-"Kattintson bármelyik alkatrészre a 3D nézetablakban vagy az Alkatrészfában az anyagok, a pozíció, az elforgatás és a "
-"méretarány megtekintéséhez."
+msgstr "Kattintson bármelyik alkatrészre a 3D nézetablakban vagy az Alkatrészfában az anyagok, a pozíció, az elforgatás és a méretarány megtekintéséhez."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:995
 msgid "Click first 3D surface point..."
@@ -644,6 +959,9 @@ msgstr "Ügyfél jóváhagyta"
 msgid "Client Handover Sign-Off"
 msgstr "Ügyfél átadási jóváhagyása"
 
+msgid "Client Proposal & Quotation"
+msgstr "Ügyfélajánlat és árajánlat"
+
 #. Label of the client_signoff_name (Data) field in DocType 'Site Installation'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:108
 msgid "Client Representative Name"
@@ -664,10 +982,19 @@ msgstr "Ügyfél típusa"
 msgid "Clients & Site Execution"
 msgstr "Ügyfelek és helyszíni kivitelezés"
 
+msgid "Clients & Sites"
+msgstr "Ügyfelek és helyszínek"
+
+msgid "Close navigation"
+msgstr "Navigáció bezárása"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56
 msgid "Closed"
 msgstr "Lezárva"
+
+msgid "Collision checker + immutable Design Revisions with auto-captured 3D proposal renders"
+msgstr "Ütközésvizsgáló + módosíthatatlan tervezési revíziók automatikusan rögzített 3D ajánlati látványtervekkel"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:311
 msgid "Column"
@@ -696,6 +1023,15 @@ msgstr "Kereskedelmi belsőépítészeti kivitelező"
 msgid "Company"
 msgstr "Vállalat"
 
+msgid "Compare Plans →"
+msgstr "Csomagok összehasonlítása →"
+
+msgid "Compare plans & pricing"
+msgstr "Csomagok és árak összehasonlítása"
+
+msgid "Complete Platform Specification"
+msgstr "Teljes platformspecifikáció"
+
 #. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
 #. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
 #. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
@@ -713,7 +1049,8 @@ msgid "Completed On"
 msgstr "Teljesítés dátuma"
 
 #. Label of the asset_role (Select) field in DocType 'CAD Model Asset'
-#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:33 sahaab/sahaab/page/cad_studio/cad_studio.js:871
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:33
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:871
 msgid "Component Role"
 msgstr "Komponens szerepköre"
 
@@ -727,6 +1064,9 @@ msgstr "Összeállítás létrehozása"
 msgid "Computed Cutlist JSON"
 msgstr "Számított szabáslista JSON"
 
+msgid "Configure Straight, L-Shape, U-Shape, and Spiral staircases directly in your browser with millimeter snapping, Move/Rotate/Scale gizmos, exploded assembly views, and 3D point-to-point distance measurement — or drop existing AutoCAD .DXF/.DWG and .STEP drawings onto the canvas."
+msgstr "Konfiguráljon egyenes, L-alakú, U-alakú és csigalépcsőket közvetlenül a böngészőjében milliméteres raszterillesztéssel, mozgatás/forgatás/méretezés kezelőkkel, robbantott szerelési nézetekkel és 3D pont-pont közötti távolságméréssel — vagy húzzon meglévő AutoCAD .DXF/.DWG és .STEP rajzokat a munkaterületre."
+
 #: sahaab/www/setup.html:33
 msgid "Configure Your Interior & 3D CAD Studio"
 msgstr "Állítsa be belsőépítészeti és 3D CAD Stúdióját"
@@ -735,9 +1075,17 @@ msgstr "Állítsa be belsőépítészeti és 3D CAD Stúdióját"
 msgid "Configure a default Company before generating ERPNext BOMs or Quotations."
 msgstr "Állítson be egy alapértelmezett vállalatot az ERPNext BOM-ok vagy árajánlatok létrehozása előtt."
 
-#: sahaab/templates/includes/marketing_nav.html:12 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Connected 3D Stair Studio & ERP workspace for staircase builders, interior design studios, and custom joinery workshops."
+msgstr "Összekapcsolt 3D Lépcsőstúdió és ERP munkaterület lépcsőgyártók, belsőépítészeti stúdiók és egyedi asztalosműhelyek számára."
+
+msgid "Consistent native-language experience across your studio workspace, Setup Wizard, transactional emails, printed proposals, and mobile app."
+msgstr "Egységes anyanyelvi élmény a stúdió munkaterületén, a beállító varázslóban, a tranzakciós e-mailekben, a nyomtatott ajánlatokban és a mobilalkalmazásban."
+
+#: sahaab/templates/includes/marketing_nav.html:12 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Contact"
 msgstr "Névjegy"
 
@@ -751,8 +1099,10 @@ msgstr "Névjegy e-mail cím"
 msgid "Contact Phone"
 msgstr "Névjegy telefonszám"
 
-#: sahaab/templates/includes/marketing_footer.html:23 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:23
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Contact Sales"
 msgstr "Kapcsolat az értékesítéssel"
@@ -776,6 +1126,12 @@ msgstr "Tovább a számlázáshoz"
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:17
 msgid "Conversation"
 msgstr "Beszélgetés"
+
+msgid "Convert accepted CAD quotations to Sales Orders and track deposit, pre-delivery, and handover invoices."
+msgstr "Alakítsa át az elfogadott CAD-árajánlatokat vevői rendelésekké, és kövesse nyomon az előleg-, kiszállítás előtti és átadási számlákat."
+
+msgid "Convert the approved revision into a millimeter Workshop Cutlist Sheet and ERP Bill of Materials for timber slabs, tempered glass, and steel."
+msgstr "Alakítsa át a jóváhagyott revíziót milliméter-pontos műhely-szabásjegyzékké és ERP-anyagjegyzékké tömörfa táblákhoz, edzett üveghez és acélhoz."
 
 #: sahaab/sahaab/page/overview/overview.js:50
 msgid "Core studio workflows"
@@ -822,9 +1178,15 @@ msgstr "Pénznem"
 msgid "Current Plan"
 msgstr "Jelenlegi csomag"
 
+msgid "Current Project Focus / 3D Spec"
+msgstr "Aktuális projektfókusz / 3D specifikáció"
+
 #: sahaab/www/pricing.html:63
 msgid "Custom Branded PDF Proposals & Handover Certificates"
 msgstr "Egyedi márkázott PDF-ajánlatok és átadási jegyzőkönyvek"
+
+msgid "Custom solid European White Oak dining table with matte-black steel plinth legs, brass reveal, and fluted architectural millwork cabinetry"
+msgstr "Egyedi tömör európai fehér tölgy étkezőasztal matt fekete acél lábazati lábakkal, sárgaréz fugával és bordázott építészeti asztalos szekrényekkel"
 
 #. Label of the customer (Link) field in DocType 'Interior Client Profile'
 #. Label of the customer (Link) field in DocType 'Interior Design Project'
@@ -832,7 +1194,8 @@ msgstr "Egyedi márkázott PDF-ajánlatok és átadási jegyzőkönyvek"
 #. Label of the customer (Link) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:24
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:54
-#: sahaab/sahaab/doctype/site_installation/site_installation.json:43 sahaab/sahaab/doctype/site_survey/site_survey.json:37
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:43
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:37
 msgid "Customer"
 msgstr "Ügyfél"
 
@@ -843,13 +1206,6 @@ msgstr "Szabáslista"
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:426
 msgid "Cutlist & BOM"
 msgstr "Szabáslista és BOM"
-
-#. Name of a DocType
-#. Label of a Link in the Sahaab Studio Workspace
-#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:125
-#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:18
-msgid "Cutlist Takeoff Sheet"
-msgstr "Szabáslista és anyagkimutatás"
 
 #. Name of a DocType
 #: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:106
@@ -867,9 +1223,19 @@ msgstr "Szabáslista sorai"
 msgid "Cutlist Parts"
 msgstr "Szabáslista alkatrészei"
 
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:125
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:18
+msgid "Cutlist Takeoff Sheet"
+msgstr "Szabáslista és anyagkimutatás"
+
 #: sahaab/flow/tools.py:109
 msgid "Cutlist sheet not found"
 msgstr "A szabáslista-munkalap nem található"
+
+msgid "Cutlists, BOMs & Fabrication"
+msgstr "Szabásjegyzékek, BOM-ok és gyártás"
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
@@ -884,6 +1250,9 @@ msgstr "DWG"
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
 msgid "DXF"
 msgstr "DXF"
+
+msgid "Dashboard"
+msgstr "Irányítópult"
 
 #: sahaab/www/privacy.html:16
 msgid "Data We Collect"
@@ -923,6 +1292,9 @@ msgstr "Alapértelmezett CAD-egységek"
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:25
 msgid "Default Material Waste Factor (%)"
 msgstr "Alapértelmezett anyagveszteségi tényező (%)"
+
+msgid "Delete Demo Data"
+msgstr "Demóadatok törlése"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:918
 msgid "Delete Part"
@@ -996,14 +1368,12 @@ msgstr "Tervezőműhely"
 msgid "Design Workshop ($129/mo)"
 msgstr "Tervezőműhely ($129/hó)"
 
+msgid "Design bespoke staircases, custom furniture, and cabinetry in 3D CAD — then quote, fabricate, and hand over on site in one workspace."
+msgstr "Tervezzen egyedi lépcsőket, bútorokat és szekrényeket 3D CAD-ben — majd adjon árajánlatot, gyártsa le és adja át a helyszínen egyetlen munkaterületen."
+
 #: sahaab/www/index.html:7
-msgid ""
-"Design bespoke staircases, custom furniture, and cabinetry right in your browser, import AutoCAD .DXF/.DWG and .STEP "
-"models, and generate cutlists, BOMs, quotations, work orders, and site handovers in one platform."
-msgstr ""
-"Tervezzen egyedi lépcsőket, bútorokat és szekrényeket közvetlenül a böngészőben, importáljon AutoCAD .DXF/.DWG és "
-".STEP modelleket, és hozzon létre szabáslistákat, BOM-okat, árajánlatokat, munkalapokat és helyszíni átadásokat "
-"egyetlen platformon."
+msgid "Design bespoke staircases, custom furniture, and cabinetry right in your browser, import AutoCAD .DXF/.DWG and .STEP models, and generate cutlists, BOMs, quotations, work orders, and site handovers in one platform."
+msgstr "Tervezzen egyedi lépcsőket, bútorokat és szekrényeket közvetlenül a böngészőben, importáljon AutoCAD .DXF/.DWG és .STEP modelleket, és hozzon létre szabáslistákat, BOM-okat, árajánlatokat, munkalapokat és helyszíni átadásokat egyetlen platformon."
 
 #: sahaab/www/index.html:23
 msgid "Design in 3D CAD."
@@ -1012,6 +1382,9 @@ msgstr "Tervezzen 3D CAD-ben."
 #: sahaab/sahaab/page/overview/overview.js:33
 msgid "Design in 3D. Fabricate with precision."
 msgstr "Tervezzen 3D-ben. Gyártson precízióval."
+
+msgid "Design in browser 3D CAD, import AutoCAD .DXF/.DWG & .STEP files, generate CNC cutlists, BOMs, quotations, work orders, and coordinate site handovers — powered by Sahaab Flow AI in 41 languages."
+msgstr "Tervezzen böngészős 3D CAD-ben, importáljon AutoCAD .DXF/.DWG és .STEP fájlokat, generáljon CNC-szabásjegyzékeket, BOM-okat, árajánlatokat, munkarendeléseket, és koordinálja a helyszíni átadásokat — a Sahaab Flow AI támogatásával, 41 nyelven."
 
 #: sahaab/templates/emails/new_user.html:8
 msgid "Designer"
@@ -1022,10 +1395,23 @@ msgstr "Tervező"
 msgid "Details"
 msgstr "Részletek"
 
+msgid "Dimensions"
+msgstr "Méretek"
+
 #. Label of the sec_meta (Section Break) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:77
 msgid "Dimensions & Mesh Cache"
 msgstr "Méretek és háló-gyorsítótár"
+
+msgid "Dining Table"
+msgstr "Étkezőasztal"
+
+#, python-format
+msgid "Do we keep 100% ownership and isolation of our CAD files and client database?"
+msgstr "Megtartjuk a CAD-fájljaink és az ügyfél-adatbázisunk 100%-os tulajdonjogát és elkülönítését?"
+
+msgid "Docked Sahaab Flow AI (DeepSeek + 20 audited tools)"
+msgstr "Dokkolt Sahaab Flow AI (DeepSeek + 20 auditált eszköz)"
 
 #. Label of the reference_doctype (Select) field in DocType 'Sahaab Approval
 #. Rule'
@@ -1033,15 +1419,16 @@ msgstr "Méretek és háló-gyorsítótár"
 msgid "Document Type"
 msgstr "Dokumentum Típus"
 
+msgid "Does Sahaab support Arabic RTL and multilingual teams?"
+msgstr "Támogatja a Sahaab az arab RTL-t és a többnyelvű csapatokat?"
+
 #: sahaab/sahaab/page/import_data/import_data.js:19
 msgid "Download CSV Template"
 msgstr "CSV-sablon letöltése"
 
 #: sahaab/sahaab/page/import_data/import_data.js:14
 msgid "Download a clean template, fill it in Excel or Google Sheets, and import directly into Sahaab."
-msgstr ""
-"Töltsön le egy tiszta sablont, töltse ki Excelben vagy Google Táblázatokban, majd importálja közvetlenül a Sahaab "
-"rendszerbe."
+msgstr "Töltsön le egy tiszta sablont, töltse ki Excelben vagy Google Táblázatokban, majd importálja közvetlenül a Sahaab rendszerbe."
 
 #. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
 #. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
@@ -1053,18 +1440,19 @@ msgstr ""
 msgid "Draft"
 msgstr "Vázlat"
 
+msgid "Drag to orbit · Scroll to zoom"
+msgstr "Húzza a forgatáshoz · Görgessen a nagyításhoz"
+
 #: sahaab/www/index.html:51
 msgid "Drag to orbit · Scroll to zoom · Live parametric geometry"
 msgstr "Húzás a forgatáshoz · Görgetés a nagyításhoz · Élő parametrikus geometria"
 
+msgid "Drag-and-drop CAD files with automatic unit scaling (mm/cm/m/inch) and 2D-to-3D extrusion."
+msgstr "CAD-fájlok behúzása (drag-and-drop) automatikus mértékegység-skálázással (mm/cm/m/inch) és 2D–3D kihúzással."
+
 #: sahaab/www/index.html:69
-msgid ""
-"Drop .DXF, .OBJ, .STL, or .GLB directly into the browser for instant 3D editing and 2D-to-3D polyline extrusion. "
-"Connect Sahaab's CadQuery & FreeCAD worker for precision B-Rep .DWG, .STEP, .IGES, and .FCStd."
-msgstr ""
-"Húzzon .DXF, .OBJ, .STL vagy .GLB fájlt közvetlenül a böngészőbe az azonnali 3D szerkesztéshez és a 2D-ből 3D-be "
-"történő polivonal-kihúzáshoz. Csatlakoztassa a Sahaab CadQuery és FreeCAD feldolgozóját a precíziós B-Rep .DWG, "
-".STEP, .IGES és .FCStd fájlokhoz."
+msgid "Drop .DXF, .OBJ, .STL, or .GLB directly into the browser for instant 3D editing and 2D-to-3D polyline extrusion. Connect Sahaab's CadQuery & FreeCAD worker for precision B-Rep .DWG, .STEP, .IGES, and .FCStd."
+msgstr "Húzzon .DXF, .OBJ, .STL vagy .GLB fájlt közvetlenül a böngészőbe az azonnali 3D szerkesztéshez és a 2D-ből 3D-be történő polivonal-kihúzáshoz. Csatlakoztassa a Sahaab CadQuery és FreeCAD feldolgozóját a precíziós B-Rep .DWG, .STEP, .IGES és .FCStd fájlokhoz."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:418
 msgid "Drop AutoCAD .DXF / .DWG / .STEP / .OBJ / .STL / .GLB here"
@@ -1075,6 +1463,12 @@ msgstr "Húzza ide az AutoCAD .DXF / .DWG / .STEP / .OBJ / .STL / .GLB fájlt"
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:116
 msgid "Drywall / Partition"
 msgstr "Gipszkarton / Válaszfal"
+
+msgid "Dual Glass Guard"
+msgstr "Kettős üvegkorlát"
+
+msgid "Due"
+msgstr "Esedékes"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:915
 msgid "Duplicate"
@@ -1115,6 +1509,12 @@ msgstr "Létrehozott ERPNext rekordok"
 msgid "Edge Banding"
 msgstr "Élzárás"
 
+msgid "Eliminate costly measurement errors, forgotten waste factors, and quoting delays caused by jumping between desktop CAD, Excel cutlists, WhatsApp site photos, and separate accounting software."
+msgstr "Szüntesse meg a költséges mérési hibákat, az elfelejtett hulladékszázalékokat és az árajánlatadási késéseket, amelyeket az asztali CAD, az Excel-szabásjegyzékek, a WhatsApp helyszíni fotók és a különálló könyvelőprogramok közötti ugrálás okoz."
+
+msgid "Eliminate on-site surprises by logging exact structural openings before fabrication, running through mandatory installation QA checklists, and tracking snag punchlists to zero."
+msgstr "Küszöbölje ki a helyszíni meglepetéseket a pontos szerkezeti nyílások gyártás előtti rögzítésével, a kötelező telepítési minőségbiztosítási ellenőrzőlisták végigvitelével és a hibalisták nullára csökkentésével."
+
 #. Label of the enable_flow_ai (Check) field in DocType 'Sahaab Settings'
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:42
 msgid "Enable Sahaab Flow AI"
@@ -1125,13 +1525,18 @@ msgstr "Sahaab Flow AI engedélyezése"
 msgid "Enabled"
 msgstr "Engedélyezve"
 
+msgid "End-to-End Traceability"
+msgstr "Teljes körű nyomon követhetőség"
+
+msgid "Enforce director approval thresholds on bespoke discounts, custom quotes, and raw material purchase orders."
+msgstr "Érvényesítsen igazgatói jóváhagyási küszöbértékeket az egyedi kedvezményekre, egyedi árajánlatokra és alapanyag-beszerzési rendelésekre."
+
 #: sahaab/www/index.html:106
-msgid ""
-"Enforce mandatory QA checklists before client handover, log site snag punchlists with severity & photos, and export "
-"branded PDF handover certificates."
-msgstr ""
-"Tegye kötelezővé a minőség-ellenőrzési listákat az ügyfélnek történő átadás előtt, rögzítse a helyszíni hibalistákat "
-"súlyossággal és fotókkal, és exportáljon márkázott PDF átadási jegyzőkönyveket."
+msgid "Enforce mandatory QA checklists before client handover, log site snag punchlists with severity & photos, and export branded PDF handover certificates."
+msgstr "Tegye kötelezővé a minőség-ellenőrzési listákat az ügyfélnek történő átadás előtt, rögzítse a helyszíni hibalistákat súlyossággal és fotókkal, és exportáljon márkázott PDF átadási jegyzőkönyveket."
+
+msgid "Engineered for bespoke staircase builders, architectural millwork factories, and luxury interior studios"
+msgstr "Egyedi lépcsőgyártók, építészeti faipari üzemek és luxus belsőépítészeti stúdiók számára fejlesztve"
 
 #. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
 #. Revision'
@@ -1164,6 +1569,10 @@ msgstr "Becsült anyagköltség"
 msgid "Est. Project Value"
 msgstr "Becsült projektérték"
 
+#, python-format
+msgid "Estimate 18 m² of American Black Walnut (32 mm) with 45% client markup"
+msgstr "Készíts becslést 18 m² amerikai fekete dióra (32 mm) 45%-os ügyfélárréssel"
+
 #. Label of the estimated_material_cost (Currency) field in DocType 'Sahaab
 #. Design Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:115
@@ -1176,35 +1585,94 @@ msgstr "Becsült anyagköltség"
 msgid "Estimated Value"
 msgstr "Becsült érték"
 
+msgid "Estimates & Quotes"
+msgstr "Kalkulációk és árajánlatok"
+
+msgid "European White Oak"
+msgstr "Európai fehér tölgy"
+
+msgid "European White Oak (40mm)"
+msgstr "Európai fehér tölgy (40mm)"
+
+msgid "Every 3D part in Sahaab carries a Material Finish Profile with pricing rate, thickness, and waste factor. One click saves an immutable Design Revision, generates a Workshop Cutlist (mm dimensions, board m², glass m², steel m), builds a full ERP Bill of Materials, and prepares a branded Client Quotation."
+msgstr "A Sahaab minden 3D alkatrésze tartalmaz egy anyag- és felületkezelési profilt egységárral, vastagsággal és hulladékszázalékkal. Egyetlen kattintás elment egy módosíthatatlan tervezési revíziót, legenerál egy műhely-szabásjegyzéket (mm méretek, faanyag m², üveg m², acél m), összeállít egy teljes ERP-anyagjegyzéket, és elkészít egy arculatos ügyfél-árajánlatot."
+
+msgid "Every 3D part references a Material Finish Profile containing its thickness, pricing rate, and waste percentage. Clicking 'Generate BOM & Quote' saves an immutable Design Revision, generates a Workshop Cutlist Sheet (with exact mm cut sizes, board m², glass m², and steel meters), creates a linked ERP Bill of Materials, and builds a Draft Quotation ready to send to your client."
+msgstr "Minden 3D alkatrész egy anyag- és felületkezelési profilra hivatkozik, amely tartalmazza a vastagságát, egységárát és hulladékszázalékát. A 'BOM és árajánlat generálása' gombra kattintva létrejön egy módosíthatatlan tervezési revízió, egy műhely-szabásjegyzék (pontos mm vágási méretekkel, faanyag m², üveg m² és acél folyóméter adatokkal), egy összekapcsolt ERP-anyagjegyzék, valamint egy ügyfélnek azonnal küldhető árajánlat-tervezet."
+
+msgid "Every Surface"
+msgstr "Minden felület"
+
+msgid "Every discipline in your studio — connected in one place"
+msgstr "Stúdiója minden szakterülete — egyetlen helyen összekapcsolva"
+
+msgid "Every isolated Sahaab workspace ships pre-configured with 21 specialized studio DocTypes, Browser 3D CAD, 4 PDF templates, Flow AI, and 41 languages."
+msgstr "Minden elkülönített Sahaab munkaterület előre konfigurálva érkezik 21 speciális stúdió-dokumentumtípussal, böngészős 3D CAD-del, 4 PDF-sablonnal, Flow AI-val és 41 nyelvvel."
+
 #: sahaab/www/refund.html:15
 msgid "Every new Sahaab workspace includes a full 14-day free trial with no credit card required."
 msgstr "Minden új Sahaab munkaterület teljes körű, 14 napos ingyenes próbaidőszakot tartalmaz bankkártya nélkül."
 
 #: sahaab/www/pricing.html:17
-msgid ""
-"Every plan includes an isolated cloud database, browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, "
-"and a 14-day free trial."
-msgstr ""
-"Minden csomag tartalmaz elkülönített felhőalapú adatbázist, böngészős 3D CAD Stúdiót, AutoCAD .DXF importálást, 41 "
-"nyelvet RTL-támogatással és 14 napos ingyenes próbaidőszakot."
+msgid "Every plan includes an isolated cloud database, browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, and a 14-day free trial."
+msgstr "Minden csomag tartalmaz elkülönített felhőalapú adatbázist, böngészős 3D CAD Stúdiót, AutoCAD .DXF importálást, 41 nyelvet RTL-támogatással és 14 napos ingyenes próbaidőszakot."
+
+msgid "Every plan includes an isolated cloud database, browser 3D Stair Studio, AutoCAD .DXF import, 41 languages with RTL, and a 14-day free trial."
+msgstr "Minden csomag tartalmaz egy elkülönített felhőadatbázist, böngészős 3D Lépcsőstúdiót, AutoCAD .DXF importálást, 41 nyelvet RTL-támogatással és 14 napos ingyenes próbaidőszakot."
+
+msgid "Every plan includes an isolated database, Browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, and secure Paddle billing."
+msgstr "Minden csomag tartalmaz egy elkülönített adatbázist, böngészős 3D CAD Stúdiót, AutoCAD .DXF importálást, 41 nyelvet RTL-támogatással és biztonságos Paddle számlázást."
+
+msgid "Every revision, material slab, cutlist row, work order, and site QA check links back to the original Interior Design Project."
+msgstr "Minden revízió, anyagtábla, szabásjegyzék-sor, munkarendelés és helyszíni minőségbiztosítási ellenőrzés visszacsatolódik az eredeti belsőépítészeti projekthez."
+
+msgid "Every screen — from 3D Stair Studio and Workshop Cutlists to Client Proposals, Mobile App, Flow AI, and Accounting — switches cleanly across 41 languages including right-to-left Arabic and Persian."
+msgstr "Minden képernyő — a 3D Lépcsőstúdiótól és a műhely-szabásjegyzékektől kezdve az ügyfélajánlatokon, a mobilalkalmazáson és a Flow AI-n át a könyvelésig — zökkenőmentesen vált 41 nyelv között, beleértve a jobbról balra írt arab és perzsa nyelvet is."
 
 #: sahaab/www/index.html:133
-msgid ""
-"Every screen — from the Browser 3D CAD Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting —"
-" switches cleanly across 41 languages including right-to-left Arabic and Persian. Click any language below to preview"
-" right now."
-msgstr ""
-"Minden képernyő — a böngészős 3D CAD Stúdiótól és a műhelyi szabáslistáktól az ügyfélajánlatokon át a "
-"mobilalkalmazásig és a könyvelésig — zökkenőmentesen vált 41 nyelv között, beleértve a jobbról balra író arab és "
-"perzsa nyelvet is. Kattintson bármelyik nyelvre alább az azonnali előnézethez."
+msgid "Every screen — from the Browser 3D CAD Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting — switches cleanly across 41 languages including right-to-left Arabic and Persian. Click any language below to preview right now."
+msgstr "Minden képernyő — a böngészős 3D CAD Stúdiótól és a műhelyi szabáslistáktól az ügyfélajánlatokon át a mobilalkalmazásig és a könyvelésig — zökkenőmentesen vált 41 nyelv között, beleértve a jobbról balra író arab és perzsa nyelvet is. Kattintson bármelyik nyelvre alább az azonnali előnézethez."
+
+msgid "Every successful staircase or custom fit-out starts with verified floor-to-floor heights and ends with a clean client acceptance signature. Sahaab equips field surveyors and installers with structured checklists, snag punchlists, and a native iOS/Android companion app."
+msgstr "Minden sikeres lépcső vagy egyedi belsőépítészeti kivitelezés ellenőrzött szintmagasságokkal kezdődik, és tiszta ügyféli átvételi aláírással zárul. A Sahaab strukturált ellenőrzőlistákkal, hibalistákkal és natív iOS/Android kísérőalkalmazással támogatja a helyszíni felmérőket és szerelőket."
+
+msgid "Every tool call respects the signed-in user's exact studio roles and writes to a sanitized audit log."
+msgstr "Minden eszközhívás tiszteletben tartja a bejelentkezett felhasználó pontos stúdiószerepköreit, és anonimizált auditnaplóba kerül rögzítésre."
+
+msgid "Every tread, stringer, glass panel, shelf, and slat listed with exact L × W × T (mm) and edge-banding specs."
+msgstr "Minden lépcsőfok, oldaltartó, üvegpanel, polc és lamella pontos H × Sz × V (mm) méretekkel és élzárási specifikációkkal listázva."
+
+msgid "Everything included — know exactly what you get"
+msgstr "Mindent tartalmaz — pontosan tudja, mit kap"
+
+msgid "Everything you need to know before starting your trial"
+msgstr "Minden, amit a próbaidőszak megkezdése előtt tudnia érdemes"
+
+msgid "Executive Command"
+msgstr "Vezetői irányítás"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:361
 msgid "Explode"
 msgstr "Robbantás"
 
+msgid "Exploded assembly, 3D distance ruler & collision checker"
+msgstr "Robbantott nézet, 3D távolságmérő és ütközésvizsgáló"
+
 #: sahaab/www/index.html:30
 msgid "Explore 3D CAD Engine"
 msgstr "3D CAD-motor megismerése"
+
+msgid "Explore Workshop Tools →"
+msgstr "Műhelyeszközök megtekintése →"
+
+msgid "Explore the platform"
+msgstr "Fedezze fel a platformot"
+
+msgid "Expo iOS & Android App"
+msgstr "Expo iOS és Android alkalmazás"
+
+msgid "Expo iOS & Android Field App"
+msgstr "Expo iOS és Android helyszíni alkalmazás"
 
 #: sahaab/www/pricing.html:47
 msgid "Expo iOS & Android Field Mobile App"
@@ -1223,10 +1691,16 @@ msgstr "Gyártási DXF exportálása"
 msgid "Export Failed"
 msgstr "Exportálás sikertelen"
 
+msgid "Export assemblies cleanly to .DXF, .STL, .OBJ, and .GLB directly from the browser viewport."
+msgstr "Exportálja az összeállításokat tisztán .DXF, .STL, .OBJ és .GLB formátumba közvetlenül a böngésző nézetablakából."
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:629
 #, python-brace-format
 msgid "Exported 3D model as .{0}"
 msgstr "3D modell exportálva .{0} formátumban"
+
+msgid "Exports 3D viewport thumbnails, dimensions, material finishes, and client sign-off lines as clean PDFs."
+msgstr "Tiszta PDF-ként exportálja a 3D nézetablak előnézeteit, a méreteket, a felületkezeléseket és az ügyféli aláírási sorokat."
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
@@ -1234,6 +1708,9 @@ msgstr "3D modell exportálva .{0} formátumban"
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
 msgid "FCStd"
 msgstr "FCStd"
+
+msgid "Fabrication & Shop Floor"
+msgstr "Gyártás és üzemcsarnok"
 
 #. Option for the 'Result' (Select) field in DocType 'Site Installation
 #. Checklist Item'
@@ -1246,9 +1723,29 @@ msgstr "Sikertelen"
 msgid "Failed"
 msgstr "Sikertelen"
 
+msgid "Field & Installation Ops"
+msgstr "Helyszíni felmérés és szerelés"
+
 #: sahaab/www/index.html:120
 msgid "Field Mobile App for Installers"
 msgstr "Helyszíni mobilalkalmazás szerelőknek"
+
+msgid "Field Operations & Handover"
+msgstr "Helyszíni műveletek és átadás"
+
+msgid ""
+"Field Operations Snapshot (Next 14 Days)\n"
+"• Scheduled Installations: 2 (Palm Villa Floating Staircase — Dec 14; Noor Penthouse Wardrobe — Dec 18)\n"
+"• Open Site Snags: 1 Minor (Brass handrail end-cap polish — due Dec 13)\n"
+"• Handover Gate: 6/7 QA checks verified; ready for client sign-off once snag closes."
+msgstr ""
+"Helyszíni műveletek áttekintése (következő 14 nap)\n"
+"• Ütemezett telepítések: 2 (Palm Villa lebegő lépcső — dec. 14.; Noor Penthouse gardrób — dec. 18.)\n"
+"• Nyitott helyszíni hibák: 1 kisebb (Sárgaréz korlát-zárósapka polírozás — határidő: dec. 13.)\n"
+"• Átadási kapu: 6/7 minőségbiztosítási ellenőrzés jóváhagyva; a hiba lezárása után kész az ügyféli aláírásra."
+
+msgid "Field Operations Snapshot (Next 14 Days)\\n• Scheduled Installations: 2 (Palm Villa Floating Staircase — Dec 14; Noor Penthouse Wardrobe — Dec 18)\\n• Open Site Snags: 1 Minor (Brass handrail end-cap polish — due Dec 13)\\n• Handover Gate: 6/7 QA checks verified; ready for client sign-off once snag closes."
+msgstr "Helyszíni műveletek áttekintése (következő 14 nap)\\n• Ütemezett telepítések: 2 (Palm Villa lebegő lépcső — dec. 14.; Noor Penthouse gardrób — dec. 18.)\\n• Nyitott helyszíni hibák: 1 kisebb (Sárgaréz korlát-zárósapka polírozás — határidő: dec. 13.)\\n• Átadási kapu: 6/7 minőségbiztosítási ellenőrzés jóváhagyva; a hiba lezárása után kész az ügyféli aláírásra."
 
 #. Label of the file_size_bytes (Int) field in DocType 'Sahaab CAD Artifact'
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:51
@@ -1264,6 +1761,9 @@ msgstr "Fájl URL-címe"
 msgid "Filter parts or layers..."
 msgstr "Alkatrészek vagy rétegek szűrése..."
 
+msgid "Finance & Procurement"
+msgstr "Pénzügy és beszerzés"
+
 #. Label of the fingerprint (Data) field in DocType 'Sahaab Bank Statement
 #. Transaction'
 #: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:55
@@ -1275,6 +1775,9 @@ msgstr "Ujjlenyomat"
 msgid "Finished Floor Level (FFL) Confirmed"
 msgstr "Kész padlószint (FFL) megerősítve"
 
+msgid "Finishing"
+msgstr "Felületkezelés"
+
 #. Label of the floor_to_floor_mm (Float) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:92
 msgid "Floor-to-Floor Height (mm)"
@@ -1284,6 +1787,12 @@ msgstr "Szintmagasság (mm)"
 msgid "Floor-to-floor heights, openings, DXF site plans & FFL verification"
 msgstr "Szintmagasságok, nyílások, DXF helyszínrajzok és FFL-ellenőrzés"
 
+msgid "Follow one bespoke commission from laser survey to final payment"
+msgstr "Kövessen végig egy egyedi megbízást a lézeres felméréstől a végszámla kiegyenlítéséig"
+
+msgid "For bespoke staircase builders, joinery factories & fit-out firms."
+msgstr "Egyedi lépcsőgyártóknak, asztalosüzemeknek és belsőépítészeti kivitelezőknek."
+
 #: sahaab/www/pricing.html:40
 msgid "For bespoke staircase makers, joinery factories & fit-out firms."
 msgstr "Egyedi lépcsőgyártóknak, asztalosüzemeknek és belsőépítészeti kivitelezőknek."
@@ -1291,6 +1800,15 @@ msgstr "Egyedi lépcsőgyártóknak, asztalosüzemeknek és belsőépítészeti 
 #: sahaab/www/pricing.html:23
 msgid "For boutique interior studios & independent furniture designers."
 msgstr "Butik belsőépítészeti stúdióknak és független bútortervezőknek."
+
+msgid "For boutique interior studios & independent furniture makers."
+msgstr "Butik belsőépítészeti stúdióknak és független bútorkészítőknek."
+
+msgid "For boutique interior studios & independent staircase designers."
+msgstr "Butik belsőépítészeti stúdióknak és független lépcsőtervezőknek."
+
+msgid "For multi-showroom architectural groups & large factories."
+msgstr "Több bemutatóteremmel rendelkező építészeti cégcsoportoknak és nagyüzemeknek."
 
 #: sahaab/www/pricing.html:56
 msgid "For multi-showroom architectural groups & large manufacturing plants."
@@ -1321,6 +1839,12 @@ msgstr "{0} lejárt vevői számla található."
 msgid "Found {0} upcoming site installation(s) in the next 14 days."
 msgstr "{0} közelgő helyszíni szerelés található a következő 14 napban."
 
+msgid "Fragmented files, manual re-typing & margin leaks"
+msgstr "Széttöredezett fájlok, kézi újragépelés és árrésveszteség"
+
+msgid "Frappe Support"
+msgstr "Platformtámogatás"
+
 #: sahaab/www/index.html:62
 msgid "FreeCAD & AutoCAD Power — Directly Inside Your ERP Browser"
 msgstr "FreeCAD és AutoCAD teljesítmény — közvetlenül az ERP böngészőjében"
@@ -1329,6 +1853,18 @@ msgstr "FreeCAD és AutoCAD teljesítmény — közvetlenül az ERP böngészőj
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
 msgid "FreeCAD 1.1"
 msgstr "FreeCAD 1.1"
+
+msgid "Frequently Asked Questions"
+msgstr "Gyakran ismételt kérdések"
+
+msgid "From custom walnut tables to full-height fluted wardrobes"
+msgstr "Az egyedi diófa asztaloktól a mennyezetig érő bordázott gardróbokig"
+
+msgid "From first sketch to"
+msgstr "Az első vázlattól a"
+
+msgid "From sculptural walnut & glass staircases to bespoke furniture, 5-axis CNC joinery, and laser-verified site handovers, Sahaab unifies design geometry and workshop profitability."
+msgstr "A szoborszerű diófa és üveg lépcsőktől az egyedi bútorokon és 5 tengelyes CNC-asztalosmunkán át a lézerrel ellenőrzött helyszíni átadásokig a Sahaab egyesíti a tervezési geometriát és a műhelyi jövedelmezőséget."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:353
 msgid "Front"
@@ -1339,6 +1875,9 @@ msgstr "Elölnézet"
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
 msgid "Full Interior Fit-Out"
 msgstr "Teljes körű belsőépítészeti kivitelezés"
+
+msgid "Full multilingual mobile access (41 languages + Arabic RTL) for supervisors on residential and hotel sites."
+msgstr "Teljes többnyelvű mobil-hozzáférés (41 nyelv + arab RTL) a lakóépületi és szállodai projektek művezetői számára."
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
@@ -1370,18 +1909,15 @@ msgid "Generate Parametric STEP/FCStd"
 msgstr "Parametrikus STEP/FCStd létrehozása"
 
 #: sahaab/www/index.html:74
-msgid ""
-"Generate Straight, L-Shape, U-Shape, and Spiral staircases with live Blondel's Law (2R+G) engineering checks, plus "
-"custom dining tables, wardrobes, cabinetry, and acoustic wall slats."
-msgstr ""
-"Generáljon egyenes, L-alakú, U-alakú és csigalépcsőket élő Blondel-szabály (2R+G) szerinti mérnöki ellenőrzéssel, "
-"valamint egyedi étkezőasztalokat, gardróbszekrényeket, beépített bútorokat és akusztikus falpaneleket."
+msgid "Generate Straight, L-Shape, U-Shape, and Spiral staircases with live Blondel's Law (2R+G) engineering checks, plus custom dining tables, wardrobes, cabinetry, and acoustic wall slats."
+msgstr "Generáljon egyenes, L-alakú, U-alakú és csigalépcsőket élő Blondel-szabály (2R+G) szerinti mérnöki ellenőrzéssel, valamint egyedi étkezőasztalokat, gardróbszekrényeket, beépített bútorokat és akusztikus falpaneleket."
+
+msgid "Generate a branded Design Proposal PDF with 3D render plus a waste-adjusted Client Quotation routed cleanly through studio approval rules."
+msgstr "Generáljon arculatos tervezési ajánlat PDF-et 3D látványtervvel, valamint hulladékszázalékkal korrigált ügyfél-árajánlatot a stúdió jóváhagyási szabályain keresztül."
 
 #: sahaab/public/js/sahaab-forms.js:29
 msgid "Generate an ERPNext BOM (with material waste factors) and Draft Quotation directly from this 3D CAD revision?"
-msgstr ""
-"Létrehoz egy ERPNext BOM-ot (anyagveszteségi tényezőkkel) és árajánlat-tervezetet közvetlenül ebből a 3D CAD-"
-"revízióból?"
+msgstr "Létrehoz egy ERPNext BOM-ot (anyagveszteségi tényezőkkel) és árajánlat-tervezetet közvetlenül ebből a 3D CAD-revízióból?"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:1115
 msgid "Generated BOM & Quotation!"
@@ -1410,13 +1946,18 @@ msgstr "Üvegfelület"
 msgid "Glass Area (m2)"
 msgstr "Üvegfelület (m2)"
 
+msgid "Glass Balustrade"
+msgstr "Üvegkorlát"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Glass Panel"
 msgstr "Üvegpanel"
 
-#: sahaab/templates/includes/marketing_footer.html:21 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:21
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Global & Support"
 msgstr "Globális funkciók és támogatás"
@@ -1438,6 +1979,12 @@ msgstr "A(z) {0} mm-es belépőmélység kívül esik a biztonságos járási ta
 #: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:49
 msgid "Grand Total"
 msgstr "Mindösszesen"
+
+msgid "Guided CSV Data Importer + 1-click Sample Villa Mode"
+msgstr "Irányított CSV-adatimportáló + 1 kattintásos Mintavilla mód"
+
+msgid "Guided CSV Data Onboarding"
+msgstr "Irányított CSV-adatbetöltés"
 
 #: sahaab/sahaab/page/import_data/import_data.js:13
 msgid "Guided CSV Importer for Materials, Clients & CAD Assets"
@@ -1469,6 +2016,9 @@ msgstr "Vasalat és szerelvény"
 msgid "Hardware & Fittings"
 msgstr "Vasalatok és szerelvények"
 
+msgid "Heavy desktop CAD licenses disconnected from live timber & glass prices"
+msgstr "Drága asztali CAD-licencek az élő fa- és üvegáraktól elszigetelve"
+
 #. Label of the bbox_height_mm (Float) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:86
@@ -1489,9 +2039,24 @@ msgstr "Lakástulajdonosok, építészirodák, fejlesztők és kereskedelmi kivi
 msgid "Hospitality & Retail"
 msgstr "Vendéglátás és kiskereskedelem"
 
+msgid "Hours spent copying stair treads and cabinet panels into Excel cutlists"
+msgstr "Órákig tartó lépcsőfok- és szekrényelem-átmásolás Excel-szabásjegyzékekbe"
+
 #: sahaab/www/contact.html:24
 msgid "How can we help your studio?"
 msgstr "Miben segíthetünk stúdiójának?"
+
+msgid "How does Sahaab turn a 3D model into a workshop cutlist, BOM, and quotation?"
+msgstr "Hogyan alakítja át a Sahaab a 3D modellt műhely-szabásjegyzékké, BOM-má és árajánlattá?"
+
+msgid "How does Sahaab turn a 3D staircase or furniture model into a BOM and client quotation?"
+msgstr "Hogyan alakítja át a Sahaab a 3D lépcső- vagy bútormodellt BOM-má és ügyfél-árajánlattá?"
+
+msgid "How fast can our team evaluate Sahaab with realistic projects?"
+msgstr "Milyen gyorsan tudja csapatunk kipróbálni a Sahaabot valósághű projektekkel?"
+
+msgid "How it works"
+msgstr "Hogyan működik"
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
@@ -1512,12 +2077,11 @@ msgid "If you did not request this, you can safely ignore this email."
 msgstr "Ha nem Ön kérte ezt, nyugodtan hagyja figyelmen kívül ezt az e-mailt."
 
 #: sahaab/www/refund.html:16
-msgid ""
-"If you subscribe to a paid plan and request a refund within 14 days of your initial paid charge, contact "
-"billing@sahaab.app for a full refund."
-msgstr ""
-"Ha fizetős csomagra fizet elő, és az első díjterheléstől számított 14 napon belül visszatérítést kér, a teljes összeg"
-" visszatérítéséhez vegye fel a kapcsolatot a billing@sahaab.app címen."
+msgid "If you subscribe to a paid plan and request a refund within 14 days of your initial paid charge, contact billing@sahaab.app for a full refund."
+msgstr "Ha fizetős csomagra fizet elő, és az első díjterheléstől számított 14 napon belül visszatérítést kér, a teljes összeg visszatérítéséhez vegye fel a kapcsolatot a billing@sahaab.app címen."
+
+msgid "Immutable 3D Design Revisions & CAD Asset Library"
+msgstr "Módosíthatatlan 3D tervezési revíziók és CAD-elemtár"
 
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:71
 msgid "Import"
@@ -1532,12 +2096,8 @@ msgid "Import AutoCAD / 3D CAD Model"
 msgstr "AutoCAD / 3D CAD-modell importálása"
 
 #: sahaab/sahaab/page/overview/overview.js:34
-msgid ""
-"Import AutoCAD 3D models, build parametric staircases and custom furniture in your browser, and turn every revision "
-"into an ERPNext BOM, quotation, work order, and site handover."
-msgstr ""
-"Importáljon AutoCAD 3D modelleket, tervezzen parametrikus lépcsőket és egyedi bútorokat a böngészőjében, és alakítson"
-" minden revíziót ERPNext BOM-má, árajánlattá, munkalappá és helyszíni átadássá."
+msgid "Import AutoCAD 3D models, build parametric staircases and custom furniture in your browser, and turn every revision into an ERPNext BOM, quotation, work order, and site handover."
+msgstr "Importáljon AutoCAD 3D modelleket, tervezzen parametrikus lépcsőket és egyedi bútorokat a böngészőjében, és alakítson minden revíziót ERPNext BOM-má, árajánlattá, munkalappá és helyszíni átadássá."
 
 #. Option for the 'Job Type' (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:33
@@ -1565,13 +2125,22 @@ msgstr "Importálás állapota"
 msgid "Import Studio Bank Statement (CSV)"
 msgstr "Stúdió bankszámlakivonat importálása (CSV)"
 
+msgid "Import Studio Data"
+msgstr "Stúdióadatok importálása"
+
 #: sahaab/sahaab/page/import_data/import_data.js:4
 msgid "Import Studio Data (CSV)"
 msgstr "Stúdióadatok importálása (CSV)"
 
+msgid "Import bank CSVs with SHA-256 duplicate protection and match client wires or supplier payments in seconds."
+msgstr "Importáljon banki CSV-ket SHA-256 duplikációvédelemmel, és párosítsa az ügyfél-átutalásokat vagy beszállítói kifizetéseket másodpercek alatt."
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:713
 msgid "Import error"
 msgstr "Importálási hiba"
+
+msgid "Import the architect's .DXF floorplan, model parametric stairs or bespoke furniture right in the browser, swap walnut/oak/glass swatches live, and lock immutable client-approved revisions."
+msgstr "Importálja az építész .DXF alaprajzát, modellezzen parametrikus lépcsőket vagy egyedi bútorokat közvetlenül a böngészőben, cserélje a dió/tölgy/üveg anyagmintákat élőben, és zárolja a módosíthatatlan, ügyfél által jóváhagyott revíziókat."
 
 #. Option for the 'Import Status' (Select) field in DocType 'Sahaab Bank
 #. Statement'
@@ -1619,6 +2188,9 @@ msgstr "Tervezés alatt"
 msgid "In Fabrication"
 msgstr "Gyártás alatt"
 
+msgid "In Production"
+msgstr "Gyártásban"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:53
@@ -1656,19 +2228,31 @@ msgstr "Szerelés címe"
 msgid "Installed"
 msgstr "Telepítve"
 
+msgid "Instant .DXF, .OBJ, .STL & .GLB browser import/export"
+msgstr "Azonnali .DXF, .OBJ, .STL és .GLB böngészős import/export"
+
+msgid "Instant Estimate"
+msgstr "Azonnali kalkuláció"
+
+msgid "Instant browser import & 2D-to-3D polyline extrusion for .DXF, .OBJ, .STL, and .GLB"
+msgstr "Azonnali böngészős importálás és 2D–3D vonallánc-kihúzás .DXF, .OBJ, .STL és .GLB fájlokhoz"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:672
-msgid ""
-"Instant browser import: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Precision "
-"B-Rep server import: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (via Sahaab CadQuery/FreeCAD "
-"engine)."
-msgstr ""
-"Azonnali böngészős importálás: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / "
-".GLTF</b>.<br>Precíziós B-Rep szerveroldali importálás: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b>"
-" (a Sahaab CadQuery/FreeCAD motoron keresztül)."
+msgid "Instant browser import: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Precision B-Rep server import: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (via Sahaab CadQuery/FreeCAD engine)."
+msgstr "Azonnali böngészős importálás: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Precíziós B-Rep szerveroldali importálás: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (a Sahaab CadQuery/FreeCAD motoron keresztül)."
+
+msgid "Instant comfort & structural checks on riser height, going depth, pitch angle, and 2R + G bounds."
+msgstr "Azonnali kényelmi és szerkezeti ellenőrzés a fellépés magasságára, a belépés mélységére, az emelkedési szögre és a 2R + G határértékekre."
+
+msgid "Instant plan activation with automatic VAT/sales tax invoicing via Paddle."
+msgstr "Azonnali csomagaktiválás automatikus VAT/áfa számlázással a Paddle rendszerén keresztül."
 
 #: sahaab/www/index.html:41
 msgid "Interactive 3D CAD Viewport"
 msgstr "Interaktív 3D CAD nézetablak"
+
+msgid "Interactive 3D Presets"
+msgstr "Interaktív 3D előbeállítások"
 
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
@@ -1676,6 +2260,9 @@ msgstr "Interaktív 3D CAD nézetablak"
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:24
 msgid "Interior Client Profile"
 msgstr "Belsőépítészeti ügyfélprofil"
+
+msgid "Interior Client Profiles & architectural firm CRM"
+msgstr "Belsőépítészeti ügyfélprofilok és építészirodai CRM"
 
 #. Option for the 'Client Type' (Select) field in DocType 'Interior Client
 #. Profile'
@@ -1694,15 +2281,26 @@ msgstr "Belsőépítészeti iroda"
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:143
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:34
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:35
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:40 sahaab/sahaab/page/cad_studio/cad_studio.js:300
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:40
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:300
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:13
 msgid "Interior Design Project"
 msgstr "Belsőépítészeti projekt"
 
 #. Label of a shortcut in the Sahaab Studio Workspace
-#: sahaab/sahaab/page/overview/overview.js:20 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:36
+#: sahaab/sahaab/page/overview/overview.js:20
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:36
 msgid "Interior Design Projects"
 msgstr "Belsőépítészeti projektek"
+
+msgid "Interior Designer & 3D CAD"
+msgstr "Belsőépítész és 3D CAD"
+
+msgid "Interior architect and site supervisor inspecting a newly installed oak and glass feature staircase with a laser distance meter and tablet"
+msgstr "Belsőépítész és művezető egy újonnan telepített tölgyfa és üveg látványlépcsőt ellenőriz lézeres távolságmérővel és tablettel"
+
+msgid "Invoices & Financials"
+msgstr "Számlák és pénzügyek"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:351
 msgid "Iso"
@@ -1717,14 +2315,29 @@ msgstr "Hiba leírása"
 msgid "Item & Architectural Specification"
 msgstr "Tétel és építészeti specifikáció"
 
+msgid "Iterate with clients in real-time 3D and quote before leaving the room"
+msgstr "Tervezzen együtt ügyfeleivel valós idejű 3D-ben, és adjon árajánlatot még a helyszín elhagyása előtt"
+
 #. Label of the job_type (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:31
 msgid "Job Type"
 msgstr "Feladat típusa"
 
+msgid "Jobs in Production"
+msgstr "Gyártásban lévő munkák"
+
+msgid "Joinery & tread milling"
+msgstr "Asztalosmunka és lépcsőfok-marás"
+
 #: sahaab/sahaab/page/overview/overview.js:50
 msgid "Jump straight into 3D CAD design, workshop takeoffs, or site execution"
 msgstr "Lépjen közvetlenül a 3D CAD-tervezéshez, a műhelyi anyagkimutatásokhoz vagy a helyszíni kivitelezéshez"
+
+msgid "Keep milestone deposits, supplier bills, and bank statements in sync"
+msgstr "Tartsa szinkronban a mérföldkő-előlegeket, a beszállítói számlákat és a bankkivonatokat"
+
+msgid "Key Studio Metrics"
+msgstr "Főbb stúdiómutatók"
 
 #. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
 #. Profile'
@@ -1742,20 +2355,41 @@ msgstr "Konyha és szekrénybútorok"
 msgid "L × W × T (mm)"
 msgstr "H × Sz × V (mm)"
 
-#: sahaab/public/js/sahaab-desk.js:43 sahaab/sahaab/page/overview/overview.js:10
-#: sahaab/templates/includes/marketing_nav.html:15 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Lacquered Carcass"
+msgstr "Lakkozott korpusz"
+
+#: sahaab/public/js/sahaab-desk.js:43
+#: sahaab/sahaab/page/overview/overview.js:10
+#: sahaab/templates/includes/marketing_nav.html:15 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Language"
 msgstr "Nyelv"
+
+msgid "Laser Site Survey"
+msgstr "Lézeres helyszíni felmérés"
+
+msgid "Laser Site Survey Capture"
+msgstr "Lézeres helyszíni felmérés rögzítése"
 
 #: sahaab/www/index.html:95
 msgid "Laser Site Surveys & Room Capture"
 msgstr "Lézeres helyszíni felmérések és helyiségrögzítés"
 
+msgid "Laser Site Surveys capturing floor-to-floor height, slab thickness, and stairwell opening in mm"
+msgstr "Lézeres helyszíni felmérések a szintmagasság, a födémvastagság és a lépcsőházi nyílás mm-pontos rögzítéséhez"
+
+msgid "Laser Site Surveys with mm structural tolerances"
+msgstr "Lézeres helyszíni felmérések mm-es szerkezeti tűréshatárokkal"
+
 #: sahaab/sahaab/page/overview/overview.js:36
 msgid "Launch 3D CAD Studio"
 msgstr "3D CAD Stúdió indítása"
+
+msgid "Launch 3D CAD Studio →"
+msgstr "3D CAD Stúdió indítása →"
 
 #: sahaab/www/setup.html:81 sahaab/www/setup.html:122
 msgid "Launch Sahaab Studio →"
@@ -1766,12 +2400,14 @@ msgid "Launch Your Sahaab Studio Workspace"
 msgstr "Indítsa el Sahaab Studio munkaterületét"
 
 #: sahaab/www/index.html:153
-msgid ""
-"Launch an isolated Sahaab Studio workspace with preloaded sample villa staircase & furniture projects in under 60 "
-"seconds."
-msgstr ""
-"Indítson el egy elkülönített Sahaab Studio munkaterületet előre betöltött villa lépcső- és bútorminta-projektekkel "
-"kevesebb mint 60 másodperc alatt."
+msgid "Launch an isolated Sahaab Studio workspace with preloaded sample villa staircase & furniture projects in under 60 seconds."
+msgstr "Indítson el egy elkülönített Sahaab Studio munkaterületet előre betöltött villa lépcső- és bútorminta-projektekkel kevesebb mint 60 másodperc alatt."
+
+msgid "Launch an isolated Sahaab workspace with preloaded sample villa staircase & bespoke furniture projects in under 60 seconds — no credit card required."
+msgstr "Indítson el egy elkülönített Sahaab munkaterületet előre betöltött mintavilla-lépcső és egyedi bútor projektekkel 60 másodperc alatt — bankkártya megadása nélkül."
+
+msgid "Layouts mirror cleanly right-to-left for Arabic and Persian. Each designer, workshop engineer, or installer picks their own language independently."
+msgstr "Az elrendezések tisztán jobbról balra tükröződnek arab és perzsa nyelven. Minden tervező, műhelymérnök vagy szerelő önállóan választhatja ki a saját nyelvét."
 
 #. Label of the lead_designer (Link) field in DocType 'Interior Design Project'
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:72
@@ -1783,8 +2419,10 @@ msgstr "Vezető tervező"
 msgid "Lead Installer"
 msgstr "Vezető szerelő"
 
-#: sahaab/templates/includes/marketing_footer.html:27 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:27
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Legal"
 msgstr "Jogi"
@@ -1811,31 +2449,46 @@ msgstr "Kapcsolódó ERP-rekordok"
 msgid "Linked ERPNext Item"
 msgstr "Kapcsolódó ERPNext cikk"
 
+msgid "Live"
+msgstr "Élő"
+
+msgid "Live 3D"
+msgstr "Élő 3D"
+
+msgid "Live Blondel Staircase Validation"
+msgstr "Élő Blondel lépcsőellenőrzés"
+
+msgid "Live Blondel engineering checks & waste-adjusted material costing in real time"
+msgstr "Élő Blondel mérnöki ellenőrzések és valós idejű, hulladékhányaddal korrigált anyagköltség-számítás"
+
+msgid "Live Blondel's Law (2R + G) riser, going, pitch, and clear-width engineering validation"
+msgstr "Élő Blondel-szabály (2R + G) alapú fellépés-, belépő-, dőlésszög- és szabad szélesség mérnöki ellenőrzés"
+
 #: sahaab/www/index.html:34
 msgid "Live Cutlist → BOM → Quotation"
 msgstr "Élő szabáslista → BOM → árajánlat"
 
+msgid "Live Studio Operations Overview"
+msgstr "Élő stúdióműveleti áttekintés"
+
 #: sahaab/sahaab/page/overview/overview.js:46
 msgid "Live design, fabrication, and installation records across your studio"
 msgstr "Élő tervezési, gyártási és szerelési rekordok a teljes stúdióban"
+
+msgid "Live parametric geometry · Auto cutlist & BOM"
+msgstr "Élő parametrikus geometria · Automatikus szabásjegyzék és BOM"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:305
 msgid "Load a multi-layer AutoCAD .DXF sample immediately"
 msgstr "Többrétegű AutoCAD .DXF minta azonnali betöltése"
 
 #: sahaab/sahaab/page/overview/overview.js:124
-msgid ""
-"Load a removable sample studio portfolio (floating oak staircase, walnut table, kitchen millwork, 3D revisions, and "
-"site survey) in one click."
-msgstr ""
-"Töltsön be egy eltávolítható minta stúdióportfóliót (lebegő tölgyfa lépcső, diófa asztal, konyhai asztalosmunka, 3D "
-"revíziók és helyszíni felmérés) egyetlen kattintással."
+msgid "Load a removable sample studio portfolio (floating oak staircase, walnut table, kitchen millwork, 3D revisions, and site survey) in one click."
+msgstr "Töltsön be egy eltávolítható minta stúdióportfóliót (lebegő tölgyfa lépcső, diófa asztal, konyhai asztalosmunka, 3D revíziók és helyszíni felmérés) egyetlen kattintással."
 
 #: sahaab/www/setup.html:78
 msgid "Load removable sample Villa Staircase, Walnut Table & Site Survey data so I can test the 3D CAD Studio right away"
-msgstr ""
-"Eltávolítható minta Villa lépcső, Diófa asztal és Helyszíni felmérés adatok betöltése, hogy azonnal kipróbálhassam a "
-"3D CAD Stúdiót"
+msgstr "Eltávolítható minta Villa lépcső, Diófa asztal és Helyszíni felmérés adatok betöltése, hogy azonnal kipróbálhassam a 3D CAD Stúdiót"
 
 #: sahaab/sahaab/page/overview/overview.js:127
 msgid "Load sample studio data"
@@ -1851,29 +2504,40 @@ msgstr "Betöltve: {0}"
 msgid "Loaded {0} material & finish profiles (timber, tempered glass, architectural metal, stone)."
 msgstr "{0} anyag- és felületkezelési profil betöltve (faanyag, edzett üveg, építészeti fém, kő)."
 
+msgid "Loading Secure Checkout..."
+msgstr "Biztonságos fizetés betöltése..."
+
 #: sahaab/sahaab/page/overview/overview.js:47
 msgid "Loading studio KPIs…"
 msgstr "Stúdió KPI-k betöltése…"
 
+msgid "Loading studio projects…"
+msgstr "Stúdióprojektek betöltése…"
+
 #: sahaab/sahaab/page/overview/overview.js:132
 msgid "Loading…"
 msgstr "Betöltés…"
+
+msgid "Localized specifically for interior design, staircases, timber treads, stringers, balustrades, Blondel math, CNC cutlists, BOMs, and site snags."
+msgstr "Kifejezetten belsőépítészethez, lépcsőkhöz, fa lépcsőfokokhoz, tartópofákhoz, korlátokhoz, Blondel-számításokhoz, CNC szabásjegyzékekhez, BOM-okhoz és helyszíni hibajegyekhez lokalizálva."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:914
 msgid "Lock"
 msgstr "Zárolás"
 
 #: sahaab/www/index.html:79
-msgid ""
-"Lock any 3D Design Revision to calculate timber board m², tempered glass m², steel linear meters, edge banding, and "
-"waste — then generate a full ERP BOM and branded client quotation in one click."
-msgstr ""
-"Zároljon bármely 3D tervezési revíziót a fa lapanyag m², edzett üveg m², acél folyóméter, élzárás és hulladék "
-"kiszámításához — majd hozzon létre teljes ERP BOM-ot és márkázott ügyfél-árajánlatot egyetlen kattintással."
+msgid "Lock any 3D Design Revision to calculate timber board m², tempered glass m², steel linear meters, edge banding, and waste — then generate a full ERP BOM and branded client quotation in one click."
+msgstr "Zároljon bármely 3D tervezési revíziót a fa lapanyag m², edzett üveg m², acél folyóméter, élzárás és hulladék kiszámításához — majd hozzon létre teljes ERP BOM-ot és márkázott ügyfél-árajánlatot egyetlen kattintással."
+
+msgid "Log client profile, architectural firm, preferred style, budget tier, and verified laser floor-to-floor & opening measurements in mm."
+msgstr "Rögzítse az ügyfélprofilt, az építészirodát, a preferált stílust, a költségkeretet, valamint az ellenőrzött lézeres szintmagasság- és nyílásméreteket mm-ben."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:441
 msgid "L×W×T (mm)"
 msgstr "H×Sz×V (mm)"
+
+msgid "Main Factory"
+msgstr "Főüzem"
 
 #. Option for the 'Severity' (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:48
@@ -1881,12 +2545,17 @@ msgid "Major"
 msgstr "Major"
 
 #: sahaab/www/index.html:116
-msgid ""
-"Manage milestone deposits, multi-currency client invoices, supplier bills, and CSV bank statement reconciliation "
-"inside one clean ledger."
-msgstr ""
-"Kezelje a mérföldkő-előlegeket, a többdevizás ügyfélszámlákat, a szállítói számlákat és a CSV bankszámlakivonat-"
-"egyeztetést egyetlen átlátható főkönyvben."
+msgid "Manage milestone deposits, multi-currency client invoices, supplier bills, and CSV bank statement reconciliation inside one clean ledger."
+msgstr "Kezelje a mérföldkő-előlegeket, a többdevizás ügyfélszámlákat, a szállítói számlákat és a CSV bankszámlakivonat-egyeztetést egyetlen átlátható főkönyvben."
+
+msgid "Mandatory QA Handover Gate"
+msgstr "Kötelező QA átadási kapu"
+
+msgid "Mandatory QA installation checklists enforced before marking a project Handed Over"
+msgstr "Kötelező helyszíni QA ellenőrzőlisták a projekt Átadott állapotba helyezése előtt"
+
+msgid "Mark Reconciled (Optional PE)..."
+msgstr "Megjelölés egyeztetettként (opcionális PE)..."
 
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:53
 msgid "Match"
@@ -1912,6 +2581,16 @@ msgstr "Párosított fizetési tétel"
 msgid "Material"
 msgstr "Anyag"
 
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:875
+msgid "Material & Finish Swatch"
+msgstr "Anyag- és felületkezelési minta"
+
+#. Label of the material_code (Data) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:33
+msgid "Material Code"
+msgstr "Anyagkód"
+
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
 #: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:121
@@ -1923,15 +2602,11 @@ msgstr "Anyag- és felületkezelési profil"
 msgid "Material Finish Profiles"
 msgstr "Anyag- és felületkezelési profilok"
 
-#: sahaab/sahaab/page/cad_studio/cad_studio.js:875
-msgid "Material & Finish Swatch"
-msgstr "Anyag- és felületkezelési minta"
+msgid "Material Finish Profiles with PBR swatches & waste %"
+msgstr "Anyag- és felületprofilok PBR mintákkal és hulladék-%-kal"
 
-#. Label of the material_code (Data) field in DocType 'Material & Finish
-#. Profile'
-#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:33
-msgid "Material Code"
-msgstr "Anyagkód"
+msgid "Material Inventory Allocation"
+msgstr "Anyagkészlet-allokáció"
 
 #. Label of the material_name (Data) field in DocType 'Material & Finish
 #. Profile'
@@ -1944,11 +2619,20 @@ msgstr "Anyag neve"
 msgid "Material Profile"
 msgstr "Anyagprofil"
 
+msgid "Material Stock"
+msgstr "Anyagkészlet"
+
 #. Label of the sec_metrics (Section Break) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:92
 msgid "Material Takeoff Summary"
 msgstr "Anyagkimutatás összegzése"
+
+msgid "Materials & Inventory"
+msgstr "Anyagok és készlet"
+
+msgid "Matte Black Steel"
+msgstr "Matt fekete acél"
 
 #. Option for the 'Status' (Select) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:66
@@ -1965,6 +2649,12 @@ msgstr "Üzenetek száma"
 msgid "Metalness (0-1)"
 msgstr "Fémesség (0-1)"
 
+msgid "Migrate your existing Material Finish Profiles, Studio Clients, and CAD Assets with built-in templates."
+msgstr "Migrálja meglévő anyag- és felületprofiljait, stúdióügyfeleit és CAD objektumait a beépített sablonokkal."
+
+msgid "Milestone Billing & Receivables"
+msgstr "Mérföldkő-számlázás és kintlévőségek"
+
 #: sahaab/www/setup.html:53
 msgid "Millimeters (mm) — Architectural Standard"
 msgstr "Milliméter (mm) — Építészeti szabvány"
@@ -1980,6 +2670,15 @@ msgstr "Minimális összeg"
 msgid "Minor"
 msgstr "Minor"
 
+msgid "Mobile Navigation"
+msgstr "Mobil navigáció"
+
+msgid "Model parametrically in WebGL or import .DXF/.DWG/.STEP files, validate Blondel geometry, inspect collisions, and lock an immutable Design Revision."
+msgstr "Modellezzen parametrikusan WebGL-ben vagy importáljon .DXF/.DWG/.STEP fájlokat, ellenőrizze a Blondel-geometriát, vizsgálja meg az ütközéseket, és zároljon egy megváltoztathatatlan tervrevíziót."
+
+msgid "Model staircases in 3D CAD and verify Blondel comfort live"
+msgstr "Modellezzen lépcsőket 3D CAD-ben, és ellenőrizze élőben a Blondel-kényelmet"
+
 #: sahaab/www/pricing.html:38
 msgid "Most Popular"
 msgstr "Legnépszerűbb"
@@ -1992,17 +2691,28 @@ msgstr "Áthelyezés"
 msgid "Move (G)"
 msgstr "Mozgatás (G)"
 
+msgid "Move/Rotate/Scale gizmos, mm snap grid & Ortho/Persp views"
+msgstr "Mozgatás/Forgatás/Méretezés gizmók, mm-es raszterháló és ortografikus/perspektív nézetek"
+
 #: sahaab/www/pricing.html:61
 msgid "Multi-Showroom Accounting & Bank Reconciliation"
 msgstr "Több bemutatótermes könyvelés és banki egyeztetés"
 
+msgid "Multi-Warehouse Stock"
+msgstr "Többraktáras készlet"
+
+msgid "Multi-currency pricing (USD, EUR, GBP, AED, SAR) with customizable studio markup"
+msgstr "Többdevizás árazás (USD, EUR, GBP, AED, SAR) testreszabható stúdió-árréssel"
+
+msgid "Multi-warehouse timber, glass & hardware inventory"
+msgstr "Többraktáras faanyag-, üveg- és vasalatkészlet"
+
 #: sahaab/www/index.html:121
-msgid ""
-"Native Expo iOS & Android app for site supervisors and surveyors with room measurements, checklists, snags, "
-"approvals, and 41 languages with full RTL."
-msgstr ""
-"Natív Expo iOS és Android alkalmazás helyszíni vezetőknek és felmérőknek helyiségmérésekkel, ellenőrzőlistákkal, "
-"hibalistákkal, jóváhagyásokkal és 41 nyelvvel, teljes RTL-támogatással."
+msgid "Native Expo iOS & Android app for site supervisors and surveyors with room measurements, checklists, snags, approvals, and 41 languages with full RTL."
+msgstr "Natív Expo iOS és Android alkalmazás helyszíni vezetőknek és felmérőknek helyiségmérésekkel, ellenőrzőlistákkal, hibalistákkal, jóváhagyásokkal és 41 nyelvvel, teljes RTL-támogatással."
+
+msgid "Native Expo iOS & Android field companion app"
+msgstr "Natív Expo iOS és Android helyszíni kísérőalkalmazás"
 
 #. Option for the 'Category' (Select) field in DocType 'Material & Finish
 #. Profile'
@@ -2012,9 +2722,7 @@ msgstr "Természetes kő"
 
 #: sahaab/www/contact.html:17
 msgid "Need custom parametric furniture generators, CNC post-processors, or multi-showroom onboarding? Send us a message."
-msgstr ""
-"Egyedi parametrikus bútorgenerátorokra, CNC posztprocesszorokra vagy több bemutatóterem bevezetésére van szüksége? "
-"Küldjön nekünk üzenetet."
+msgstr "Egyedi parametrikus bútorgenerátorokra, CNC posztprocesszorokra vagy több bemutatóterem bevezetésére van szüksége? Küldjön nekünk üzenetet."
 
 #: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:47
 msgid "Net Total"
@@ -2032,9 +2740,15 @@ msgstr "Új belsőépítészeti projekt címe"
 msgid "New Interior Project on Save..."
 msgstr "Új belsőépítészeti projekt mentéskor..."
 
+msgid "New Project"
+msgstr "Új projekt"
+
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:56
 msgid "No bank transactions imported yet."
 msgstr "Még nincsenek importált banki tranzakciók."
+
+msgid "No matching design projects yet."
+msgstr "Még nincsenek egyező tervezési projektek."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:858
 msgid "No part selected."
@@ -2043,6 +2757,9 @@ msgstr "Nincs kiválasztott alkatrész."
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:476
 msgid "No saved CAD assets yet."
 msgstr "Még nincsenek mentett CAD-eszközök."
+
+msgid "No visibility into real project profit after timber waste and site snags"
+msgstr "Nincs rálátás a valós projektnyereségre a faanyag-hulladék és a helyszíni hibák után"
 
 #. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
 #. Profile'
@@ -2073,6 +2790,9 @@ msgstr "Jegyzetek"
 msgid "OBJ"
 msgstr "OBJ"
 
+msgid "Oak"
+msgstr "Tölgy"
+
 #: sahaab/sahaab/page/overview/overview.js:25
 msgid "Oak, walnut, steel, glass & stone rates, waste % and 3D PBR swatches"
 msgstr "Tölgy, dió, acél, üveg és kő árak, veszteségi % és 3D PBR-minták"
@@ -2081,18 +2801,20 @@ msgstr "Tölgy, dió, acél, üveg és kő árak, veszteségi % és 3D PBR-mint�
 msgid "Off"
 msgstr "Ki"
 
+msgid "Oil & matte resin coat"
+msgstr "Olajozott és matt gyantabevonat"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:53
 msgid "On Hold"
 msgstr "Függőben"
 
+msgid "One unified 3D CAD + Workshop + Site ERP"
+msgstr "Egyetlen egységes 3D CAD + Műhely + Helyszíni ERP"
+
 #: sahaab/www/index.html:90
-msgid ""
-"One unified operating system connecting your architects, 3D CAD engineers, CNC joinery workshop, procurement team, "
-"site installers, and finance."
-msgstr ""
-"Egyetlen egységes operációs rendszer, amely összeköti építészeit, 3D CAD-mérnökeit, CNC asztalosműhelyét, beszerzési "
-"csapatát, helyszíni szerelőit és pénzügyeit."
+msgid "One unified operating system connecting your architects, 3D CAD engineers, CNC joinery workshop, procurement team, site installers, and finance."
+msgstr "Egyetlen egységes operációs rendszer, amely összeköti építészeit, 3D CAD-mérnökeit, CNC asztalosműhelyét, beszerzési csapatát, helyszíni szerelőit és pénzügyeit."
 
 #: sahaab/api/demo_data.py:33
 msgid "Only System Managers or Studio Managers can load sample studio data."
@@ -2108,13 +2830,17 @@ msgid "Opacity (0-1)"
 msgstr "Átlátszatlanság (0-1)"
 
 #. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56 sahaab/sahaab/page/cad_studio/cad_studio.js:487
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:487
 msgid "Open"
 msgstr "Nyitott"
 
 #: sahaab/sahaab/page/overview/overview.js:9
 msgid "Open 3D CAD Studio"
 msgstr "3D CAD Stúdió megnyitása"
+
+msgid "Open Estimates"
+msgstr "Nyitott árajánlatok"
 
 #: sahaab/www/index.html:52
 msgid "Open Full CAD Studio →"
@@ -2132,6 +2858,9 @@ msgstr "Revízió megnyitása 3D CAD-ben"
 msgid "Open Site Snags"
 msgstr "Nyitott helyszíni hibák"
 
+msgid "Open Studio →"
+msgstr "Stúdió megnyitása →"
+
 #: sahaab/sahaab/page/overview/overview.js:103
 msgid "Open in 3D CAD"
 msgstr "Megnyitás 3D CAD-ben"
@@ -2139,6 +2868,12 @@ msgstr "Megnyitás 3D CAD-ben"
 #: sahaab/public/js/sahaab-forms.js:6
 msgid "Open in 3D CAD Studio"
 msgstr "Megnyitás 3D CAD Stúdióban"
+
+msgid "Open in Stair Studio"
+msgstr "Megnyitás a Stair Studio-ban"
+
+msgid "Open navigation"
+msgstr "Navigáció megnyitása"
 
 #. Label of the opening_width_mm (Float) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:104
@@ -2172,28 +2907,48 @@ msgstr "Kimeneti összegzés JSON"
 msgid "Overall Envelope"
 msgstr "Teljes befoglaló méret"
 
+msgid "Overview"
+msgstr "Áttekintés"
+
+msgid "PBR Finish Swatches"
+msgstr "PBR felületminták"
+
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Paddle Billing Merchant-of-Record subscriptions & VAT"
+msgstr "Paddle Billing Merchant-of-Record előfizetések és VAT"
+
+msgid "Paddle Client Token Not Configured Yet"
+msgstr "A Paddle ügyféltoken még nincs konfigurálva"
+
+msgid "Paddle Merchant-of-Record Checkout"
+msgstr "Paddle Merchant-of-Record fizetés"
+
+msgid "Paddle catalog prices are active"
+msgstr "A Paddle katalógusárak aktívak"
+
 #: sahaab/www/terms.html:21
-msgid ""
-"Paid subscriptions renew monthly or annually and may be cancelled anytime from Subscription & Billing before the next"
-" billing cycle."
-msgstr ""
-"A fizetős előfizetések havonta vagy évente megújulnak, és a következő számlázási ciklus előtt bármikor lemondhatók az"
-" Előfizetés és számlázás menüpontban."
+msgid "Paid subscriptions renew monthly or annually and may be cancelled anytime from Subscription & Billing before the next billing cycle."
+msgstr "A fizetős előfizetések havonta vagy évente megújulnak, és a következő számlázási ciklus előtt bármikor lemondhatók az Előfizetés és számlázás menüpontban."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:370
 msgid "Parametric"
 msgstr "Parametrikus"
+
+msgid "Parametric Dining/Conference Tables, Modular Wardrobes, and Acoustic Timber Wall Slats"
+msgstr "Parametrikus étkező-/tárgyalóasztalok, moduláris gardróbok és akusztikus fa falpanelek"
 
 #. Label of the parametric_spec_json (Code) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:145
 msgid "Parametric Spec JSON"
 msgstr "Parametrikus specifikáció JSON"
+
+msgid "Parametric Stair Studio"
+msgstr "Parametrikus Stair Studio"
 
 #: sahaab/www/index.html:73
 msgid "Parametric Staircases & Furniture"
@@ -2212,7 +2967,8 @@ msgid "Part Inspector"
 msgstr "Alkatrészvizsgáló"
 
 #. Label of the part_name (Data) field in DocType 'Cutlist Line Item'
-#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:24 sahaab/sahaab/page/cad_studio/cad_studio.js:867
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:24
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:867
 #: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:26
 msgid "Part Name"
 msgstr "Alkatrész neve"
@@ -2227,10 +2983,19 @@ msgstr "Alkatrészek"
 msgid "Pass"
 msgstr "Sikeres"
 
+msgid "Pass mandatory installation QA checklists, resolve snags, issue a signed Handover Certificate PDF, collect final invoices, and reconcile bank CSVs."
+msgstr "Teljesítse a kötelező szerelési QA ellenőrzőlistákat, hárítsa el a hibákat, állítson ki aláírt átadás-átvételi jegyzőkönyv PDF-et, szedje be a végszámlákat és egyeztesse a banki CSV-ket."
+
+msgid "Pay"
+msgstr "Fizetés"
+
 #. Label of the sec_io (Section Break) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:75
 msgid "Payload & Logs"
 msgstr "Adatcsomag és naplók"
+
+msgid "Payment confirmed! Activating your upgraded workspace..."
+msgstr "Fizetés megerősítve! A bővített munkaterület aktiválása..."
 
 #. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
@@ -2251,7 +3016,8 @@ msgstr "Időszak vége"
 msgid "Period Start"
 msgstr "Időszak kezdete"
 
-#: sahaab/sahaab/page/cad_studio/cad_studio.js:355 sahaab/sahaab/page/cad_studio/cad_studio.js:539
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:355
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:539
 msgid "Persp"
 msgstr "Persp."
 
@@ -2274,6 +3040,9 @@ msgstr "Terv"
 msgid "Plan limit reached for {0} ({1}/{2}). Upgrade your Sahaab plan in Subscription & Billing."
 msgstr "Elérte a csomagkorlátot ennél: {0} ({1}/{2}). Bővítse Sahaab csomagját az Előfizetés és számlázás menüpontban."
 
+msgid "Platform"
+msgstr "Platform"
+
 #: sahaab/flow/agents.py:27
 msgid "Please enter a question for Sahaab Flow."
 msgstr "Kérjük, írjon be egy kérdést a Sahaab Flow számára."
@@ -2288,19 +3057,20 @@ msgstr "Pozíció (X / Y / Z mm)"
 msgid "Posted"
 msgstr "Könyvelve"
 
+msgid "Powered by DeepSeek and 20 read-only, permission-aware studio tools — ask Sahaab Flow AI about Blondel staircase compliance, timber takeoffs, open site snags, or overdue invoices in any of 41 languages."
+msgstr "A DeepSeek és 20 csak olvasható, jogosultságfüggő stúdióeszköz hajtja — kérdezze a Sahaab Flow AI-t a Blondel lépcsőmegfelelőségről, faanyag-kiírásokról, nyitott helyszíni hibákról vagy lejárt számlákról a 41 nyelv bármelyikén."
+
 #. Label of the cad_engine_url (Data) field in DocType 'Sahaab Settings'
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:31
 msgid "Precision CAD Engine URL (CadQuery/FreeCAD)"
 msgstr "Precíziós CAD-motor URL (CadQuery/FreeCAD)"
 
+msgid "Precision CadQuery & FreeCAD worker for B-Rep .DWG, .STEP, .IGES, and .FCStd solids"
+msgstr "Precíziós CadQuery és FreeCAD feldolgozó B-Rep .DWG, .STEP, .IGES és .FCStd szilárdtestekhez"
+
 #: sahaab/api/cad_studio.py:458
-msgid ""
-"Precision STEP/IGES/DWG conversion requires configuring 'CAD Engine URL' in Sahaab Settings (CadQuery/FreeCAD "
-"service). AutoCAD .DXF, .OBJ, .STL, and .GLB files import instantly in your browser without a backend service."
-msgstr ""
-"A precíziós STEP/IGES/DWG konverzióhoz be kell állítani a „CAD-motor URL” értékét a Sahaab beállításaiban "
-"(CadQuery/FreeCAD szolgáltatás). Az AutoCAD .DXF, .OBJ, .STL és .GLB fájlok azonnal importálhatók a böngészőben "
-"háttérszolgáltatás nélkül."
+msgid "Precision STEP/IGES/DWG conversion requires configuring 'CAD Engine URL' in Sahaab Settings (CadQuery/FreeCAD service). AutoCAD .DXF, .OBJ, .STL, and .GLB files import instantly in your browser without a backend service."
+msgstr "A precíziós STEP/IGES/DWG konverzióhoz be kell állítani a „CAD-motor URL” értékét a Sahaab beállításaiban (CadQuery/FreeCAD szolgáltatás). Az AutoCAD .DXF, .OBJ, .STL és .GLB fájlok azonnal importálhatók a böngészőben háttérszolgáltatás nélkül."
 
 #. Label of the preferred_units (Select) field in DocType 'Interior Client
 #. Profile'
@@ -2316,11 +3086,23 @@ msgstr "Preferált munkaterület URL"
 msgid "Prepared For"
 msgstr "Készült"
 
-#: sahaab/templates/includes/marketing_footer.html:17 sahaab/templates/includes/marketing_nav.html:11
-#: sahaab/www/checkout.html:11 sahaab/www/checkout.html:26 sahaab/www/contact.html:11 sahaab/www/contact.html:33
-#: sahaab/www/index.html:12 sahaab/www/index.html:162 sahaab/www/pricing.html:11 sahaab/www/pricing.html:71
-#: sahaab/www/privacy.html:11 sahaab/www/privacy.html:21 sahaab/www/refund.html:11 sahaab/www/refund.html:18
-#: sahaab/www/start-trial.html:11 sahaab/www/start-trial.html:49 sahaab/www/terms.html:11 sahaab/www/terms.html:23
+#, python-brace-format
+msgid "Preset: {0}"
+msgstr "Előbeállítás: {0}"
+
+msgid "Prevents premature handover until every balustrade torque, level check, and finish inspection passes."
+msgstr "Megakadályozza az idő előtti átadást, amíg minden korlátnyomaték-, vízszint- és felületi ellenőrzés sikeresen le nem zárul."
+
+#: sahaab/templates/includes/marketing_footer.html:17
+#: sahaab/templates/includes/marketing_nav.html:11 sahaab/www/checkout.html:11
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:11
+#: sahaab/www/contact.html:33 sahaab/www/index.html:12
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:11
+#: sahaab/www/pricing.html:71 sahaab/www/privacy.html:11
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:11
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:11
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:11
+#: sahaab/www/terms.html:23
 msgid "Pricing"
 msgstr "Árazás"
 
@@ -2333,6 +3115,9 @@ msgstr "Árazási mértékegység"
 msgid "Pricing — Sahaab 3D CAD & Interior Studio ERP"
 msgstr "Árazás — Sahaab 3D CAD és belsőépítészeti stúdió ERP"
 
+msgid "Pricing — Sahaab 3D Stair Studio & ERP"
+msgstr "Árak — Sahaab 3D Stair Studio & ERP"
+
 #. Label of the lead_designer_contact (Data) field in DocType 'Interior Client
 #. Profile'
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:57
@@ -2343,9 +3128,18 @@ msgstr "Elsődleges Kapcsolattartó"
 msgid "Primary Currency"
 msgstr "Elsődleges pénznem"
 
-#: sahaab/templates/includes/marketing_footer.html:29 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:14 sahaab/www/privacy.html:21
-#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Primary Navigation"
+msgstr "Fő navigáció"
+
+msgid "Printable Sahaab Workshop Cutlist PDF formatted cleanly for shop-floor supervisors"
+msgstr "Nyomtatható Sahaab műhelyi szabásjegyzék PDF, áttekinthetően formázva a művezetők számára"
+
+#: sahaab/templates/includes/marketing_footer.html:29
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:14 sahaab/www/privacy.html:21
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49
+#: sahaab/www/terms.html:23
 msgid "Privacy Policy"
 msgstr "Adatvédelmi irányelvek"
 
@@ -2364,8 +3158,10 @@ msgstr "Magán lakástulajdonos"
 msgid "Processing"
 msgstr "Feldolgozás"
 
-#: sahaab/templates/includes/marketing_footer.html:14 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:14
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Product"
 msgstr "Termék"
@@ -2378,19 +3174,40 @@ msgstr "Projekt"
 msgid "Project Accounting & Bank Reconciliation"
 msgstr "Projektkönyvelés és banki egyeztetés"
 
+msgid "Project Name"
+msgstr "Projekt neve"
+
+msgid "Projects & Orders"
+msgstr "Projektek és megrendelések"
+
+msgid "Projects, Site Ops & Mobile"
+msgstr "Projektek, helyszíni műveletek és mobil"
+
 #: sahaab/www/start-trial.html:43
 msgid "Provision My 3D CAD Studio →"
 msgstr "3D CAD Stúdióm létrehozása →"
 
+msgid "Provisioning failed"
+msgstr "A kiépítés sikertelen"
+
 #: sahaab/www/start-trial.html:69
 msgid "Provisioning your isolated Sahaab Studio workspace..."
 msgstr "Elkülönített Sahaab Studio munkaterületének létrehozása..."
+
+msgid "Provisioning your isolated database, ERP & 3D CAD Studio at"
+msgstr "Az izolált adatbázis, ERP és 3D CAD Studio kiépítése folyamatban:"
 
 #. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
 #. Rule'
 #: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28
 msgid "Purchase Order"
 msgstr "Beszerzési megrendelés"
+
+msgid "Purchasing & CNC Fabrication"
+msgstr "Beszerzés és CNC gyártás"
+
+msgid "QA Handover Gate"
+msgstr "QA átadási kapu"
 
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:28
 msgid "QA Inspection Checkpoint"
@@ -2408,26 +3225,27 @@ msgid "Qty"
 msgstr "Menny."
 
 #: sahaab/www/index.html:111
-msgid ""
-"Query projects, Blondel staircase geometry, cutlists, low-stock timber, open snags, and overdue client invoices "
-"across 20 audited read-only studio tools."
-msgstr ""
-"Kérdezzen le projekteket, Blondel lépcsőgeometriát, szabáslistákat, alacsony készletű faanyagot, nyitott hibákat és "
-"lejárt ügyfélszámlákat 20 auditált, csak olvasható stúdióeszközön keresztül."
+msgid "Query projects, Blondel staircase geometry, cutlists, low-stock timber, open snags, and overdue client invoices across 20 audited read-only studio tools."
+msgstr "Kérdezzen le projekteket, Blondel lépcsőgeometriát, szabáslistákat, alacsony készletű faanyagot, nyitott hibákat és lejárt ügyfélszámlákat 20 auditált, csak olvasható stúdióeszközön keresztül."
 
 #. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:42
 msgid "Queued"
 msgstr "Várakozik"
 
+msgid "Quick Inspect"
+msgstr "Gyors ellenőrzés"
+
 #. Label of the quotation (Link) field in DocType 'Cutlist Takeoff Sheet'
 #. Label of the quotation (Link) field in DocType 'Interior Design Project'
 #. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
 #. Rule'
 #. Label of a Link in the Sahaab Studio Workspace
-#: sahaab/public/js/sahaab-forms.js:41 sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:67
+#: sahaab/public/js/sahaab-forms.js:41
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:67
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:101
-#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28 sahaab/sahaab/page/cad_studio/cad_studio.js:1130
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1130
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:21
 msgid "Quotation"
 msgstr "Árajánlat"
@@ -2440,21 +3258,48 @@ msgstr "Árajánlati árrés %"
 msgid "Quote, Fabricate & Install in One Click."
 msgstr "Árajánlat, gyártás és szerelés egyetlen kattintással."
 
+msgid "RTL & Per-User"
+msgstr "RTL és felhasználónkénti"
+
+msgid "Raise supplier Purchase Orders for shortages, track warehouse stock, and release CNC joinery & metalwork Work Orders to the factory floor."
+msgstr "Hozzon létre beszállítói megrendeléseket a hiányokra, kövesse nyomon a raktárkészletet, és adjon ki CNC asztalos- és fémmegmunkálási gyártási megrendeléseket a gyártósorra."
+
 #. Label of the unit_rate (Currency) field in DocType 'Cutlist Line Item'
 #: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:88
 #: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:30
 msgid "Rate"
 msgstr "Ár"
 
+msgid "Ready"
+msgstr "Kész"
+
+msgid "Ready for next cutlist"
+msgstr "Készen áll a következő szabásjegyzékre"
+
 #: sahaab/www/index.html:151
 msgid "Ready to Unify 3D CAD and Your Studio ERP?"
 msgstr "Készen áll a 3D CAD és a stúdió ERP egyesítésére?"
+
+msgid "Ready to unify 3D CAD and your interior studio ERP?"
+msgstr "Készen áll a 3D CAD és a belsőépítészeti stúdió ERP egyesítésére?"
 
 #. Option for the 'Client Type' (Select) field in DocType 'Interior Client
 #. Profile'
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
 msgid "Real Estate Developer"
 msgstr "Ingatlanfejlesztő"
+
+msgid "Real-time warehouse stock tracking across oak slabs, veneer boards, glass & brass hardware"
+msgstr "Valós idejű raktárkészlet-követés tölgypallókhoz, furnérlapokhoz, üveghez és sárgaréz vasalatokhoz"
+
+msgid "Receive approved 3D revisions as structured Workshop Cutlists and ERP Bills of Materials, track solid timber & glass availability, and manage fabrication Work Orders from cutting to lacquering."
+msgstr "Fogadja a jóváhagyott 3D revíziókat strukturált műhelyi szabásjegyzékként és ERP BOM-ként, kövesse a tömörfa- és üvegkészletet, és kezelje a gyártási megrendeléseket a szabástól a lakkozásig."
+
+msgid "Reconcile"
+msgstr "Egyeztetés"
+
+msgid "Reconcile Payment Entry"
+msgstr "Fizetési tétel egyeztetése"
 
 #. Option for the 'Import Status' (Select) field in DocType 'Sahaab Bank
 #. Statement'
@@ -2464,6 +3309,9 @@ msgstr "Ingatlanfejlesztő"
 #: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:62
 msgid "Reconciled"
 msgstr "Egyeztetett"
+
+msgid "Record floor-to-floor heights, opening spans, wall materials, and site notes tied directly to each project."
+msgstr "Rögzítse a szintmagasságokat, a nyílásméreteket, a falanyagokat és a helyszíni megjegyzéseket közvetlenül az egyes projektekhez kötve."
 
 #: sahaab/sahaab/doctype/site_installation/site_installation.py:17
 msgid "Record the client representative sign-off name before marking Handed Over."
@@ -2491,9 +3339,12 @@ msgstr "Hivatkozás név"
 msgid "Reference Number"
 msgstr "Referencia szám"
 
-#: sahaab/templates/includes/marketing_footer.html:30 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:14
-#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+#: sahaab/templates/includes/marketing_footer.html:30
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:14
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49
+#: sahaab/www/terms.html:23
 msgid "Refund Policy"
 msgstr "Visszatérítési szabályzat"
 
@@ -2511,6 +3362,9 @@ msgstr "Vasbeton"
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
 msgid "Rejected"
 msgstr "Elutasított"
+
+msgid "Release millimeter-accurate cutlists straight to the woodshop"
+msgstr "Adjon ki milliméterpontos szabásjegyzékeket közvetlenül az asztalosműhelybe"
 
 #. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
 #: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
@@ -2532,6 +3386,9 @@ msgstr "Mintaadatok eltávolítása"
 #: sahaab/api/demo_data.py:245
 msgid "Removed all Sahaab sample studio records."
 msgstr "Az összes Sahaab stúdió mintarekord eltávolítva."
+
+msgid "Replace six disconnected tools with one architectural Studio OS"
+msgstr "Váltson ki hat széttagolt eszközt egyetlen építészeti Studio OS rendszerrel"
 
 #. Label of the reported_on (Date) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:72
@@ -2577,11 +3434,12 @@ msgstr "Eredmény"
 msgid "Reusable AutoCAD profiles, steel brackets, treads & furniture assemblies"
 msgstr "Újrahasználható AutoCAD-profilok, acél konzolok, lépcsőfokok és bútor-összeállítások"
 
+msgid "Reusable CAD Model Asset library storing dimensions, triangles, and source formats"
+msgstr "Újrafelhasználható CAD-modell könyvtár a méretek, háromszögek és forrásformátumok tárolásával"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:394
 msgid "Reusable studio AutoCAD & 3D assets. Drag any .DXF, .OBJ, .STL, .GLB, .STEP, or .DWG onto the canvas."
-msgstr ""
-"Újrahasználható stúdió AutoCAD és 3D eszközök. Húzzon bármilyen .DXF, .OBJ, .STL, .GLB, .STEP vagy .DWG fájlt a "
-"vászonra."
+msgstr "Újrahasználható stúdió AutoCAD és 3D eszközök. Húzzon bármilyen .DXF, .OBJ, .STL, .GLB, .STEP vagy .DWG fájlt a vászonra."
 
 #. Option for the 'Match Status' (Select) field in DocType 'Sahaab Bank
 #. Statement Transaction'
@@ -2604,6 +3462,9 @@ msgstr "Revízió címkéje"
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:42
 msgid "Revision Number"
 msgstr "Revíziószám"
+
+msgid "Revision confusion between architects, CNC operators, and site fitters"
+msgstr "Verziózavar az építészek, CNC-kezelők és helyszíni szerelők között"
 
 #: sahaab/flow/tools.py:62
 msgid "Revision not found"
@@ -2678,6 +3539,9 @@ msgstr "Ellenőrzött importálás futtatása"
 msgid "Run Your Interior Studio & Workshop in Your Team's Native Language"
 msgstr "Irányítsa belsőépítészeti stúdióját és műhelyét csapata anyanyelvén"
 
+msgid "Run your studio and workshop in your team's native language"
+msgstr "Működtesse stúdióját és műhelyét csapata anyanyelvén"
+
 #: sahaab/sahaab/page/overview/overview.js:99
 msgid "SAMPLE STUDIO DATA ACTIVE"
 msgstr "STÚDIÓ MINTAADATOK AKTÍVAK"
@@ -2705,17 +3569,25 @@ msgstr "STEP"
 msgid "STL"
 msgstr "STL"
 
+msgid "Sahaab"
+msgstr "Sahaab"
+
 #: sahaab/www/terms.html:15
-msgid ""
-"Sahaab (sahaab.app) is operated by Bekheet LLC. By provisioning or accessing a Sahaab Studio workspace, you agree to "
-"these Terms of Service."
-msgstr ""
-"A Sahaab (sahaab.app) üzemeltetője a Bekheet LLC. A Sahaab Studio munkaterület létrehozásával vagy elérésével Ön "
-"elfogadja jelen Szolgáltatási feltételeket."
+msgid "Sahaab (sahaab.app) is operated by Bekheet LLC. By provisioning or accessing a Sahaab Studio workspace, you agree to these Terms of Service."
+msgstr "A Sahaab (sahaab.app) üzemeltetője a Bekheet LLC. A Sahaab Studio munkaterület létrehozásával vagy elérésével Ön elfogadja jelen Szolgáltatási feltételeket."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:407
 msgid "Sahaab 3D CAD · Ready"
 msgstr "Sahaab 3D CAD · Kész"
+
+msgid "Sahaab AI is not configured for this workspace yet."
+msgstr "A Sahaab AI még nincs konfigurálva ehhez a munkaterülethez."
+
+msgid "Sahaab AI is not enabled for this workspace."
+msgstr "A Sahaab AI nincs engedélyezve ehhez a munkaterülethez."
+
+msgid "Sahaab AI model is disabled."
+msgstr "A Sahaab AI modell le van tiltva."
 
 #. Name of a DocType
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:76
@@ -2771,13 +3643,20 @@ msgstr "Sahaab tervezési revízió"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:67
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:81
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:153
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:133 sahaab/sahaab/doctype/site_survey/site_survey.json:167
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:133
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:167
 msgid "Sahaab Fabrication Engineer"
 msgstr "Sahaab gyártástechnológus"
 
 #: sahaab/www/pricing.html:60
 msgid "Sahaab Flow AI Copilot (20 Audited Studio Tools)"
 msgstr "Sahaab Flow AI Copilot (20 auditált stúdióeszköz)"
+
+msgid "Sahaab Flow AI Copilot (DeepSeek + 20 Audited Tools)"
+msgstr "Sahaab Flow AI Copilot (DeepSeek + 20 auditált eszköz)"
+
+msgid "Sahaab Flow AI · Press Ctrl+I Anywhere"
+msgstr "Sahaab Flow AI · Nyomja meg a Ctrl+I billentyűt bárhol"
 
 #. Name of a DocType
 #: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:50
@@ -2815,7 +3694,8 @@ msgstr "Sahaab Flow eszközaudit"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:60
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:74
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:146
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:126 sahaab/sahaab/doctype/site_survey/site_survey.json:160
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:126
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:160
 msgid "Sahaab Interior Designer"
 msgstr "Sahaab belsőépítész"
 
@@ -2841,9 +3721,13 @@ msgstr "Sahaab beállítások"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:74
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:88
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:160
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:140 sahaab/sahaab/doctype/site_survey/site_survey.json:174
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:140
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:174
 msgid "Sahaab Site Installer"
 msgstr "Sahaab helyszíni szerelő"
+
+msgid "Sahaab Stair Studio"
+msgstr "Sahaab Stair Studio"
 
 #. Name of a Workspace
 #: sahaab/config/desktop.py:9 sahaab/sahaab/page/overview/overview.js:4
@@ -2872,26 +3756,40 @@ msgstr "Sahaab Studio pénztár"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:53
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:67
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:139
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:119 sahaab/sahaab/doctype/site_survey/site_survey.json:153
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:119
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:153
 msgid "Sahaab Studio Manager"
 msgstr "Sahaab stúdióvezető"
+
+msgid "Sahaab Studio OS for"
+msgstr "Sahaab Studio OS a következőknek:"
+
+msgid "Sahaab Studio Overview"
+msgstr "Sahaab Studio áttekintés"
+
+msgid "Sahaab Studio Roles"
+msgstr "Sahaab Studio szerepkörök"
 
 #: sahaab/www/setup.html:6 sahaab/www/setup.py:17
 msgid "Sahaab Studio Setup"
 msgstr "Sahaab Studio beállítás"
 
 #: sahaab/www/terms.html:19
-msgid ""
-"Sahaab provides parametric geometry helpers and Blondel staircase calculations as design aids. Final structural "
-"engineering approval and local building code sign-off remain the responsibility of a licensed engineer."
-msgstr ""
-"A Sahaab parametrikus geometriai segédeszközöket és Blondel-féle lépcsőszámításokat biztosít tervezési segédletként. "
-"A végső tartószerkezeti mérnöki jóváhagyás és a helyi építési szabályzatnak való megfelelés igazolása továbbra is "
-"jogosult mérnök felelőssége."
+msgid "Sahaab provides parametric geometry helpers and Blondel staircase calculations as design aids. Final structural engineering approval and local building code sign-off remain the responsibility of a licensed engineer."
+msgstr "A Sahaab parametrikus geometriai segédeszközöket és Blondel-féle lépcsőszámításokat biztosít tervezési segédletként. A végső tartószerkezeti mérnöki jóváhagyás és a helyi építési szabályzatnak való megfelelés igazolása továbbra is jogosult mérnök felelőssége."
+
+msgid "Sahaab tailors permissions, workspaces, approvals, and mobile views to each person in your architectural studio and fabrication plant."
+msgstr "A Sahaab testre szabja a jogosultságokat, munkaterületeket, jóváhagyásokat és mobilnézeteket az építészeti stúdió és a gyártóüzem minden munkatársához."
 
 #: sahaab/www/index.html:6
 msgid "Sahaab — Browser 3D CAD & ERP for Interior Designers, Staircases & Custom Furniture"
 msgstr "Sahaab — Böngészős 3D CAD és ERP belsőépítészeknek, lépcsőkhöz és egyedi bútorokhoz"
+
+msgid "Sahaab — Browser 3D CAD & Interior Studio ERP"
+msgstr "Sahaab — Böngészős 3D CAD és belsőépítészeti stúdió ERP"
+
+msgid "Sahaab — From First Sketch to Finished Staircase | 3D CAD Studio & Interior ERP"
+msgstr "Sahaab — Az első vázlattól a kész lépcsőig | 3D CAD Studio és belsőépítészeti ERP"
 
 #. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
 #. Rule'
@@ -2930,12 +3828,8 @@ msgid "Sample interior studio data is already active."
 msgstr "A belsőépítészeti stúdió mintaadatai már aktívak."
 
 #: sahaab/sahaab/page/overview/overview.js:100
-msgid ""
-"Sample luxury villa staircase, walnut conference table, wardrobe project, site survey, and installation checklist are"
-" loaded."
-msgstr ""
-"A minta luxusvilla-lépcső, diófa tárgyalóasztal, gardróbprojekt, helyszíni felmérés és szerelési ellenőrzőlista "
-"betöltve."
+msgid "Sample luxury villa staircase, walnut conference table, wardrobe project, site survey, and installation checklist are loaded."
+msgstr "A minta luxusvilla-lépcső, diófa tárgyalóasztal, gardróbprojekt, helyszíni felmérés és szerelési ellenőrzőlista betöltve."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:397
 msgid "Save Active Scene to Asset Library"
@@ -2994,7 +3888,8 @@ msgstr "Méretarány (X / Y / Z)"
 
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #. Option for the 'Status' (Select) field in DocType 'Site Survey'
-#: sahaab/sahaab/doctype/site_installation/site_installation.json:53 sahaab/sahaab/doctype/site_survey/site_survey.json:66
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:53
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:66
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:18
 msgid "Scheduled"
 msgstr "Ütemezett"
@@ -3012,10 +3907,19 @@ msgstr "Ütemezett szerelések"
 msgid "Search 41 languages..."
 msgstr "Keresés 41 nyelv között..."
 
+msgid "Search projects, quotes, clients..."
+msgstr "Projektek, árajánlatok, ügyfelek keresése..."
+
+msgid "Search..."
+msgstr "Keresés..."
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Seating / Furniture"
 msgstr "Ülőbútorok / Bútorok"
+
+msgid "Secure Checkout — Sahaab Studio"
+msgstr "Biztonságos fizetés — Sahaab Studio"
 
 #: sahaab/www/checkout.html:18
 msgid "Secure subscription billing powered by Paddle / Stripe. Taxes & VAT invoices are generated automatically."
@@ -3024,6 +3928,12 @@ msgstr "Biztonságos előfizetéses számlázás a Paddle / Stripe segítségév
 #: sahaab/www/privacy.html:18
 msgid "Security & Contact"
 msgstr "Biztonság és kapcsolat"
+
+msgid "See Field Workflows →"
+msgstr "Helyszíni munkafolyamatok megtekintése →"
+
+msgid "See every project's design status, shop load, and margin in one glance"
+msgstr "Tekintse át egyetlen pillantással minden projekt tervezési állapotát, műhelyterhelését és árrését"
 
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:52
 msgid "Select Invoice..."
@@ -3038,6 +3948,9 @@ msgstr "{0} kiválasztása"
 msgid "Selected Plan"
 msgstr "Kiválasztott csomag"
 
+msgid "Self-Service Plan & Seat Management"
+msgstr "Önkiszolgáló csomag- és felhasználóhely-kezelés"
+
 #: sahaab/www/contact.html:26
 msgid "Send Inquiry"
 msgstr "Érdeklődés küldése"
@@ -3045,6 +3958,9 @@ msgstr "Érdeklődés küldése"
 #: sahaab/templates/emails/new_user.html:17
 msgid "Sent by Sahaab Studio · sahaab.app"
 msgstr "Küldte a Sahaab Studio · sahaab.app"
+
+msgid "Set"
+msgstr "Beállítás"
 
 #: sahaab/templates/emails/new_user.html:13
 msgid "Set Password & Open Studio"
@@ -3057,6 +3973,9 @@ msgstr "Állítsa be stúdiója arculatát, az építészeti mértékegységeket
 #: sahaab/www/setup.html:99
 msgid "Setting up your 3D Studio..."
 msgstr "3D Stúdió beállítása..."
+
+msgid "Settings"
+msgstr "Beállítások"
 
 #. Label of the severity (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:46
@@ -3073,10 +3992,33 @@ msgstr "Árnyékolt"
 msgid "Sheet Board (MDF/Plywood)"
 msgstr "Lapanyag (MDF/Rétegelt lemez)"
 
-#: sahaab/templates/includes/marketing_nav.html:20 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Shop Floor"
+msgstr "Gyártócsarnok"
+
+msgid "Shop Floor Queue & Scheduling"
+msgstr "Gyártócsarnok várólistája és ütemezése"
+
+msgid "Shop Floor Status"
+msgstr "Gyártócsarnok állapota"
+
+msgid "Shop Floor: 0 Jobs in Production"
+msgstr "Gyártócsarnok: 0 munka gyártásban"
+
+msgid "Shop Status: Fully Operational"
+msgstr "Műhely állapota: Teljes mértékben üzemképes"
+
+msgid "Show open site snags and scheduled installations for the next 14 days"
+msgstr "Mutasd a nyitott helyszíni hibákat és a következő 14 napra ütemezett szereléseket"
+
+#: sahaab/templates/includes/marketing_nav.html:20 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Sign In"
+msgstr "Bejelentkezés"
+
+msgid "Sign in"
 msgstr "Bejelentkezés"
 
 #. Label of the client_signoff_date (Date) field in DocType 'Site Installation'
@@ -3084,8 +4026,14 @@ msgstr "Bejelentkezés"
 msgid "Sign-Off Date"
 msgstr "Jóváhagyás dátuma"
 
+msgid "Signed Handover PDF"
+msgstr "Aláírt átadás-átvételi PDF"
+
 #: sahaab/www/pricing.html:16
 msgid "Simple, Studio-Friendly Pricing"
+msgstr "Egyszerű, stúdióbarát árazás"
+
+msgid "Simple, studio-friendly pricing"
 msgstr "Egyszerű, stúdióbarát árazás"
 
 #. Label of the site_notes (Text) field in DocType 'Site Survey'
@@ -3102,6 +4050,9 @@ msgstr "Helyszín címe"
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:127
 msgid "Site AutoCAD DXF / Plan File"
 msgstr "Helyszíni AutoCAD DXF / tervfájl"
+
+msgid "Site Handover & Reconciliation"
+msgstr "Helyszíni átadás és egyeztetés"
 
 #. Name of a DocType
 #. Label of the site_installation (Link) field in DocType 'Site Snag Issue'
@@ -3134,6 +4085,9 @@ msgstr "Helyszíni szerelések"
 msgid "Site Installations & Snags"
 msgstr "Helyszíni szerelések és hibalisták"
 
+msgid "Site Installations with mandatory QA handover gate"
+msgstr "Helyszíni szerelések kötelező QA átadási kapuval"
+
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:108
@@ -3141,17 +4095,30 @@ msgstr "Helyszíni szerelések és hibalisták"
 msgid "Site Snag Issue"
 msgstr "Helyszíni hiba"
 
+msgid "Site Snag Issue register tracking defect severity, due dates, and closure resolution"
+msgstr "Helyszíni hibajegy-nyilvántartó a hibák súlyosságának, határidejének és elhárításának követésére"
+
+msgid "Site Snag Issue register with severity & due dates"
+msgstr "Helyszíni hibajegy-nyilvántartó súlyossággal és határidőkkel"
+
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:22
 msgid "Site Supervisor"
 msgstr "Helyszíni művezető"
+
+msgid "Site Supervisor & Installer"
+msgstr "Helyszíni művezető és szerelő"
 
 #. Label of the site_survey (Link) field in DocType 'Interior Design Project'
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:78
-#: sahaab/sahaab/doctype/site_survey/site_survey.json:142 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:25
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:142
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:25
 msgid "Site Survey"
 msgstr "Helyszíni felmérés"
+
+msgid "Site Survey & Brief"
+msgstr "Helyszíni felmérés és brief"
 
 #: sahaab/api/dashboard.py:57
 msgid "Site Surveys"
@@ -3164,6 +4131,12 @@ msgstr "Helyszíni felmérések és lézeres méretek"
 #: sahaab/www/pricing.html:46
 msgid "Site Surveys, Installations, QA Handover & Snags"
 msgstr "Helyszíni felmérések, szerelések, minőség-ellenőrzött átadás és hibalisták"
+
+msgid "Site Surveys, QA Handover, Snags & Mobile Field App"
+msgstr "Helyszíni felmérések, QA átadás, hibajegyek és mobil helyszíni alkalmazás"
+
+msgid "Site survey measurements buried in phone chats and paper notebooks"
+msgstr "Telefonos csevegésekben és papírjegyzetekben elkallódó helyszíni felmérési adatok"
 
 #. Label of the dim_x_mm (Float) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:82
@@ -3189,9 +4162,11 @@ msgstr "Hiba tárgya"
 msgid "Snap"
 msgstr "Illesztés"
 
-#: sahaab/templates/includes/marketing_nav.html:9 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+#: sahaab/templates/includes/marketing_nav.html:9 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Solutions"
 msgstr "Megoldások"
 
@@ -3212,14 +4187,26 @@ msgstr "Csigalépcső"
 msgid "Stage"
 msgstr "Szakasz"
 
+msgid "Stair Studio"
+msgstr "Stair Studio"
+
+msgid "Stair Studio / Active Project"
+msgstr "Stair Studio / Aktív projekt"
+
 #. Option for the 'Design Category' (Select) field in DocType 'Interior Design
 #. Project'
-#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39 sahaab/www/index.html:43
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
+#: sahaab/www/index.html:43
 msgid "Staircase"
 msgstr "Lépcső"
 
-#: sahaab/templates/includes/marketing_footer.html:16 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+msgid "Staircase, Furniture & Interior Professionals"
+msgstr "Lépcső-, bútor- és belsőépítészeti szakembereknek"
+
+#: sahaab/templates/includes/marketing_footer.html:16
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Staircases & Furniture"
 msgstr "Lépcsők és bútorok"
@@ -3231,9 +4218,7 @@ msgstr "Lépcsők, egyedi bútorok, konyhák, asztalosmunkák és teljes körű 
 #: sahaab/flow/agents.py:42
 #, python-brace-format
 msgid "Standard 3000 mm / 16-riser check: Rise {0} mm, Going {1} mm, Blondel 2R+G = {2} mm ({3}° pitch)."
-msgstr ""
-"Szabványos 3000 mm / 16 fellépéses ellenőrzés: Fellépés {0} mm, Belépés {1} mm, Blondel 2R+G = {2} mm ({3}° "
-"meredekség)."
+msgstr "Szabványos 3000 mm / 16 fellépéses ellenőrzés: Fellépés {0} mm, Belépés {1} mm, Blondel 2R+G = {2} mm ({3}° meredekség)."
 
 #. Label of the unit_rate (Currency) field in DocType 'Material & Finish
 #. Profile'
@@ -3255,9 +4240,18 @@ msgstr "14 napos ingyenes próba indítása"
 msgid "Start 14-Day Free Trial →"
 msgstr "14 napos ingyenes próba indítása →"
 
-#: sahaab/templates/includes/marketing_nav.html:21 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/pricing.html:33 sahaab/www/pricing.html:66
-#: sahaab/www/privacy.html:11 sahaab/www/refund.html:11 sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Start 14-day free trial"
+msgstr "14 napos ingyenes próbaidőszak indítása"
+
+msgid "Start 14-day free trial →"
+msgstr "14 napos ingyenes próbaidőszak indítása →"
+
+#: sahaab/templates/includes/marketing_nav.html:21 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/pricing.html:33
+#: sahaab/www/pricing.html:66 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Start Free Trial"
 msgstr "Ingyenes próba indítása"
 
@@ -3269,6 +4263,15 @@ msgstr "Ingyenes próba indítása →"
 msgid "Start Your 14-Day Free Trial — Sahaab"
 msgstr "Indítsa el 14 napos ingyenes próbáját — Sahaab"
 
+msgid "Start a 14-day free trial in under 60 seconds with no credit card required. During your 10-second Studio Setup Wizard, keep the removable sample dataset enabled to explore a prebuilt luxury villa staircase, American walnut conference table, modular wardrobe, laser site survey, and installation handover — then remove sample data in one click and import your real materials and clients via CSV."
+msgstr "Indítsa el a 14 napos ingyenes próbaidőszakot kevesebb mint 60 másodperc alatt, bankkártya nélkül. A 10 másodperces Studio Setup Wizard során hagyja bekapcsolva az eltávolítható mintaadatkészletet, hogy felfedezhessen egy előre elkészített luxusvilla-lépcsőt, amerikai dió tárgyalóasztalt, moduláris gardróbot, lézeres helyszíni felmérést és szerelési átadást — majd egyetlen kattintással törölje a mintaadatokat, és importálja valós anyagait és ügyfeleit CSV-ből."
+
+msgid "Start free for 14 days — scale seats as your studio grows"
+msgstr "Kezdje ingyen 14 napig — bővítse a felhasználóhelyeket stúdiója növekedésével"
+
+msgid "Start free trial"
+msgstr "Ingyenes próbaidőszak indítása"
+
 #: sahaab/www/pricing.html:22
 msgid "Starter Studio"
 msgstr "Kezdő Stúdió"
@@ -3276,6 +4279,9 @@ msgstr "Kezdő Stúdió"
 #: sahaab/www/start-trial.html:37
 msgid "Starter Studio ($49/mo)"
 msgstr "Kezdő Stúdió ($49/hó)"
+
+msgid "Starting your isolated Sahaab Studio workspace..."
+msgstr "Izolált Sahaab Studio munkaterületének indítása..."
 
 #. Label of the statement_reference (Data) field in DocType 'Sahaab Bank
 #. Statement'
@@ -3303,7 +4309,8 @@ msgstr "Kivonat címe"
 #: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:31
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:37
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:51
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:54 sahaab/sahaab/doctype/site_survey/site_survey.json:64
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:54
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:64
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:36
 msgid "Status"
 msgstr "Állapot"
@@ -3324,10 +4331,28 @@ msgstr "Acél / Fém hossza (m)"
 msgid "Steel Frame"
 msgstr "Acélváz"
 
+msgid "Steel Spindles"
+msgstr "Acél korlátpálcák"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Steel Support"
 msgstr "Acéltámasz"
+
+msgid "Steps"
+msgstr "Lépcsőfokok"
+
+msgid "Still finishing setup in the background. Open"
+msgstr "A beállítás befejezése még folyamatban van a háttérben. Nyissa meg:"
+
+msgid "Stop re-typing dimensions from CAD into Excel. Locking a 3D Design Revision generates a complete Workshop Cutlist (length × width × thickness in mm, edge-banding notes, board area m², steel linear meters) and builds a live ERP Bill of Materials ready for CNC Work Orders and timber purchasing."
+msgstr "Ne gépelje át többé a méreteket a CAD-ből az Excelbe. Egy 3D tervrevízió zárolása automatikusan elkészít egy teljes műhelyi szabásjegyzéket (hosszúság × szélesség × vastagság mm-ben, élzárási megjegyzések, táblaterület m²-ben, acél folyóméter), és felépít egy élő ERP BOM-ot, amely készen áll a CNC gyártási megrendelésekhez és a faanyag-beszerzéshez."
+
+msgid "Straight"
+msgstr "Egyenes"
+
+msgid "Straight, L-Shape, U-Shape & Spiral Staircase builders"
+msgstr "Egyenes, L-alakú, U-alakú és csigalépcső-tervezők"
 
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
@@ -3344,6 +4369,9 @@ msgstr "Szerkezeti fém"
 msgid "Structural Steel"
 msgstr "Szerkezeti acél"
 
+msgid "Structured laser Site Surveys, QA installation checklists & snag tracking"
+msgstr "Strukturált lézeres helyszíni felmérések, QA szerelési ellenőrzőlisták és hibakövetés"
+
 #: sahaab/www/setup.html:38 sahaab/www/start-trial.html:20
 msgid "Studio / Workshop Name"
 msgstr "Stúdió / Műhely neve"
@@ -3352,9 +4380,40 @@ msgstr "Stúdió / Műhely neve"
 msgid "Studio Clients & Architects"
 msgstr "Stúdióügyfelek és építészek"
 
+msgid "Studio Director / Owner"
+msgstr "Stúdióigazgató / Tulajdonos"
+
+msgid "Studio Finance & Supply"
+msgstr "Stúdió pénzügy és beszerzés"
+
+msgid "Studio Manager"
+msgstr "Stúdióvezető"
+
+msgid "Studio Member"
+msgstr "Stúdiótag"
+
+msgid "Studio Navigation"
+msgstr "Stúdió navigáció"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:12
 msgid "Studio Overview"
 msgstr "Stúdió áttekintése"
+
+msgid ""
+"Studio Pipeline Summary\n"
+"• Active Interior Design Projects: 14 (6 In Design · 5 In Fabrication · 3 Scheduled Install)\n"
+"• Immutable 3D CAD Revisions: 29  |  Workshop Cutlists: 18\n"
+"• Open Client Quotations: 7 ($184,500 pipeline)\n"
+"• Low-Stock Alerts: European White Oak 40mm below reorder point (8.5 m² left)."
+msgstr ""
+"Stúdió folyamatok összefoglalója\n"
+"• Aktív belsőépítészeti projektek: 14 (6 tervezés alatt · 5 gyártásban · 3 ütemezett szerelés)\n"
+"• Megváltoztathatatlan 3D CAD revíziók: 29  |  Műhelyi szabásjegyzékek: 18\n"
+"• Nyitott ügyfél-árajánlatok: 7 ($184,500 összértékben)\n"
+"• Alacsony készletriasztások: Európai fehér tölgy 40mm az újrarendelési szint alatt (8.5 m² maradt)."
+
+msgid "Studio Pipeline Summary\\n• Active Interior Design Projects: 14 (6 In Design · 5 In Fabrication · 3 Scheduled Install)\\n• Immutable 3D CAD Revisions: 29  |  Workshop Cutlists: 18\\n• Open Client Quotations: 7 ($184,500 pipeline)\\n• Low-Stock Alerts: European White Oak 40mm below reorder point (8.5 m² left)."
+msgstr "Stúdió folyamatok összefoglalója\\n• Aktív belsőépítészeti projektek: 14 (6 tervezés alatt · 5 gyártásban · 3 ütemezett szerelés)\\n• Megváltoztathatatlan 3D CAD revíziók: 29  |  Műhelyi szabásjegyzékek: 18\\n• Nyitott ügyfél-árajánlatok: 7 ($184,500 összértékben)\\n• Alacsony készletriasztások: Európai fehér tölgy 40mm az újrarendelési szint alatt (8.5 m² maradt)."
 
 #. Label of the sec_pref (Section Break) field in DocType 'Interior Client
 #. Profile'
@@ -3372,18 +4431,17 @@ msgstr "Stúdió felhasználói helyek"
 msgid "Studio Specialties"
 msgstr "Stúdió szakterületei"
 
+msgid "Studio User"
+msgstr "Stúdió felhasználó"
+
 #: sahaab/sahaab/page/overview/overview.js:46
 msgid "Studio operations overview"
 msgstr "Stúdióműködés áttekintése"
 
 #: sahaab/flow/agents.py:68
 #, python-brace-format
-msgid ""
-"Studio snapshot: {0} active design projects, {1} 3D revisions, {2} CAD assets, {3} cutlist sheets, {4} scheduled "
-"installations, and {5} open site snags."
-msgstr ""
-"Stúdió pillanatkép: {0} aktív tervezési projekt, {1} 3D revízió, {2} CAD-eszköz, {3} szabáslista-munkalap, {4} "
-"ütemezett szerelés és {5} nyitott helyszíni hiba."
+msgid "Studio snapshot: {0} active design projects, {1} 3D revisions, {2} CAD assets, {3} cutlist sheets, {4} scheduled installations, and {5} open site snags."
+msgstr "Stúdió pillanatkép: {0} aktív tervezési projekt, {1} 3D revízió, {2} CAD-eszköz, {3} szabáslista-munkalap, {4} ütemezett szerelés és {5} nyitott helyszíni hiba."
 
 #. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
 #. Revision'
@@ -3391,15 +4449,25 @@ msgstr ""
 msgid "Submitted for Review"
 msgstr "Felülvizsgálatra beküldve"
 
-#: sahaab/sahaab/page/overview/overview.js:15 sahaab/sahaab/page/subscription_billing/subscription_billing.js:4
+#: sahaab/sahaab/page/overview/overview.js:15
+#: sahaab/sahaab/page/subscription_billing/subscription_billing.js:4
 msgid "Subscription & Billing"
 msgstr "Előfizetés és számlázás"
+
+msgid "Summarize active design projects, 3D revisions, cutlists, and open quotations"
+msgstr "Foglald össze az aktív tervezési projekteket, 3D revíziókat, szabásjegyzékeket és nyitott árajánlatokat"
+
+msgid "Sunlit architectural joinery and staircase fabrication workshop with stacked oak treads, walnut slabs, steel stringers, and 5-axis CNC router"
+msgstr "Napfényes épületasztalos- és lépcsőgyártó műhely egymásra rakott tölgyfa lépcsőfokokkal, diófa pallókkal, acél tartópofákkal és 5 tengelyes CNC marógéppel"
 
 #. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:58
 msgid "Superseded"
 msgstr "Felülírva"
+
+msgid "Supplier Purchase Orders & Purchase Receipts"
+msgstr "Beszállítói megrendelések és árubevételezések"
 
 #. Label of the survey_date (Date) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:51
@@ -3421,6 +4489,18 @@ msgstr "Felmérte"
 msgid "Swatch Hex Color"
 msgstr "Minta hex színkódja"
 
+msgid "Switch Language"
+msgstr "Nyelv váltása"
+
+msgid "Switch finishes between European White Oak, American Black Walnut, matte black steel, brushed brass, and natural stone with physically based 3D swatches. Every material carries live per-m² / per-meter pricing and workshop waste factors so client estimates update the instant you drag a slider."
+msgstr "Váltson felületeket az európai fehér tölgy, amerikai fekete dió, matt fekete acél, szálcsiszolt sárgaréz és természetes kő között fizikai alapú 3D mintákkal. Minden anyag valós idejű m²- / folyóméterárral és műhelyi hulladéktényezővel rendelkezik, így az ügyfél-kalkulációk a csúszka húzásával azonnal frissülnek."
+
+msgid "Switch timber finish"
+msgstr "Faanyag-felület váltása"
+
+msgid "System Health"
+msgstr "Rendszerállapot"
+
 #. Name of a role
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:119
 #: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:129
@@ -3439,7 +4519,8 @@ msgstr "Minta hex színkódja"
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:60
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:62
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:132
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:112 sahaab/sahaab/doctype/site_survey/site_survey.json:146
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:112
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:146
 msgid "System Manager"
 msgstr "Rendszergazda"
 
@@ -3461,6 +4542,9 @@ msgstr "Anyagkimutatás címe"
 msgid "Talk to Our CAD & Studio ERP Engineers"
 msgstr "Beszéljen CAD- és stúdió-ERP-mérnökeinkkel"
 
+msgid "Target Delivery"
+msgstr "Célzott szállítási határidő"
+
 #. Label of the target_delivery_date (Date) field in DocType 'Interior Design
 #. Project'
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:128
@@ -3478,9 +4562,12 @@ msgstr "Adók"
 msgid "Tempered Glass"
 msgstr "Edzett üveg"
 
-#: sahaab/templates/includes/marketing_footer.html:28 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
-#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:14 sahaab/www/terms.html:23
+#: sahaab/templates/includes/marketing_footer.html:28
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:14
+#: sahaab/www/terms.html:23
 msgid "Terms of Service"
 msgstr "Szolgáltatási feltételek"
 
@@ -3497,15 +4584,15 @@ msgstr "Terület"
 msgid "Thank you! Our Sahaab engineering team will reply within 1 business day (hello@sahaab.app)."
 msgstr "Köszönjük! A Sahaab mérnöki csapata 1 munkanapon belül válaszol (hello@sahaab.app)."
 
+msgid "The Sahaab AI model is managed centrally."
+msgstr "A Sahaab AI modell központilag van kezelve."
+
+msgid "The all-in-one browser 3D CAD Studio and ERP built for interior designers, bespoke staircase makers, custom furniture workshops, and architectural millwork teams — with AutoCAD .DXF/.DWG/.STEP import, 1-click cutlists, BOMs, quotations, Flow AI, and 41 languages."
+msgstr "Mindent egyben kínáló böngészős 3D CAD Studio és ERP belsőépítészeknek, egyedi lépcsőgyártóknak, egyedi bútorműhelyeknek és épületasztalos csapatoknak — AutoCAD .DXF/.DWG/.STEP importtal, 1 kattintásos szabásjegyzékekkel, BOM-okkal, árajánlatokkal, Flow AI-val és 41 nyelvvel."
+
 #: sahaab/www/index.html:26
-msgid ""
-"The all-in-one cloud ERP built for interior design studios, bespoke staircase builders, and custom furniture "
-"workshops. Import AutoCAD .DXF/.DWG & .STEP models, model parametrically in your browser, and turn every 3D revision "
-"into CNC cutlists, BOMs, quotations, work orders, and site handovers."
-msgstr ""
-"Minden az egyben felhőalapú ERP belsőépítészeti stúdióknak, egyedi lépcsőépítőknek és egyedi bútorműhelyeknek. "
-"Importáljon AutoCAD .DXF/.DWG és .STEP modelleket, modellezzen parametrikusan a böngészőjében, és alakítson minden 3D"
-" revíziót CNC szabáslistákká, BOM-okká, árajánlatokká, munkalapokká és helyszíni átadásokká."
+msgid "The all-in-one cloud ERP built for interior design studios, bespoke staircase builders, and custom furniture workshops. Import AutoCAD .DXF/.DWG & .STEP models, model parametrically in your browser, and turn every 3D revision into CNC cutlists, BOMs, quotations, work orders, and site handovers."
+msgstr "Minden az egyben felhőalapú ERP belsőépítészeti stúdióknak, egyedi lépcsőépítőknek és egyedi bútorműhelyeknek. Importáljon AutoCAD .DXF/.DWG és .STEP modelleket, modellezzen parametrikusan a böngészőjében, és alakítson minden 3D revíziót CNC szabáslistákká, BOM-okká, árajánlatokká, munkalapokká és helyszíni átadásokká."
 
 #: sahaab/flow/agents.py:34
 #, python-brace-format
@@ -3516,6 +4603,9 @@ msgstr "{0} nyitott helyszíni hiba van."
 #: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:58
 msgid "Thickness (mm)"
 msgstr "Vastagság (mm)"
+
+msgid "This conversation is not available in Sahaab AI."
+msgstr "Ez a beszélgetés nem érhető el a Sahaab AI-ban."
 
 #: sahaab/api/cad_studio.py:336
 msgid "This revision has no cutlist items. Add parts in the 3D CAD Studio first."
@@ -3553,6 +4643,9 @@ msgstr "Cím"
 msgid "Toggle Visibility"
 msgstr "Láthatóság váltása"
 
+msgid "Toggle navigation menu"
+msgstr "Navigációs menü ki-/bekapcsolása"
+
 #. Label of the tool_name (Data) field in DocType 'Sahaab Flow Tool Audit'
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:23
 msgid "Tool Name"
@@ -3587,6 +4680,9 @@ msgstr "Teljes anyagköltség"
 msgid "Total Parts"
 msgstr "Összes alkatrész"
 
+msgid "Total Rise"
+msgstr "Teljes emelkedés"
+
 #: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:55
 msgid "Total Timber/Board Area"
 msgstr "Teljes fa-/lapanyag-terület"
@@ -3597,13 +4693,15 @@ msgstr "Teljes fa-/lapanyag-terület"
 msgid "Totals"
 msgstr "Összesítések"
 
+msgid "Track active staircases and fit-outs from initial brief through fabrication and client sign-off. Approve high-value client quotes, monitor seat limits, and query live KPIs with Sahaab Flow AI."
+msgstr "Kövesse az aktív lépcsőket és belsőépítészeti kivitelezéseket a kiinduló brieftől a gyártáson át az ügyfél jóváhagyásáig. Hagyjon jóvá nagy értékű ügyfél-árajánlatokat, figyelje a felhasználóhely-kereteket, és kérdezze le az élő KPI-okat a Sahaab Flow AI segítségével."
+
+msgid "Track client quotations, deposit Sales Invoices, timber & hardware Purchase Orders, and CSV bank statement matching inside one auditable accounting ledger."
+msgstr "Kövesse az ügyfél-árajánlatokat, előlegszámlákat, faanyag- és vasalat-beszerzési megrendeléseket, valamint a CSV bankkivonat-egyeztetést egyetlen auditálható főkönyvben."
+
 #: sahaab/www/index.html:101
-msgid ""
-"Track solid oak slabs, walnut veneer sheets, tempered glass, and brushed brass hardware across warehouses, Work "
-"Orders, and supplier Purchase Orders."
-msgstr ""
-"Kövesse nyomon a tömör tölgy pallókat, dió furnérlapokat, edzett üveget és szálcsiszolt sárgaréz vasalatokat a "
-"raktárakon, munkalapokon és beszállítói megrendeléseken keresztül."
+msgid "Track solid oak slabs, walnut veneer sheets, tempered glass, and brushed brass hardware across warehouses, Work Orders, and supplier Purchase Orders."
+msgstr "Kövesse nyomon a tömör tölgy pallókat, dió furnérlapokat, edzett üveget és szálcsiszolt sárgaréz vasalatokat a raktárakon, munkalapokon és beszállítói megrendeléseken keresztül."
 
 #. Label of the transaction_date (Date) field in DocType 'Sahaab Bank Statement
 #. Transaction'
@@ -3615,19 +4713,40 @@ msgstr "Ügylet dátuma"
 msgid "Transaction reconciled"
 msgstr "Tranzakció egyeztetve"
 
+msgid "Transparent Paddle subscription billing with instant seat & project quota upgrades right inside Desk."
+msgstr "Átlátható Paddle előfizetési számlázás azonnali felhasználóhely- és projektkvóta-bővítéssel közvetlenül a Desk felületén."
+
+msgid "Transparent Studio Plans"
+msgstr "Átlátható stúdiócsomagok"
+
+msgid "Transparent Studio Pricing"
+msgstr "Átlátható stúdióárazás"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Tread"
 msgstr "Lépcsőlap"
+
+msgid "Treads"
+msgstr "Lépcsőfokok"
 
 #. Label of the triangle_count (Int) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:71
 msgid "Triangles"
 msgstr "Háromszögek"
 
+msgid "Try a Live Tool Prompt"
+msgstr "Próbáljon ki egy élő eszközparancsot"
+
+msgid "Try the Studio Dashboard →"
+msgstr "Próbálja ki a Stúdió vezérlőpultot →"
+
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:34
 msgid "Type"
 msgstr "Típus"
+
+msgid "U-Shape"
+msgstr "U-alakú"
 
 #: sahaab/api/billing.py:118
 #, python-brace-format
@@ -3665,6 +4784,9 @@ msgstr "Akár 100 felhasználó és 2 000 tervezési projekt"
 msgid "Up to 20 Users & 250 Active Design Projects"
 msgstr "Akár 20 felhasználó és 250 aktív tervezési projekt"
 
+msgid "Up to 5 Studio Seats & 25 Active Design Projects"
+msgstr "Akár 5 stúdió felhasználóhely és 25 aktív tervezési projekt"
+
 #: sahaab/www/pricing.html:26
 msgid "Up to 5 Studio Users & 25 Active Projects"
 msgstr "Akár 5 stúdiófelhasználó és 25 aktív projekt"
@@ -3692,6 +4814,12 @@ msgstr "CSV-fájl feltöltése"
 msgid "User"
 msgstr "Felhasználó"
 
+msgid "Value"
+msgstr "Érték"
+
+msgid "Value-threshold Approval Rules & Request workflow"
+msgstr "Értékhatáros jóváhagyási szabályok és igénylési munkafolyamat"
+
 #. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
 #. Option for the 'Status' (Select) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
@@ -3699,6 +4827,12 @@ msgstr "Felhasználó"
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:29
 msgid "Verified"
 msgstr "Ellenőrzött"
+
+msgid "Verify laser tolerances on site and hand over with zero snags"
+msgstr "Ellenőrizze a lézeres tűréseket a helyszínen, és adja át a projektet hibamentesen"
+
+msgid "View All"
+msgstr "Összes megtekintése"
 
 #: sahaab/www/index.html:157
 msgid "View Plans & Pricing"
@@ -3723,6 +4857,9 @@ msgstr "Fal- / Födémszerkezet"
 msgid "Wall Paneling & Doors"
 msgstr "Falburkolatok és ajtók"
 
+msgid "Walnut"
+msgstr "Dió"
+
 #: sahaab/www/index.html:46
 msgid "Wardrobe"
 msgstr "Gardróbszekrény"
@@ -3733,17 +4870,22 @@ msgstr "Gardróbszekrény"
 msgid "Waste Factor (%)"
 msgstr "Veszteségi tényező (%)"
 
+msgid "Waste-Adjusted Costing"
+msgstr "Hulladékhányaddal korrigált költségszámítás"
+
+msgid "Waste-Adjusted Material BOMs"
+msgstr "Hulladékhányaddal korrigált anyag-BOM-ok"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:321
 msgid "Wavefront .OBJ"
 msgstr "Wavefront .OBJ"
 
 #: sahaab/www/privacy.html:17
-msgid ""
-"We collect only account registration details, billing metadata processed via Paddle/Stripe, and workspace records you"
-" explicitly create."
-msgstr ""
-"Kizárólag a fiókregisztrációs adatokat, a Paddle/Stripe-on keresztül feldolgozott számlázási metaadatokat és az Ön "
-"által kifejezetten létrehozott munkaterületi rekordokat gyűjtjük."
+msgid "We collect only account registration details, billing metadata processed via Paddle/Stripe, and workspace records you explicitly create."
+msgstr "Kizárólag a fiókregisztrációs adatokat, a Paddle/Stripe-on keresztül feldolgozott számlázási metaadatokat és az Ön által kifejezetten létrehozott munkaterületi rekordokat gyűjtjük."
+
+msgid "Website, Desk, PDFs & Mobile"
+msgstr "Weboldal, Desk, PDF-ek és mobil"
 
 #: sahaab/website.py:19
 msgid "Welcome to Sahaab — Set your password to launch your studio workspace"
@@ -3752,6 +4894,15 @@ msgstr "Üdvözöljük a Sahaab-ban — Állítsa be jelszavát a stúdiómunkat
 #: sahaab/templates/emails/new_user.html:7
 msgid "Welcome to your Sahaab 3D CAD & Interior ERP Workspace"
 msgstr "Üdvözöljük a Sahaab 3D CAD és belsőépítészeti ERP munkaterületén"
+
+msgid "What every studio role gets on day one"
+msgstr "Amit minden stúdiószerepkör az első naptól megkap"
+
+msgid "White Oak"
+msgstr "Fehér tölgy"
+
+msgid "Why Studios Switch to Sahaab"
+msgstr "Miért váltanak a stúdiók a Sahaab-ra"
 
 #. Label of the width_mm (Float) field in DocType 'Cutlist Line Item'
 #. Label of the bbox_width_mm (Float) field in DocType 'Sahaab Design Revision'
@@ -3763,6 +4914,12 @@ msgstr "Szélesség (mm)"
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:358
 msgid "Wire"
 msgstr "Drótváz"
+
+msgid "With Sahaab"
+msgstr "A Sahaab-bal"
+
+msgid "Woodshop"
+msgstr "Asztalosműhely"
 
 #: sahaab/www/contact.html:22 sahaab/www/start-trial.html:32
 msgid "Work Email"
@@ -3777,6 +4934,9 @@ msgstr "Munkahelyi e-mail-cím"
 msgid "Work Order"
 msgstr "Munkarendelés"
 
+msgid "Workshop & CNC Engineer"
+msgstr "Műhely- és CNC mérnök"
+
 #. Label of a Card Break in the Sahaab Studio Workspace
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:17
 msgid "Workshop & Fabrication"
@@ -3786,8 +4946,12 @@ msgstr "Műhely és gyártás"
 msgid "Workshop CNC & Timber Inventory"
 msgstr "Műhelyi CNC- és faanyagkészlet"
 
+msgid "Workshop Cutlist & BOM"
+msgstr "Műhelyi szabásjegyzék és BOM"
+
 #. Label of a shortcut in the Sahaab Studio Workspace
-#: sahaab/api/dashboard.py:51 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:38
+#: sahaab/api/dashboard.py:51
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:38
 msgid "Workshop Cutlists"
 msgstr "Műhelyi szabáslisták"
 
@@ -3799,15 +4963,29 @@ msgstr "Műhelyi szabáslisták és BOM-ok"
 msgid "Workshop Work Orders, Stock, Purchasing & Approvals"
 msgstr "Műhelyi munkalapok, készlet, beszerzés és jóváhagyások"
 
+msgid "Workshop, BOM & Supply"
+msgstr "Műhely, BOM és ellátás"
+
+msgid "Workspace"
+msgstr "Munkaterület"
+
 #: sahaab/www/setup.html:43
 msgid "Workspace Language (41 Languages)"
 msgstr "Munkaterület nyelve (41 nyelv)"
 
-#: sahaab/templates/includes/marketing_footer.html:24 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:24
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Workspace Login"
 msgstr "Munkaterületi bejelentkezés"
+
+msgid "Workspace Password (min. 8 characters)"
+msgstr "Munkaterület jelszava (min. 8 karakter)"
+
+msgid "Workspace Sign in"
+msgstr "Bejelentkezés a munkaterületre"
 
 #: sahaab/www/start-trial.html:86
 msgid "Workspace requested!"
@@ -3817,14 +4995,22 @@ msgstr "Munkaterület igényelve!"
 msgid "X-Ray"
 msgstr "Röntgen"
 
+msgid "Yes — all 41 languages (including Arabic and Persian with full Right-to-Left layout, French, Spanish, German, Turkish, Chinese, Hindi, Russian, and more) are built in across the marketing site, Setup Wizard, 3D CAD Studio, Desk ERP, emails, and Expo Mobile App."
+msgstr "Igen — mind a 41 nyelv (beleértve az arabot és a perzsát teljes jobbról balra elrendezéssel, valamint a franciát, spanyolt, németet, törököt, kínait, hindit, oroszt és további nyelveket) be van építve a marketingoldalon, a Setup Wizardban, a 3D CAD Studio-ban, a Desk ERP-ben, az e-mailekben és az Expo mobilalkalmazásban."
+
+msgid "Yes. AutoCAD .DXF, .OBJ, .STL, and .GLB/.GLTF files import instantaneously inside your browser with 2D-to-3D polyline extrusion and unit scaling. Precision B-Rep .DWG, .STEP, .IGES, and .FCStd files are converted through Sahaab's CadQuery & FreeCAD worker."
+msgstr "Igen. Az AutoCAD .DXF, .OBJ, .STL és .GLB/.GLTF fájlok azonnal importálhatók a böngészőben 2D-ből 3D-be történő vonallánc-kihúzással és mértékegység-skálázással. A precíziós B-Rep .DWG, .STEP, .IGES és .FCStd fájlokat a Sahaab CadQuery és FreeCAD feldolgozója konvertálja."
+
+msgid "Yes. Drop AutoCAD .DXF, .OBJ, .STL, or .GLB/.GLTF files directly onto the 3D CAD Studio canvas for instant client-side parsing, unit scaling (mm/cm/m/inch), and 2D-to-3D polyline extrusion. For precision B-Rep .DWG, .STEP, .IGES, and .FCStd files, Sahaab connects cleanly to our bundled CadQuery & FreeCAD geometry worker."
+msgstr "Igen. Húzza az AutoCAD .DXF, .OBJ, .STL vagy .GLB/.GLTF fájlokat közvetlenül a 3D CAD Studio vásznára az azonnali kliensoldali feldolgozáshoz, mértékegység-skálázáshoz (mm/cm/m/inch) és 2D-ből 3D-be történő vonallánc-kihúzáshoz. A precíziós B-Rep .DWG, .STEP, .IGES és .FCStd fájlokhoz a Sahaab zökkenőmentesen csatlakozik a beépített CadQuery és FreeCAD geometriai feldolgozónkhoz."
+
 #: sahaab/www/terms.html:17
 #, python-format
-msgid ""
-"You retain 100% ownership of all 3D CAD drawings (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), cutlists, architectural "
-"specifications, and business records uploaded to or generated in your isolated tenant database."
-msgstr ""
-"Ön 100%-os tulajdonjogot tart fenn az elkülönített bérlői adatbázisába feltöltött vagy ott létrehozott összes 3D CAD-"
-"rajz (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), szabáslista, építészeti specifikáció és üzleti rekord felett."
+msgid "You retain 100% ownership of all 3D CAD drawings (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), cutlists, architectural specifications, and business records uploaded to or generated in your isolated tenant database."
+msgstr "Ön 100%-os tulajdonjogot tart fenn az elkülönített bérlői adatbázisába feltöltött vagy ott létrehozott összes 3D CAD-rajz (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), szabáslista, építészeti specifikáció és üzleti rekord felett."
+
+msgid "Your 3D CAD Studio is ready!"
+msgstr "A 3D CAD Studio készen áll!"
 
 #: sahaab/flow/agents.py:48
 #, python-brace-format
@@ -3840,25 +5026,28 @@ msgid "Your Name"
 msgstr "Az Ön neve"
 
 #: sahaab/templates/emails/new_user.html:9
-msgid ""
-"Your architectural studio workspace is ready. Sign in to design bespoke staircases and custom furniture in your "
-"browser, import AutoCAD .DXF/.DWG models, and generate cutlists, BOMs, and quotations in one click."
-msgstr ""
-"Építészeti stúdiómunkaterülete elkészült. Jelentkezzen be, hogy egyedi lépcsőket és bútorokat tervezzen a "
-"böngészőjében, AutoCAD .DXF/.DWG modelleket importáljon, valamint szabáslistákat, BOM-okat és árajánlatokat hozzon "
-"létre egyetlen kattintással."
+msgid "Your architectural studio workspace is ready. Sign in to design bespoke staircases and custom furniture in your browser, import AutoCAD .DXF/.DWG models, and generate cutlists, BOMs, and quotations in one click."
+msgstr "Építészeti stúdiómunkaterülete elkészült. Jelentkezzen be, hogy egyedi lépcsőket és bútorokat tervezzen a böngészőjében, AutoCAD .DXF/.DWG modelleket importáljon, valamint szabáslistákat, BOM-okat és árajánlatokat hozzon létre egyetlen kattintással."
+
+msgid "Zero Manual Re-Entry"
+msgstr "Nulla kézi újraadatbevitel"
+
+msgid "Zero cross-tenant data sharing · Isolated DB per studio"
+msgstr "Nulla bérlők közötti adatmegosztás · Izolált adatbázis stúdiónként"
 
 #: sahaab/www/index.html:63
-msgid ""
-"Zero desktop installs or disconnected spreadsheets. Every 3D part carries real material pricing, waste factors, "
-"dimensions, and CNC cutlist data."
-msgstr ""
-"Nincs asztali telepítés vagy széttöredezett táblázatkezelés. Minden 3D alkatrész valós anyagárakat, veszteségi "
-"tényezőket, méreteket és CNC szabáslista-adatokat tartalmaz."
+msgid "Zero desktop installs or disconnected spreadsheets. Every 3D part carries real material pricing, waste factors, dimensions, and CNC cutlist data."
+msgstr "Nincs asztali telepítés vagy széttöredezett táblázatkezelés. Minden 3D alkatrész valós anyagárakat, veszteségi tényezőket, méreteket és CNC szabáslista-adatokat tartalmaz."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:578
 msgid "Zero geometry collisions detected — clean assembly!"
 msgstr "Nem észlelhető geometriai ütközés — tiszta összeállítás!"
+
+msgid "active"
+msgstr "aktív"
+
+msgid "capacity"
+msgstr "kapacitás"
 
 #. Option for the 'Source Units' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Preferred CAD Units' (Select) field in DocType 'Interior
@@ -3886,6 +5075,9 @@ msgstr "elutasítva"
 msgid "failed"
 msgstr "sikertelen"
 
+msgid "finished staircase."
+msgstr "kész lépcsőig."
+
 #: sahaab/www/index.html:177
 msgid "glass"
 msgstr "üveg"
@@ -3900,6 +5092,21 @@ msgstr "üveg"
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:20
 msgid "in"
 msgstr "in"
+
+msgid "in a minute."
+msgstr "egy percen belül."
+
+msgid "in design"
+msgstr "tervezés alatt"
+
+msgid "in fabrication"
+msgstr "gyártásban"
+
+msgid "in shop"
+msgstr "műhelyben"
+
+msgid "installation"
+msgstr "szerelés"
 
 #: sahaab/api/data_import.py:52
 msgid "label"
@@ -3930,7 +5137,8 @@ msgstr "m2"
 msgid "mm"
 msgstr "mm"
 
-#: sahaab/www/pricing.html:24 sahaab/www/pricing.html:41 sahaab/www/pricing.html:57
+#: sahaab/www/pricing.html:24 sahaab/www/pricing.html:41
+#: sahaab/www/pricing.html:57
 msgid "mo"
 msgstr "hó"
 
@@ -3938,11 +5146,26 @@ msgstr "hó"
 msgid "parts"
 msgstr "alkatrész"
 
+msgid "quotes pending"
+msgstr "függőben lévő árajánlat"
+
+msgid "ready"
+msgstr "kész"
+
+msgid "sheets"
+msgstr "tábla"
+
 #: sahaab/www/index.html:177
 msgid "steel"
 msgstr "acél"
 
+msgid "this week"
+msgstr "ezen a héten"
+
 #: sahaab/www/index.html:177
 msgid "timber"
 msgstr "faanyag"
+
+msgid "to open the Paddle overlay."
+msgstr "a Paddle felület megnyitásához."
 

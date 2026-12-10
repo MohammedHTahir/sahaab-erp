@@ -126,7 +126,7 @@
             </div>
             <div class="sh-ap-row">
               <span class="sh-ap-label">{{ _("Dimensions") }}:</span>
-              <span class="sh-ap-val" id="sh-ap-dims">3,250 mm total rise</span>
+              <span class="sh-ap-val" id="sh-ap-dims">{{ _("3,250 mm total rise") }}</span>
             </div>
             <div class="sh-ap-row">
               <span class="sh-ap-label">{{ _("Material") }}:</span>
@@ -749,33 +749,33 @@
 
       const PRESET_META = {
         stair_u_shape: {
-          label: "{{ _('U-Shape') }}", steps: "{{ _('16 Steps') }}", width: "1,000 mm",
-          balustrade: "{{ _('Glass Balustrade') }}", dims: "3,250 mm total rise",
-          secondaryMat: "{{ _('Tempered Glass') }}", baseEst: 14800,
+          label: {{ _('U-Shape') | tojson }}, steps: {{ _('16 Steps') | tojson }}, width: "1,000 mm",
+          balustrade: {{ _('Glass Balustrade') | tojson }}, dims: {{ _('3,250 mm total rise') | tojson }},
+          secondaryMat: {{ _('Tempered Glass') | tojson }}, baseEst: 14800,
           spec: (matCode) => ({ floor_height_mm: 3250, width_mm: 1000, risers: 16, tread_material: matCode }),
         },
         stair_straight: {
-          label: "{{ _('Straight') }}", steps: "{{ _('16 Steps') }}", width: "1,050 mm",
-          balustrade: "{{ _('Dual Glass Guard') }}", dims: "3,000 mm rise · 4,200 mm run",
-          secondaryMat: "{{ _('Tempered Glass') }}", baseEst: 12400,
+          label: {{ _('Straight') | tojson }}, steps: {{ _('16 Steps') | tojson }}, width: "1,050 mm",
+          balustrade: {{ _('Dual Glass Guard') | tojson }}, dims: {{ _('3,000 mm rise · 4,200 mm run') | tojson }},
+          secondaryMat: {{ _('Tempered Glass') | tojson }}, baseEst: 12400,
           spec: (matCode) => ({ floor_height_mm: 3000, horizontal_run_mm: 4200, width_mm: 1050, risers: 16, tread_material: matCode }),
         },
         stair_spiral: {
-          label: "{{ _('Spiral') }}", steps: "{{ _('15 Steps') }}", width: "900 mm R",
-          balustrade: "{{ _('Steel Spindles') }}", dims: "3,000 mm rise · 300° sweep",
-          secondaryMat: "{{ _('Matte Black Steel') }}", baseEst: 16900,
+          label: {{ _('Spiral') | tojson }}, steps: {{ _('15 Steps') | tojson }}, width: "900 mm R",
+          balustrade: {{ _('Steel Spindles') | tojson }}, dims: {{ _('3,000 mm rise · 300° sweep') | tojson }},
+          secondaryMat: {{ _('Matte Black Steel') | tojson }}, baseEst: 16900,
           spec: (matCode) => ({ floor_height_mm: 3000, width_mm: 900, risers: 15, total_angle_deg: 300, tread_material: matCode }),
         },
         dining_table: {
-          label: "{{ _('Dining Table') }}", steps: "{{ _('42 mm Slab') }}", width: "2,800 × 1,100 mm",
-          balustrade: "{{ _('Brass Plinth') }}", dims: "2,800 × 1,100 × 750 mm",
-          secondaryMat: "{{ _('Brushed Brass') }}", baseEst: 6400,
+          label: {{ _('Dining Table') | tojson }}, steps: {{ _('42 mm Slab') | tojson }}, width: "2,800 × 1,100 mm",
+          balustrade: {{ _('Brass Plinth') | tojson }}, dims: "2,800 × 1,100 × 750 mm",
+          secondaryMat: {{ _('Brushed Brass') | tojson }}, baseEst: 6400,
           spec: (matCode) => ({ length_mm: 2800, width_mm: 1100, height_mm: 750, top_thickness_mm: 42, top_material: matCode }),
         },
         cabinet_wardrobe: {
-          label: "{{ _('Wardrobe') }}", steps: "{{ _('4 Bays') }}", width: "2,400 mm W",
-          balustrade: "{{ _('Brass Pulls') }}", dims: "2,400 × 2,400 × 600 mm",
-          secondaryMat: "{{ _('Lacquered Carcass') }}", baseEst: 8900,
+          label: {{ _('Wardrobe') | tojson }}, steps: {{ _('4 Bays') | tojson }}, width: "2,400 mm W",
+          balustrade: {{ _('Brass Pulls') | tojson }}, dims: "2,400 × 2,400 × 600 mm",
+          secondaryMat: {{ _('Lacquered Carcass') | tojson }}, baseEst: 8900,
           spec: (matCode) => ({ length_mm: 2400, height_mm: 2400, depth_mm: 600, bays: 4, shelves: 4, door_material: matCode }),
         },
       };
@@ -857,19 +857,19 @@
       const AI_DEMOS = {
         blondel: {
           tool: "tool: sahaab_validate_staircase_geometry(floor_height_mm=3200, horizontal_run_mm=4400, risers=17)",
-          text: "✅ Blondel Comfort Check — PASS\n• Riser Height (R): 188.2 mm (comfortable residential range)\n• Going Depth (G): 275.0 mm (16 goings)\n• Blondel Formula (2R + G): 651.5 mm (within 600–655 mm comfort envelope)\n• Pitch Angle: 34.4°\n\nRecommendation: Ready to lock Design Revision & generate CNC stringer + tread cutlist.",
+          text: {{ _("Blondel Comfort Check — PASS\n• Riser Height (R): 188.2 mm (comfortable residential range)\n• Going Depth (G): 275.0 mm (16 goings)\n• Blondel Formula (2R + G): 651.5 mm (within 600–655 mm comfort envelope)\n• Pitch Angle: 34.4°\n\nRecommendation: Ready to lock Design Revision & generate CNC stringer + tread cutlist.") | tojson }},
         },
         takeoff: {
           tool: "tool: sahaab_estimate_material_takeoff(area_sqm=18, material_code='MAT-WALNUT-32', markup_pct=45)",
-          text: "American Black Walnut (32 mm) Takeoff\n• Net Area: 18.00 m²\n• Workshop Waste Factor (15%): +2.70 m² → Gross 20.70 m²\n• Standard Rate: $240.00 / m²\n• Estimated Material Cost: $4,968.00\n• Suggested Client Quote (45% markup): $7,203.60",
+          text: {{ _("American Black Walnut (32 mm) Takeoff\n• Net Area: 18.00 m²\n• Workshop Waste Factor (15%): +2.70 m² → Gross 20.70 m²\n• Standard Rate: $240.00 / m²\n• Estimated Material Cost: $4,968.00\n• Suggested Client Quote (45% markup): $7,203.60") | tojson }},
         },
         snags: {
           tool: "tool: sahaab_get_open_site_snags() + sahaab_get_upcoming_installations(days_ahead=14)",
-          text: "Field Operations Snapshot (Next 14 Days)\n• Scheduled Installations: 2 (Palm Villa Floating Staircase — Dec 14; Noor Penthouse Wardrobe — Dec 18)\n• Open Site Snags: 1 Minor (Brass handrail end-cap polish — due Dec 13)\n• Handover Gate: 6/7 QA checks verified; ready for client sign-off once snag closes.",
+          text: {{ _("Field Operations Snapshot (Next 14 Days)\n• Scheduled Installations: 2 (Palm Villa Floating Staircase — Dec 14; Noor Penthouse Wardrobe — Dec 18)\n• Open Site Snags: 1 Minor (Brass handrail end-cap polish — due Dec 13)\n• Handover Gate: 6/7 QA checks verified; ready for client sign-off once snag closes.") | tojson }},
         },
         kpis: {
           tool: "tool: sahaab_get_studio_kpis()",
-          text: "Studio Pipeline Summary\n• Active Interior Design Projects: 14 (6 In Design · 5 In Fabrication · 3 Scheduled Install)\n• Immutable 3D CAD Revisions: 29  |  Workshop Cutlists: 18\n• Open Client Quotations: 7 ($184,500 pipeline)\n• Low-Stock Alerts: European White Oak 40mm below reorder point (8.5 m² left).",
+          text: {{ _("Studio Pipeline Summary\n• Active Interior Design Projects: 14 (6 In Design · 5 In Fabrication · 3 Scheduled Install)\n• Immutable 3D CAD Revisions: 29  |  Workshop Cutlists: 18\n• Open Client Quotations: 7 ($184,500 pipeline)\n• Low-Stock Alerts: European White Oak 40mm below reorder point (8.5 m² left).") | tojson }},
         },
       };
 

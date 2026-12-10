@@ -22,20 +22,61 @@ msgstr ""
 msgid "+ Import CSV Statement"
 msgstr "+ CSV ko'chirmani import qilish"
 
+msgid "01 · Browser 3D CAD & AutoCAD Import"
+msgstr "01 · Brauzer 3D CAD va AutoCAD importi"
+
+msgid "02 · Custom Furniture & Cabinetry"
+msgstr "02 · Buyurtma mebel va shkafsozlik"
+
+msgid "03 · Workshop CNC & Inventory"
+msgstr "03 · Sex CNC va ombor hisobi"
+
+msgid "04 · Site Surveys, QA & Mobile Field App"
+msgstr "04 · Obyekt oʻlchovlari, sifat nazorati va mobil ilova"
+
+msgid "1-Click BOM & Quote"
+msgstr "1 bosishda BOM va tijorat taklifi"
+
+msgid "1-Click Bill of Materials (BOM) generation"
+msgstr "1 bosishda materiallar spetsifikatsiyasi (BOM) yaratish"
+
+msgid "1-Click Branded Design Proposals"
+msgstr "1 bosishda brendlangan dizayn takliflari"
+
+msgid "1-Click Client Quotations, Sales Orders & Invoices"
+msgstr "1 bosishda mijoz takliflari, sotuv buyurtmalari va hisob-fakturalar"
+
 #: sahaab/www/index.html:78
 msgid "1-Click Cutlist → BOM → Quotation"
 msgstr "1 bosishda kesim ro'yxati → BOM → tijorat taklifi"
+
+msgid "1-Click Cutlist, BOM & Quote"
+msgstr "1 bosishda kesish xaritasi, BOM va taklif"
+
+msgid "1-Click Cutlists, BOMs & Client Quotations"
+msgstr "1 bosishda kesish xaritalari, BOM va mijoz takliflari"
 
 #: sahaab/www/pricing.html:29
 msgid "1-Click Workshop Cutlists, BOMs & Quotations"
 msgstr "1 bosishda ustaxona kesim ro'yxatlari, BOM va tijorat takliflari"
 
+msgid "1-click Workshop Cutlist & Takeoff Sheet + ERP Bill of Materials + Supplier Purchase Orders"
+msgstr "1 bosishda sex kesish xaritasi va sarf jadvali + ERP materiallar spetsifikatsiyasi + yetkazib beruvchilarga xarid buyurtmalari"
+
+msgid "1-click immutable Revision → Workshop Cutlist → ERP BOM → Client Quote"
+msgstr "1 bosishda oʻzgarmas reviziya → Sex kesish xaritasi → ERP BOM → Mijoz taklifi"
+
 #: sahaab/www/terms.html:16
 msgid "1. Your Intellectual Property & CAD Files"
 msgstr "1. Intellektual mulkingiz va CAD fayllaringiz"
 
-#: sahaab/templates/includes/marketing_footer.html:18 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+msgid "12 real-time KPIs covering active projects, 3D revisions, cutlists, work orders, open quotes, installations, and snags."
+msgstr "Faol loyihalar, 3D reviziyalar, kesish xaritalari, ish buyurtmalari, ochiq takliflar, oʻrnatishlar va kamchiliklarni qamrab oluvchi real vaqtdagi 12 ta KPI."
+
+#: sahaab/templates/includes/marketing_footer.html:18
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "14-Day Free Trial"
 msgstr "14 kunlik bepul sinov"
@@ -44,9 +85,18 @@ msgstr "14 kunlik bepul sinov"
 msgid "14-day free trial with full Browser 3D CAD Studio & ERP. No credit card required."
 msgstr "To'liq Brauzer 3D CAD Studio va ERP bilan 14 kunlik bepul sinov. Bank kartasi talab qilinmaydi."
 
+msgid "15 Steps"
+msgstr "15 pogʻona"
+
+msgid "16 Steps"
+msgstr "16 pogʻona"
+
 #: sahaab/www/terms.html:18
 msgid "2. Engineering Disclaimer"
 msgstr "2. Muhandislik bo'yicha ogohlantirish"
+
+msgid "20 Audited Studio Tools"
+msgstr "20 ta auditdan oʻtgan studiya vositasi"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:685
 msgid "2D AutoCAD .DXF Extrusion Height (mm)"
@@ -56,9 +106,21 @@ msgstr "2D AutoCAD .DXF ekstruziya balandligi (mm)"
 msgid "2D DXF polylines extrude cleanly into editable 3D millwork solids"
 msgstr "2D DXF polichiziqlari tahrirlanadigan 3D duradgorlik jismlariga aniq ekstruziya qilinadi"
 
+msgid "3,000 mm rise · 300° sweep"
+msgstr "3,000 mm koʻtarilish · 300° burilish"
+
+msgid "3,000 mm rise · 4,200 mm run"
+msgstr "3,000 mm koʻtarilish · 4,200 mm uzunlik"
+
+msgid "3,250 mm total rise"
+msgstr "3,250 mm umumiy koʻtarilish"
+
 #: sahaab/www/terms.html:20
 msgid "3. Subscriptions & Cancellation"
 msgstr "3. Obunalar va bekor qilish"
+
+msgid "3D CAD & AutoCAD Revision"
+msgstr "3D CAD va AutoCAD reviziyasi"
 
 #: sahaab/api/dashboard.py:39
 msgid "3D CAD Revisions"
@@ -71,10 +133,13 @@ msgid "3D CAD Scene & Parametric Spec"
 msgstr "3D CAD sahnasi va parametrik spetsifikatsiya"
 
 #. Label of a shortcut in the Sahaab Studio Workspace
-#: sahaab/sahaab/page/cad_studio/cad_studio.js:6 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:34
-#: sahaab/templates/includes/marketing_nav.html:8 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:6
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:34
+#: sahaab/templates/includes/marketing_nav.html:8 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "3D CAD Studio"
 msgstr "3D CAD Studio"
 
@@ -103,6 +168,12 @@ msgstr "3D bosma / CNC .STL"
 msgid "3D Scene JSON"
 msgstr "3D sahna JSON"
 
+msgid "3D Stair & Furniture Studio — Live Interactive Preview"
+msgstr "3D zina va mebel studiyasi — jonli interaktiv koʻrib chiqish"
+
+msgid "3D Stair Studio"
+msgstr "3D Zina Studiyasi"
+
 #. Label of the sec_pbr (Section Break) field in DocType 'Material & Finish
 #. Profile'
 #: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:87
@@ -113,14 +184,24 @@ msgstr "3D ko'rish oynasi PBR namunasi"
 msgid "3D Web Model .GLB"
 msgstr "3D veb-model .GLB"
 
-#: sahaab/templates/includes/marketing_nav.html:10 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "4 Bays"
+msgstr "4 seksiya"
+
+msgid "41 Lang"
+msgstr "41 til"
+
+#: sahaab/templates/includes/marketing_nav.html:10 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "41 Languages"
 msgstr "41 ta til"
 
-#: sahaab/templates/includes/marketing_footer.html:22 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:22
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "41 Languages & RTL"
 msgstr "41 ta til va RTL"
@@ -137,14 +218,38 @@ msgstr "41 ta til + to'liq arab/fors RTL"
 msgid "41 Languages · Full RTL Support"
 msgstr "41 ta til · To'liq RTL qo'llab-quvvatlash"
 
+msgid "41 languages natively supported + Arabic & Persian RTL"
+msgstr "41 ta tilni toʻliq qoʻllab-quvvatlash + arab va fors tillari uchun RTL"
+
+msgid "42 mm Slab"
+msgstr "42 mm plita"
+
+msgid "7 Parametric Builders"
+msgstr "7 ta parametrik konstruktor"
+
 #. Header text in the Sahaab Studio Workspace
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json
 msgid "<span class=\"h4\"><b>Sahaab Studio — Interior Design, 3D CAD &amp; Fabrication</b></span>"
 msgstr "<span class=\"h4\"><b>Sahaab Studio — Interyer dizayni, 3D CAD va ishlab chiqarish</b></span>"
 
+msgid "AI, Finance, Billing & Global"
+msgstr "AI, moliya, billing va xalqaro tizim"
+
+msgid "About"
+msgstr "Biz haqimizda"
+
+msgid "Absolutely. Every studio provisioned on sahaab.app receives its own subdomain (*.sahaab.app), isolated MariaDB database, and private file storage. Your CAD drawings, pricing markups, client list, and Sahaab Flow AI queries are never shared with other tenants."
+msgstr "Albatta. sahaab.app da yaratilgan har bir studiya oʻz subdomeniga (*.sahaab.app), izolyatsiyalangan MariaDB maʼlumotlar bazasiga va shaxsiy fayl omboriga ega boʻladi. Sizning CAD chizmalaringiz, narx ustamalaringiz, mijozlar roʻyxatingiz va Sahaab Flow AI soʻrovlaringiz hech qachon boshqa foydalanuvchilar bilan boʻlishilmaydi."
+
+msgid "Accurate Industry Translation"
+msgstr "Aniq sohaviy tarjima"
+
 #: sahaab/public/js/sahaab-forms.js:47
 msgid "Actions"
 msgstr "Harakatlar"
+
+msgid "Activate"
+msgstr "Faollashtirish"
 
 #. Option for the 'Status' (Select) field in DocType 'Sahaab Flow Conversation'
 #: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:33
@@ -158,6 +263,9 @@ msgstr "Faol 3D CAD muhandislik xulosasi"
 #: sahaab/api/dashboard.py:33
 msgid "Active Design Projects"
 msgstr "Faol dizayn loyihalari"
+
+msgid "Active Projects"
+msgstr "Faol loyihalar"
 
 #. Label of the active_revision (Link) field in DocType 'Interior Design
 #. Project'
@@ -173,22 +281,55 @@ msgstr "Faol ish buyurtmalari"
 msgid "Active Workspace Plan"
 msgstr "Faol ish maydoni tarifi"
 
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "All"
+msgstr "Barchasi"
+
 #: sahaab/sahaab/doctype/site_installation/site_installation.py:12
 #, python-brace-format
 msgid "All required installation QA checklist items must Pass before handover: {0}"
 msgstr "Topshirishdan oldin barcha majburiy o'rnatish QA tekshiruv ro'yxati bandlari «O'tdi» bo'lishi kerak: {0}"
 
-#: sahaab/templates/includes/marketing_footer.html:34 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:34
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "All rights reserved."
 msgstr "Barcha huquqlar himoyalangan."
 
 #: sahaab/www/privacy.html:19
 msgid "All traffic is encrypted via TLS. For data export or deletion requests, contact privacy@sahaab.app."
+msgstr "Barcha trafik TLS orqali shifrlanadi. Ma'lumotlarni eksport qilish yoki o'chirish so'rovlari uchun privacy@sahaab.app manziliga murojaat qiling."
+
+msgid "American Black Walnut"
+msgstr "Amerika qora yongʻogʻi"
+
+msgid ""
+"American Black Walnut (32 mm) Takeoff\n"
+"• Net Area: 18.00 m²\n"
+"• Workshop Waste Factor (15%): +2.70 m² → Gross 20.70 m²\n"
+"• Standard Rate: $240.00 / m²\n"
+"• Estimated Material Cost: $4,968.00\n"
+"• Suggested Client Quote (45% markup): $7,203.60"
 msgstr ""
-"Barcha trafik TLS orqali shifrlanadi. Ma'lumotlarni eksport qilish yoki o'chirish so'rovlari uchun privacy@sahaab.app"
-" manziliga murojaat qiling."
+"Amerika qora yongʻogʻi (32 mm) sarf hisobi\n"
+"• Sof yuza: 18.00 m²\n"
+"• Sex chiqindi koeffitsiyenti (15%): +2.70 m² → Umumiy 20.70 m²\n"
+"• Standart narx: $240.00 / m²\n"
+"• Taxminiy material xarajati: $4,968.00\n"
+"• Tavsiya etilgan mijoz taklifi (45% ustama): $7,203.60"
+
+msgid "American Black Walnut (32 mm) Takeoff\\n• Net Area: 18.00 m²\\n• Workshop Waste Factor (15%): +2.70 m² → Gross 20.70 m²\\n• Standard Rate: $240.00 / m²\\n• Estimated Material Cost: $4,968.00\\n• Suggested Client Quote (45% markup): $7,203.60"
+msgstr "Amerika qora yongʻogʻi (32 mm) sarf hisobi\\n• Sof yuza: 18.00 m²\\n• Sex chiqindi koeffitsiyenti (15%): +2.70 m² → Umumiy 20.70 m²\\n• Standart narx: $240.00 / m²\\n• Taxminiy material xarajati: $4,968.00\\n• Tavsiya etilgan mijoz taklifi (45% ustama): $7,203.60"
+
+msgid "American Walnut"
+msgstr "Amerika yongʻogʻi"
+
+msgid "American Walnut & Tempered Glass"
+msgstr "Amerika yongʻogʻi va toblangan shisha"
 
 #. Label of the amount (Currency) field in DocType 'Cutlist Line Item'
 #. Label of the amount (Currency) field in DocType 'Sahaab Approval Request'
@@ -202,10 +343,16 @@ msgstr ""
 msgid "Amount"
 msgstr "Miqdori"
 
+msgid "An audited architectural & ERP copilot docked right inside Desk"
+msgstr "Toʻgʻridan-toʻgʻri ishchi panelga oʻrnatilgan auditdan oʻtgan arxitektura va ERP yordamchisi"
+
 #. Label of the approval_rule (Link) field in DocType 'Sahaab Approval Request'
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:34
 msgid "Approval Rule"
 msgstr "Tasdiqlash qoidasi"
+
+msgid "Approval Rules & Margin Protection"
+msgstr "Tasdiqlash qoidalari va marjani himoya qilish"
 
 #. Label of the approval_sla_hours (Int) field in DocType 'Sahaab Approval
 #. Rule'
@@ -251,10 +398,16 @@ msgstr "Tasdiqlovchi roli"
 msgid "Architectural 3D Design Proposal"
 msgstr "Me'moriy 3D dizayn taklifi"
 
+msgid "Architectural Craft Meets ERP Precision"
+msgstr "Arxitektura mahorati va ERP aniqligi uygʻunligi"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Architectural Element"
 msgstr "Me'moriy element"
+
+msgid "Architectural Lexicon"
+msgstr "Arxitektura lugʻati"
 
 #. Option for the 'Design Category' (Select) field in DocType 'Interior Design
 #. Project'
@@ -275,6 +428,9 @@ msgstr "Me'moriy andoza"
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:85
 msgid "Architectural Style"
 msgstr "Me'moriy uslub"
+
+msgid "Architectural Timber & Glass"
+msgstr "Arxitektura yogʻochi va shisha"
 
 #. Option for the 'Client Type' (Select) field in DocType 'Interior Client
 #. Profile'
@@ -301,13 +457,17 @@ msgstr "Maydon m²"
 msgid "Arguments JSON"
 msgstr "Argumentlar JSON"
 
+msgid "Assembly"
+msgstr "Yigʻish"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:582
 #, python-brace-format
 msgid "Assembly Collision Check ({0} overlaps)"
 msgstr "Yig'ma to'qnashuv tekshiruvi ({0} ta kesishish)"
 
 #. Label of the asset_name (Data) field in DocType 'CAD Model Asset'
-#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:26 sahaab/sahaab/page/cad_studio/cad_studio.js:1140
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:26
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1140
 msgid "Asset Name"
 msgstr "Aktiv nomi"
 
@@ -334,10 +494,12 @@ msgstr "Yordamchi"
 msgid "Attempts"
 msgstr "Urinishlar"
 
-#: sahaab/api/banking.py:16 sahaab/api/banking.py:46 sahaab/api/banking.py:87 sahaab/api/billing.py:60
-#: sahaab/api/billing.py:88 sahaab/api/cad_studio.py:18 sahaab/api/dashboard.py:28 sahaab/api/data_import.py:44
-#: sahaab/api/data_import.py:62 sahaab/api/setup_wizard.py:16 sahaab/api/setup_wizard.py:43 sahaab/flow/agents.py:23
-#: sahaab/flow/tools.py:29
+#: sahaab/api/banking.py:16 sahaab/api/banking.py:46 sahaab/api/banking.py:87
+#: sahaab/api/billing.py:60 sahaab/api/billing.py:88
+#: sahaab/api/cad_studio.py:18 sahaab/api/dashboard.py:28
+#: sahaab/api/data_import.py:44 sahaab/api/data_import.py:62
+#: sahaab/api/setup_wizard.py:16 sahaab/api/setup_wizard.py:43
+#: sahaab/flow/agents.py:23 sahaab/flow/tools.py:29
 msgid "Authentication required"
 msgstr "Autentifikatsiya talab qilinadi"
 
@@ -350,6 +512,9 @@ msgstr "Kesim ro'yxatini ERPNext BOM bilan avtomatik sinxronlash"
 msgid "AutoCAD .DXF (2D/3D)"
 msgstr "AutoCAD .DXF (2D/3D)"
 
+msgid "AutoCAD .DXF / .DWG"
+msgstr "AutoCAD .DXF / .DWG"
+
 #: sahaab/www/index.html:33
 msgid "AutoCAD .DXF / .DWG & .STEP / .FCStd"
 msgstr "AutoCAD .DXF / .DWG va .STEP / .FCStd"
@@ -358,13 +523,32 @@ msgstr "AutoCAD .DXF / .DWG va .STEP / .FCStd"
 msgid "AutoCAD .DXF / .DWG & .STEP Import"
 msgstr "AutoCAD .DXF / .DWG va .STEP importi"
 
+msgid "AutoCAD .DXF / .DWG & .STEP Support"
+msgstr "AutoCAD .DXF / .DWG va .STEP qoʻllab-quvvatlashi"
+
+msgid "Automated Millimeter Cutlists"
+msgstr "Avtomatlashtirilgan millimetrli kesish xaritalari"
+
+msgid "Automated Workshop Cutlist & Takeoff Sheets (mm)"
+msgstr "Avtomatlashtirilgan sex kesish xaritasi va sarf jadvallari (mm)"
+
+msgid "Automatic Arabic & Persian RTL"
+msgstr "Avtomatik arabcha va forscha RTL"
+
+msgid "Automatically adds timber, veneer, and glass waste percentages before raising Purchase Orders."
+msgstr "Xarid buyurtmalarini yaratishdan oldin yogʻoch, shpon va shisha chiqindi foizlarini avtomatik qoʻshadi."
+
+msgid "Available slot"
+msgstr "Boʻsh vaqt oraligʻi"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:53
 msgid "Awaiting Client Sign-Off"
 msgstr "Mijoz imzosini kutmoqda"
 
 #. Label of a Link in the Sahaab Studio Workspace
-#: sahaab/public/js/sahaab-forms.js:41 sahaab/sahaab/page/cad_studio/cad_studio.js:1129
+#: sahaab/public/js/sahaab-forms.js:41
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1129
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:19
 msgid "BOM"
 msgstr "BOM"
@@ -403,19 +587,30 @@ msgstr "Bank operatsiyasi"
 msgid "Bank statement imported"
 msgstr "Bank ko'chirmasi import qilindi"
 
+msgid "Before Sahaab"
+msgstr "Sahaab dan oldin"
+
 #: sahaab/www/privacy.html:15
-msgid ""
-"Bekheet LLC respects your studio's confidentiality. Every Sahaab workspace runs with an isolated database and tenant "
-"storage directory."
-msgstr ""
-"Bekheet LLC studiyangiz maxfiyligini hurmat qiladi. Har bir Sahaab ish maydoni izolyatsiya qilingan ma'lumotlar "
-"bazasi va alohida saqlash katalogi bilan ishlaydi."
+msgid "Bekheet LLC respects your studio's confidentiality. Every Sahaab workspace runs with an isolated database and tenant storage directory."
+msgstr "Bekheet LLC studiyangiz maxfiyligini hurmat qiladi. Har bir Sahaab ish maydoni izolyatsiya qilingan ma'lumotlar bazasi va alohida saqlash katalogi bilan ishlaydi."
+
+msgid "Bespoke Dining Tables, Wardrobes & Acoustic Wall Slats"
+msgstr "Buyurtma ovqatlanish stollari, shkaflar va akustik devor reykalar"
 
 #. Option for the 'Design Category' (Select) field in DocType 'Interior Design
 #. Project'
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
 msgid "Bespoke Furniture"
 msgstr "Buyurtma asosidagi mebel"
+
+msgid "Bespoke Furniture & Millwork"
+msgstr "Buyurtma mebel va duradgorlik buyumlari"
+
+msgid "Bespoke floating American Walnut and low-iron tempered glass architectural staircase with matte-black steel stringer"
+msgstr "Mat qora poʻlat kosourli, Amerika yongʻogʻi va kam temirli toblangan shishadan yasalgan buyurtma konsol arxitektura zinasi"
+
+msgid "Billing Email"
+msgstr "Toʻlovlar uchun elektron pochta"
 
 #. Option for the 'Wall / Slab Structure' (Select) field in DocType 'Site
 #. Survey'
@@ -428,25 +623,84 @@ msgstr "Blok terish / G'isht ishlari"
 msgid "Blondel 2R+G = {0} mm (recommended 600–650 mm)."
 msgstr "Blondel 2R+G = {0} mm (tavsiya etilgan: 600–650 mm)."
 
+msgid ""
+"Blondel Comfort Check — PASS\n"
+"• Riser Height (R): 188.2 mm (comfortable residential range)\n"
+"• Going Depth (G): 275.0 mm (16 goings)\n"
+"• Blondel Formula (2R + G): 651.5 mm (within 600–655 mm comfort envelope)\n"
+"• Pitch Angle: 34.4°\n"
+"\n"
+"Recommendation: Ready to lock Design Revision & generate CNC stringer + tread cutlist."
+msgstr ""
+"Blondel qulaylik tekshiruvi — OʻTDI\n"
+"• Pogʻona balandligi (R): 188.2 mm (turar joy uchun qulay diapazon)\n"
+"• Pogʻona chuqurligi (G): 275.0 mm (16 ta pogʻona)\n"
+"• Blondel formulasi (2R + G): 651.5 mm (600–655 mm qulaylik oraligʻida)\n"
+"• Nishab burchagi: 34.4°\n"
+"\n"
+"Tavsiya: Dizayn reviziyasini qulflash hamda CNC kosour + pogʻona kesish xaritasini yaratishga tayyor."
+
+msgid "Blondel Comfort Check — PASS\\n• Riser Height (R): 188.2 mm (comfortable residential range)\\n• Going Depth (G): 275.0 mm (16 goings)\\n• Blondel Formula (2R + G): 651.5 mm (within 600–655 mm comfort envelope)\\n• Pitch Angle: 34.4°\\n\\nRecommendation: Ready to lock Design Revision & generate CNC stringer + tread cutlist."
+msgstr "Blondel qulaylik tekshiruvi — OʻTDI\\n• Pogʻona balandligi (R): 188.2 mm (turar joy uchun qulay diapazon)\\n• Pogʻona chuqurligi (G): 275.0 mm (16 ta pogʻona)\\n• Blondel formulasi (2R + G): 651.5 mm (600–655 mm qulaylik oraligʻida)\\n• Nishab burchagi: 34.4°\\n\\nTavsiya: Dizayn reviziyasini qulflash hamda CNC kosour + pogʻona kesish xaritasini yaratishga tayyor."
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:793
 msgid "Blondel Stair Engineering"
 msgstr "Blondel zina muhandisligi"
+
+msgid "Blondel's Law (2R+G) staircase engineering validator"
+msgstr "Blondel qonuni (2R+G) boʻyicha zina muhandislik tekshiruvchisi"
 
 #: sahaab/sahaab/page/overview/overview.js:22
 msgid "Board m², linear metal, glass takeoffs synced to ERPNext BOM & Quotations"
 msgstr "Plita m², chiziqli metall va shisha hisoblari ERPNext BOM va tijorat takliflariga sinxronlanadi"
 
+msgid "Book a walkthrough"
+msgstr "Taqdimotga yozilish"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:310
 msgid "Box"
 msgstr "Quti"
+
+msgid "Branded Design Proposal & Site Handover PDFs"
+msgstr "Brendlangan dizayn taklifi va obyekt topshirish PDF hujjatlari"
+
+msgid "Branded PDF Design Proposals & Client Quotations with exact timber, glass, and metal specs"
+msgstr "Yogʻoch, shisha va metallning aniq xususiyatlari keltirilgan brendlangan PDF dizayn takliflari va mijoz smetalari"
+
+msgid "Branded PDF Site Handover Certificate with dual supervisor + client sign-off blocks"
+msgstr "Boshqaruvchi va mijozning ikki tomonlama imzo bloklariga ega brendlangan PDF obyekt topshirish dalolatnomasi"
+
+msgid "Branded Proposal PDFs"
+msgstr "Brendlangan PDF takliflar"
+
+msgid "Branded Workshop Cutlist PDF for shop supervisors"
+msgstr "Sex ustalari uchun brendlangan PDF kesish xaritasi"
+
+msgid "Brass Hardware"
+msgstr "Latun furnitura"
+
+msgid "Brass Plinth"
+msgstr "Latun sokol"
+
+msgid "Brass Pulls"
+msgstr "Latun dastalar"
+
+msgid "Browser 3D CAD"
+msgstr "Brauzer 3D CAD"
+
+msgid "Browser 3D CAD & AutoCAD"
+msgstr "Brauzer 3D CAD va AutoCAD"
 
 #: sahaab/www/index.html:20
 msgid "Browser 3D CAD + Full Interior & Workshop ERP · 41 Languages"
 msgstr "Brauzerda 3D CAD + To'liq interyer va ustaxona ERP · 41 ta til"
 
-#: sahaab/sahaab/page/overview/overview.js:19 sahaab/templates/includes/marketing_footer.html:15
-#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33 sahaab/www/index.html:162 sahaab/www/pricing.html:71
-#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+#: sahaab/sahaab/page/overview/overview.js:19
+#: sahaab/templates/includes/marketing_footer.html:15
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Browser 3D CAD Studio"
 msgstr "Brauzer 3D CAD Studio"
 
@@ -454,24 +708,43 @@ msgstr "Brauzer 3D CAD Studio"
 msgid "Browser 3D CAD Studio (.DXF, .OBJ, .STL, .GLB)"
 msgstr "Brauzer 3D CAD Studio (.DXF, .OBJ, .STL, .GLB)"
 
+msgid "Browser 3D CAD Studio + AutoCAD .DXF/.DWG/.STEP import on any device"
+msgstr "Istalgan qurilmada brauzer 3D CAD studiyasi + AutoCAD .DXF/.DWG/.STEP importi"
+
+msgid "Browser 3D Stair Studio (.DXF, .OBJ, .STL, .GLB)"
+msgstr "Brauzer 3D Zina Studiyasi (.DXF, .OBJ, .STL, .GLB)"
+
 #. Option for the 'CAD Engine' (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
 msgid "Browser Three.js"
 msgstr "Brauzer Three.js"
 
-#: sahaab/templates/includes/marketing_footer.html:10 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:10
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
-msgid ""
-"Browser-based 3D CAD & Complete ERP for interior design studios, bespoke staircase makers, custom furniture "
-"workshops, and architectural millwork teams."
-msgstr ""
-"Interyer dizayni studiyalari, buyurtma zina ishlab chiqaruvchilar, maxsus mebel ustaxonalari va me'moriy duradgorlik "
-"jamoalari uchun brauzerda ishlaydigan 3D CAD va to'liq ERP."
+msgid "Browser-based 3D CAD & Complete ERP for interior design studios, bespoke staircase makers, custom furniture workshops, and architectural millwork teams."
+msgstr "Interyer dizayni studiyalari, buyurtma zina ishlab chiqaruvchilar, maxsus mebel ustaxonalari va me'moriy duradgorlik jamoalari uchun brauzerda ishlaydigan 3D CAD va to'liq ERP."
+
+msgid "Brushed Brass"
+msgstr "Choʻtkalangan latun"
+
+msgid "Build from verified millimeter cutlists with zero drawing ambiguity"
+msgstr "Chizmalarda hech qanday noaniqliksiz, tekshirilgan millimetrli kesish xaritalari asosida ishlab chiqaring"
 
 #: sahaab/www/index.html:89
 msgid "Built for Every Stage from Laser Survey to Site Handover"
 msgstr "Lazer o'lchovidan obyekt topshirishgacha bo'lgan har bir bosqich uchun yaratilgan"
+
+msgid "Built for Every Team Member"
+msgstr "Jamoaning har bir aʼzosi uchun yaratilgan"
+
+msgid "Built-in Sahaab Flow AI (Ctrl+I), Bank Reconciliation & 41 languages with RTL"
+msgstr "Oʻrnatilgan Sahaab Flow AI (Ctrl+I), bank koʻchirmalarini solishtirish va RTL li 41 ta til"
+
+msgid "CAD & Configuration"
+msgstr "CAD va konfiguratsiya"
 
 #. Label of the engine (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:48
@@ -486,6 +759,9 @@ msgstr "CAD dvigateli xatosi"
 #, python-brace-format
 msgid "CAD Engine conversion failed: {0}"
 msgstr "CAD dvigatelida konvertatsiya amalga oshmadi: {0}"
+
+msgid "CAD Export for CNC & 3D Print"
+msgstr "CNC va 3D bosib chiqarish uchun CAD eksporti"
 
 #. Label of the source_format (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:41
@@ -519,6 +795,30 @@ msgstr "CAD modellar kutubxonasi"
 msgid "CAD Source File"
 msgstr "CAD manba fayli"
 
+msgid "CNC & Joinery Floor"
+msgstr "CNC va duradgorlik sexi"
+
+msgid "CNC Fabrication Work Orders & stock consumption"
+msgstr "CNC ishlab chiqarish ish buyurtmalari va material sarfi"
+
+msgid "CNC Work Orders"
+msgstr "CNC ish buyurtmalari"
+
+msgid "CNC Work Orders, Multi-Warehouse Stock & Purchasing"
+msgstr "CNC ish buyurtmalari, koʻp omborli zaxira va xaridlar"
+
+msgid "CNC Workshop & Site Handover"
+msgstr "CNC sexi va obyektni topshirish"
+
+msgid "CNC fabrication Work Orders with production progress, material issue & cost variance"
+msgstr "Ishlab chiqarish jarayoni, material berilishi va xarajat farqlarini aks ettiruvchi CNC ish buyurtmalari"
+
+msgid "CSV Bank Statement Reconciliation"
+msgstr "CSV bank koʻchirmalarini solishtirish"
+
+msgid "CSV Bank Statement import & invoice reconciliation"
+msgstr "CSV bank koʻchirmasini import qilish va hisob-fakturalarni solishtirish"
+
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:69
 msgid "CSV Content"
 msgstr "CSV tarkibi"
@@ -534,6 +834,9 @@ msgstr "Shkaf moduli"
 msgid "Cached Preview Mesh JSON"
 msgstr "Keshlangan ko'rish to'ri JSON"
 
+msgid "CadQuery & FreeCAD .DWG / .STEP / .IGES / .FCStd worker"
+msgstr "CadQuery va FreeCAD .DWG / .STEP / .IGES / .FCStd ishlovchisi"
+
 #: sahaab/www/pricing.html:44
 msgid "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd Engine"
 msgstr "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd dvigateli"
@@ -542,6 +845,12 @@ msgstr "CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd dvigateli"
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
 msgid "CadQuery / OCCT"
 msgstr "CadQuery / OCCT"
+
+msgid "Can we import existing AutoCAD .DXF, .DWG, and FreeCAD .STEP models?"
+msgstr "Mavjud AutoCAD .DXF, .DWG va FreeCAD .STEP modellarini import qila olamizmi?"
+
+msgid "Cancel & Return"
+msgstr "Bekor qilish va qaytish"
 
 #. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
 #. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
@@ -554,12 +863,11 @@ msgid "Cancelled"
 msgstr "Bekor qilindi"
 
 #: sahaab/www/index.html:96
-msgid ""
-"Capture floor-to-floor heights, slab thicknesses, opening dimensions, and site photos on mobile so CAD designers "
-"start from verified millimeter tolerances."
-msgstr ""
-"CAD dizaynerlari tasdiqlangan millimetr aniqligidan boshlashlari uchun mobil ilovada qavatlararo balandliklar, plita "
-"qalinligi, teshik o'lchamlari va obyekt fotosuratlarini qayd eting."
+msgid "Capture floor-to-floor heights, slab thicknesses, opening dimensions, and site photos on mobile so CAD designers start from verified millimeter tolerances."
+msgstr "CAD dizaynerlari tasdiqlangan millimetr aniqligidan boshlashlari uchun mobil ilovada qavatlararo balandliklar, plita qalinligi, teshik o'lchamlari va obyekt fotosuratlarini qayd eting."
+
+msgid "Capture laser site surveys and close handovers cleanly on mobile"
+msgstr "Mobil qurilmada lazerli obyekt oʻlchovlarini oling va topshirishlarni tartibli yakunlang"
 
 #. Label of the category (Select) field in DocType 'Material Finish Profile'
 #: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:41
@@ -571,6 +879,9 @@ msgstr "Kategoriya"
 msgid "Centimeters (cm)"
 msgstr "Santimetr (cm)"
 
+msgid "Check Blondel staircase comfort for 3,200 mm rise, 4,400 mm run, 17 risers"
+msgstr "3,200 mm koʻtarilish, 4,400 mm uzunlik va 17 ta pogʻona uchun Blondel zina qulayligini tekshirish"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:348
 msgid "Check Collisions"
 msgstr "To'qnashuvlarni tekshirish"
@@ -579,6 +890,9 @@ msgstr "To'qnashuvlarni tekshirish"
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:97
 msgid "Checklist Items"
 msgstr "Tekshiruv ro'yxati bandlari"
+
+msgid "Checkout Unavailable"
+msgstr "Toʻlov vaqtincha mavjud emas"
 
 #: sahaab/www/checkout.html:6
 msgid "Checkout — Sahaab Studio"
@@ -593,11 +907,12 @@ msgstr "CAD faylini tanlash"
 msgid "Clear width {0} mm is narrow; minimum 900 mm recommended for residential stairs."
 msgstr "Sof kenglik {0} mm tor; turar-joy zinalari uchun kamida 900 mm tavsiya etiladi."
 
+msgid "Click a prompt to preview audited Flow AI execution"
+msgstr "Auditdan oʻtgan Flow AI bajarilishini koʻrish uchun soʻrovni bosing"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:451
 msgid "Click any part in the 3D viewport or Parts Tree to inspect materials, position, rotation, and scale."
-msgstr ""
-"Materiallar, joylashuv, burilish va masshtabni ko'rish uchun 3D ko'rish oynasidagi yoki Qismlar daraxtidagi istalgan "
-"qismni bosing."
+msgstr "Materiallar, joylashuv, burilish va masshtabni ko'rish uchun 3D ko'rish oynasidagi yoki Qismlar daraxtidagi istalgan qismni bosing."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:995
 msgid "Click first 3D surface point..."
@@ -644,6 +959,9 @@ msgstr "Mijoz tasdiqlagan"
 msgid "Client Handover Sign-Off"
 msgstr "Mijozga topshirish imzosi"
 
+msgid "Client Proposal & Quotation"
+msgstr "Mijoz taklifi va smetasi"
+
 #. Label of the client_signoff_name (Data) field in DocType 'Site Installation'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:108
 msgid "Client Representative Name"
@@ -664,10 +982,19 @@ msgstr "Mijoz turi"
 msgid "Clients & Site Execution"
 msgstr "Mijozlar va obyektda ijro"
 
+msgid "Clients & Sites"
+msgstr "Mijozlar va obyektlar"
+
+msgid "Close navigation"
+msgstr "Navigatsiyani yopish"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56
 msgid "Closed"
 msgstr "Yopiq"
+
+msgid "Collision checker + immutable Design Revisions with auto-captured 3D proposal renders"
+msgstr "Toʻqnashuvlarni tekshirgich + avtomatik olinadigan 3D taklif renderlariga ega oʻzgarmas dizayn reviziyalari"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:311
 msgid "Column"
@@ -696,6 +1023,15 @@ msgstr "Tijorat obyektlarini pardozlash pudratchisi"
 msgid "Company"
 msgstr "Kompaniya"
 
+msgid "Compare Plans →"
+msgstr "Tariflarni taqqoslash →"
+
+msgid "Compare plans & pricing"
+msgstr "Tariflar va narxlarni taqqoslash"
+
+msgid "Complete Platform Specification"
+msgstr "Platformaning toʻliq texnik tavsifi"
+
 #. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
 #. Option for the 'Status' (Select) field in DocType 'Interior Design Project'
 #. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
@@ -713,7 +1049,8 @@ msgid "Completed On"
 msgstr "Tugallangan sana"
 
 #. Label of the asset_role (Select) field in DocType 'CAD Model Asset'
-#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:33 sahaab/sahaab/page/cad_studio/cad_studio.js:871
+#: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:33
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:871
 msgid "Component Role"
 msgstr "Komponent roli"
 
@@ -727,6 +1064,9 @@ msgstr "Yig'ma tuzish"
 msgid "Computed Cutlist JSON"
 msgstr "Hisoblangan kesim ro'yxati JSON"
 
+msgid "Configure Straight, L-Shape, U-Shape, and Spiral staircases directly in your browser with millimeter snapping, Move/Rotate/Scale gizmos, exploded assembly views, and 3D point-to-point distance measurement — or drop existing AutoCAD .DXF/.DWG and .STEP drawings onto the canvas."
+msgstr "Toʻgʻri, L-simon, U-simon va spiral zinalarni millimetrli bogʻlash, koʻchirish/burish/masshtablash gizmolar, yigʻma qismlar koʻrinishi va 3D nuqtadan-nuqtaga masofa oʻlchash yordamida toʻgʻridan-toʻgʻri brauzerda sozlang — yoki mavjud AutoCAD .DXF/.DWG va .STEP chizmalarini ish maydoniga tashlang."
+
 #: sahaab/www/setup.html:33
 msgid "Configure Your Interior & 3D CAD Studio"
 msgstr "Interyer va 3D CAD studiyangizni sozlang"
@@ -735,9 +1075,17 @@ msgstr "Interyer va 3D CAD studiyangizni sozlang"
 msgid "Configure a default Company before generating ERPNext BOMs or Quotations."
 msgstr "ERPNext BOM yoki tijorat takliflarini yaratishdan oldin standart kompaniyani sozlang."
 
-#: sahaab/templates/includes/marketing_nav.html:12 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Connected 3D Stair Studio & ERP workspace for staircase builders, interior design studios, and custom joinery workshops."
+msgstr "Zina ishlab chiqaruvchilar, interyer dizayn studiyalari va buyurtma duradgorlik sexlari uchun oʻzaro bogʻlangan 3D Zina Studiyasi va ERP ish maydoni."
+
+msgid "Consistent native-language experience across your studio workspace, Setup Wizard, transactional emails, printed proposals, and mobile app."
+msgstr "Studiya ish maydoni, sozlash ustasi, tranzaksiyaviy xatlar, bosma takliflar va mobil ilova boʻylab bir xil ona tili tajribasi."
+
+#: sahaab/templates/includes/marketing_nav.html:12 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Contact"
 msgstr "Aloqa"
 
@@ -751,8 +1099,10 @@ msgstr "Aloqa uchun elektron pochta"
 msgid "Contact Phone"
 msgstr "Aloqa telefoni"
 
-#: sahaab/templates/includes/marketing_footer.html:23 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:23
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Contact Sales"
 msgstr "Savdo bo'limi bilan bog'lanish"
@@ -776,6 +1126,12 @@ msgstr "To'lovga o'tish"
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:17
 msgid "Conversation"
 msgstr "Suhbat"
+
+msgid "Convert accepted CAD quotations to Sales Orders and track deposit, pre-delivery, and handover invoices."
+msgstr "Tasdiqlangan CAD takliflarini sotuv buyurtmalariga aylantiring hamda avans, yetkazib berishdan oldingi va topshirish hisob-fakturalarini kuzating."
+
+msgid "Convert the approved revision into a millimeter Workshop Cutlist Sheet and ERP Bill of Materials for timber slabs, tempered glass, and steel."
+msgstr "Tasdiqlangan reviziyani yogʻoch plitalar, toblangan shisha va poʻlat uchun millimetrli sex kesish xaritasi va ERP materiallar spetsifikatsiyasiga aylantiring."
 
 #: sahaab/sahaab/page/overview/overview.js:50
 msgid "Core studio workflows"
@@ -822,9 +1178,15 @@ msgstr "Valyuta"
 msgid "Current Plan"
 msgstr "Joriy tarif"
 
+msgid "Current Project Focus / 3D Spec"
+msgstr "Joriy loyiha fokusi / 3D spetsifikatsiya"
+
 #: sahaab/www/pricing.html:63
 msgid "Custom Branded PDF Proposals & Handover Certificates"
 msgstr "Brendlangan maxsus PDF takliflar va topshirish sertifikatlari"
+
+msgid "Custom solid European White Oak dining table with matte-black steel plinth legs, brass reveal, and fluted architectural millwork cabinetry"
+msgstr "Mat qora poʻlat sokol oyoqlari, latun hoshiyasi va frezerlangan arxitektura shkaflariga ega Yevropa oq emanidan yasalgan buyurtma ovqatlanish stoli"
 
 #. Label of the customer (Link) field in DocType 'Interior Client Profile'
 #. Label of the customer (Link) field in DocType 'Interior Design Project'
@@ -832,7 +1194,8 @@ msgstr "Brendlangan maxsus PDF takliflar va topshirish sertifikatlari"
 #. Label of the customer (Link) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:24
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:54
-#: sahaab/sahaab/doctype/site_installation/site_installation.json:43 sahaab/sahaab/doctype/site_survey/site_survey.json:37
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:43
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:37
 msgid "Customer"
 msgstr "Mijoz"
 
@@ -843,13 +1206,6 @@ msgstr "Kesim ro'yxati"
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:426
 msgid "Cutlist & BOM"
 msgstr "Kesim ro'yxati va BOM"
-
-#. Name of a DocType
-#. Label of a Link in the Sahaab Studio Workspace
-#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:125
-#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:18
-msgid "Cutlist Takeoff Sheet"
-msgstr "Kesim va material hisobi varag'i"
 
 #. Name of a DocType
 #: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:106
@@ -867,9 +1223,19 @@ msgstr "Kesim qatorlari"
 msgid "Cutlist Parts"
 msgstr "Kesim qismlari"
 
+#. Name of a DocType
+#. Label of a Link in the Sahaab Studio Workspace
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:125
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:18
+msgid "Cutlist Takeoff Sheet"
+msgstr "Kesim va material hisobi varag'i"
+
 #: sahaab/flow/tools.py:109
 msgid "Cutlist sheet not found"
 msgstr "Kesim varag'i topilmadi"
+
+msgid "Cutlists, BOMs & Fabrication"
+msgstr "Kesish xaritalari, BOM va ishlab chiqarish"
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
@@ -884,6 +1250,9 @@ msgstr "DWG"
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
 msgid "DXF"
 msgstr "DXF"
+
+msgid "Dashboard"
+msgstr "Boshqaruv paneli"
 
 #: sahaab/www/privacy.html:16
 msgid "Data We Collect"
@@ -923,6 +1292,9 @@ msgstr "Standart CAD birliklari"
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:25
 msgid "Default Material Waste Factor (%)"
 msgstr "Standart material chiqindi koeffitsienti (%)"
+
+msgid "Delete Demo Data"
+msgstr "Demo maʼlumotlarni oʻchirish"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:918
 msgid "Delete Part"
@@ -996,14 +1368,12 @@ msgstr "Dizayn ustaxonasi"
 msgid "Design Workshop ($129/mo)"
 msgstr "Dizayn ustaxonasi ($129/oy)"
 
+msgid "Design bespoke staircases, custom furniture, and cabinetry in 3D CAD — then quote, fabricate, and hand over on site in one workspace."
+msgstr "3D CAD da buyurtma zinalar, individual mebel va shkaflarni loyihalang — soʻngra bitta ish maydonida smeta tuzing, ishlab chiqaring va obyektda topshiring."
+
 #: sahaab/www/index.html:7
-msgid ""
-"Design bespoke staircases, custom furniture, and cabinetry right in your browser, import AutoCAD .DXF/.DWG and .STEP "
-"models, and generate cutlists, BOMs, quotations, work orders, and site handovers in one platform."
-msgstr ""
-"Brauzeringizda buyurtma zinalar, maxsus mebellar va shkaflarni loyihalang, AutoCAD .DXF/.DWG va .STEP modellarini "
-"import qiling hamda bitta platformada kesim ro'yxatlari, BOMlar, tijorat takliflari, ish buyurtmalari va obyekt "
-"topshirish hujjatlarini yarating."
+msgid "Design bespoke staircases, custom furniture, and cabinetry right in your browser, import AutoCAD .DXF/.DWG and .STEP models, and generate cutlists, BOMs, quotations, work orders, and site handovers in one platform."
+msgstr "Brauzeringizda buyurtma zinalar, maxsus mebellar va shkaflarni loyihalang, AutoCAD .DXF/.DWG va .STEP modellarini import qiling hamda bitta platformada kesim ro'yxatlari, BOMlar, tijorat takliflari, ish buyurtmalari va obyekt topshirish hujjatlarini yarating."
 
 #: sahaab/www/index.html:23
 msgid "Design in 3D CAD."
@@ -1012,6 +1382,9 @@ msgstr "3D CADda loyihalang."
 #: sahaab/sahaab/page/overview/overview.js:33
 msgid "Design in 3D. Fabricate with precision."
 msgstr "3Dda loyihalang. Aniqlik bilan ishlab chiqaring."
+
+msgid "Design in browser 3D CAD, import AutoCAD .DXF/.DWG & .STEP files, generate CNC cutlists, BOMs, quotations, work orders, and coordinate site handovers — powered by Sahaab Flow AI in 41 languages."
+msgstr "Brauzer 3D CAD da loyihalang, AutoCAD .DXF/.DWG va .STEP fayllarini import qiling, CNC kesish xaritalari, BOM, tijorat takliflari, ish buyurtmalarini yarating va obyekt topshirishlarini muvofiqlashtiring — 41 tilda Sahaab Flow AI quvvati bilan."
 
 #: sahaab/templates/emails/new_user.html:8
 msgid "Designer"
@@ -1022,16 +1395,32 @@ msgstr "Dizayner"
 msgid "Details"
 msgstr "Tafsilotlar"
 
+msgid "Dimensions"
+msgstr "Oʻlchamlar"
+
 #. Label of the sec_meta (Section Break) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:77
 msgid "Dimensions & Mesh Cache"
 msgstr "O'lchamlar va to'r keshi"
+
+msgid "Dining Table"
+msgstr "Ovqatlanish stoli"
+
+#, python-format
+msgid "Do we keep 100% ownership and isolation of our CAD files and client database?"
+msgstr "CAD fayllarimiz va mijozlar bazamiz ustidan 100% egalik va izolyatsiyani saqlab qolamizmi?"
+
+msgid "Docked Sahaab Flow AI (DeepSeek + 20 audited tools)"
+msgstr "Oʻrnatilgan Sahaab Flow AI (DeepSeek + 20 ta auditdan oʻtgan vosita)"
 
 #. Label of the reference_doctype (Select) field in DocType 'Sahaab Approval
 #. Rule'
 #: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:26
 msgid "Document Type"
 msgstr "Hujjat turi"
+
+msgid "Does Sahaab support Arabic RTL and multilingual teams?"
+msgstr "Sahaab arabcha RTL va koʻp tilli jamoalarni qoʻllab-quvvatlaydimi?"
 
 #: sahaab/sahaab/page/import_data/import_data.js:19
 msgid "Download CSV Template"
@@ -1051,18 +1440,19 @@ msgstr "Toza shablonni yuklab oling, uni Excel yoki Google Sheetsda to'ldiring v
 msgid "Draft"
 msgstr "Qoralama"
 
+msgid "Drag to orbit · Scroll to zoom"
+msgstr "Aylantirish uchun torting · Kattalashtirish uchun aylantiring"
+
 #: sahaab/www/index.html:51
 msgid "Drag to orbit · Scroll to zoom · Live parametric geometry"
 msgstr "Aylantirish uchun torting · Masshtablash uchun aylantiring · Jonli parametrik geometriya"
 
+msgid "Drag-and-drop CAD files with automatic unit scaling (mm/cm/m/inch) and 2D-to-3D extrusion."
+msgstr "Avtomatik birlik masshtablash (mm/cm/m/inch) va 2D dan 3D ga chiqarish bilan CAD fayllarini sudrab tashlang."
+
 #: sahaab/www/index.html:69
-msgid ""
-"Drop .DXF, .OBJ, .STL, or .GLB directly into the browser for instant 3D editing and 2D-to-3D polyline extrusion. "
-"Connect Sahaab's CadQuery & FreeCAD worker for precision B-Rep .DWG, .STEP, .IGES, and .FCStd."
-msgstr ""
-"Tezkor 3D tahrirlash va 2D dan 3D ga polichiziq ekstruziyasi uchun .DXF, .OBJ, .STL yoki .GLB fayllarini to'g'ridan-"
-"to'g'ri brauzerga tashlang. Aniq B-Rep .DWG, .STEP, .IGES va .FCStd uchun Sahaabning CadQuery va FreeCAD ishchisini "
-"ulang."
+msgid "Drop .DXF, .OBJ, .STL, or .GLB directly into the browser for instant 3D editing and 2D-to-3D polyline extrusion. Connect Sahaab's CadQuery & FreeCAD worker for precision B-Rep .DWG, .STEP, .IGES, and .FCStd."
+msgstr "Tezkor 3D tahrirlash va 2D dan 3D ga polichiziq ekstruziyasi uchun .DXF, .OBJ, .STL yoki .GLB fayllarini to'g'ridan-to'g'ri brauzerga tashlang. Aniq B-Rep .DWG, .STEP, .IGES va .FCStd uchun Sahaabning CadQuery va FreeCAD ishchisini ulang."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:418
 msgid "Drop AutoCAD .DXF / .DWG / .STEP / .OBJ / .STL / .GLB here"
@@ -1073,6 +1463,12 @@ msgstr "AutoCAD .DXF / .DWG / .STEP / .OBJ / .STL / .GLB faylini shu yerga tashl
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:116
 msgid "Drywall / Partition"
 msgstr "Gipsokarton / Parda devor"
+
+msgid "Dual Glass Guard"
+msgstr "Ikki tomonlama shisha panjara"
+
+msgid "Due"
+msgstr "Muddati"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:915
 msgid "Duplicate"
@@ -1113,6 +1509,12 @@ msgstr "ERPNext yozuvlari yaratildi"
 msgid "Edge Banding"
 msgstr "Chekka tasma (kromka)"
 
+msgid "Eliminate costly measurement errors, forgotten waste factors, and quoting delays caused by jumping between desktop CAD, Excel cutlists, WhatsApp site photos, and separate accounting software."
+msgstr "Kompyuter CAD dasturlari, Excel kesish xaritalari, WhatsApp obyekt rasmlari va alohida buxgalteriya dasturlari oʻrtasida almashish natijasida yuzaga keladigan qimmat oʻlchov xatolari, unutilgan chiqindi koeffitsiyentlari va smeta kechikishlarini bartaraf eting."
+
+msgid "Eliminate on-site surprises by logging exact structural openings before fabrication, running through mandatory installation QA checklists, and tracking snag punchlists to zero."
+msgstr "Ishlab chiqarishdan oldin aniq konstruktiv oʻyiqlarni qayd etish, majburiy oʻrnatish sifat nazorati roʻyxatlaridan oʻtish va kamchiliklar roʻyxatini nolga tushirish orqali obyektda kutilmagan muammolarni yoʻq qiling."
+
 #. Label of the enable_flow_ai (Check) field in DocType 'Sahaab Settings'
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:42
 msgid "Enable Sahaab Flow AI"
@@ -1123,13 +1525,18 @@ msgstr "Sahaab Flow AI ni yoqish"
 msgid "Enabled"
 msgstr "Yoqilgan"
 
+msgid "End-to-End Traceability"
+msgstr "Boshidan oxirigacha kuzatuvchanlik"
+
+msgid "Enforce director approval thresholds on bespoke discounts, custom quotes, and raw material purchase orders."
+msgstr "Maxsus chegirmalar, individual takliflar va xomashyo xarid buyurtmalari boʻyicha direktor tasdiqlash chegaralarini joriy qiling."
+
 #: sahaab/www/index.html:106
-msgid ""
-"Enforce mandatory QA checklists before client handover, log site snag punchlists with severity & photos, and export "
-"branded PDF handover certificates."
-msgstr ""
-"Mijozga topshirishdan oldin majburiy QA tekshiruv ro'yxatlarini qo'llang, obyektdagi nuqsonlar ro'yxatini muhimlik "
-"darajasi va fotosuratlar bilan qayd eting hamda brendlangan PDF topshirish sertifikatlarini eksport qiling."
+msgid "Enforce mandatory QA checklists before client handover, log site snag punchlists with severity & photos, and export branded PDF handover certificates."
+msgstr "Mijozga topshirishdan oldin majburiy QA tekshiruv ro'yxatlarini qo'llang, obyektdagi nuqsonlar ro'yxatini muhimlik darajasi va fotosuratlar bilan qayd eting hamda brendlangan PDF topshirish sertifikatlarini eksport qiling."
+
+msgid "Engineered for bespoke staircase builders, architectural millwork factories, and luxury interior studios"
+msgstr "Buyurtma zina ishlab chiqaruvchilar, arxitektura duradgorlik fabrikalari va hashamatli interyer studiyalari uchun ishlab chiqilgan"
 
 #. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
 #. Revision'
@@ -1162,6 +1569,10 @@ msgstr "Taxm. material xarajati"
 msgid "Est. Project Value"
 msgstr "Taxm. loyiha qiymati"
 
+#, python-format
+msgid "Estimate 18 m² of American Black Walnut (32 mm) with 45% client markup"
+msgstr "45% mijoz ustamasi bilan 18 m² Amerika qora yongʻogʻi (32 mm) narxini hisoblash"
+
 #. Label of the estimated_material_cost (Currency) field in DocType 'Sahaab
 #. Design Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:115
@@ -1174,35 +1585,94 @@ msgstr "Taxminiy material xarajati"
 msgid "Estimated Value"
 msgstr "Taxminiy qiymat"
 
+msgid "Estimates & Quotes"
+msgstr "Smetalar va tijorat takliflari"
+
+msgid "European White Oak"
+msgstr "Yevropa oq emani"
+
+msgid "European White Oak (40mm)"
+msgstr "Yevropa oq emani (40mm)"
+
+msgid "Every 3D part in Sahaab carries a Material Finish Profile with pricing rate, thickness, and waste factor. One click saves an immutable Design Revision, generates a Workshop Cutlist (mm dimensions, board m², glass m², steel m), builds a full ERP Bill of Materials, and prepares a branded Client Quotation."
+msgstr "Sahaab dagi har bir 3D qism narx stavkasi, qalinlik va chiqindi koeffitsiyentiga ega Material qoplama profilini oʻz ichiga oladi. Bir bosish oʻzgarmas dizayn reviziyasini saqlaydi, sex kesish xaritasini (mm oʻlchamlar, taxta m², shisha m², poʻlat m) yaratadi, toʻliq ERP materiallar spetsifikatsiyasini tuzadi va brendlangan mijoz taklifini tayyorlaydi."
+
+msgid "Every 3D part references a Material Finish Profile containing its thickness, pricing rate, and waste percentage. Clicking 'Generate BOM & Quote' saves an immutable Design Revision, generates a Workshop Cutlist Sheet (with exact mm cut sizes, board m², glass m², and steel meters), creates a linked ERP Bill of Materials, and builds a Draft Quotation ready to send to your client."
+msgstr "Har bir 3D qism qalinligi, narx stavkasi va chiqindi foizini oʻz ichiga olgan Material qoplama profiliga tayanadi. 'BOM va taklif yaratish' tugmasini bosish oʻzgarmas dizayn reviziyasini saqlaydi, sex kesish xaritasini (aniq mm kesish oʻlchamlari, taxta m², shisha m² va poʻlat m bilan) yaratadi, bogʻlangan ERP materiallar spetsifikatsiyasini tuzadi va mijozingizga yuborishga tayyor qoralama taklifni shakllantiradi."
+
+msgid "Every Surface"
+msgstr "Har bir yuza"
+
+msgid "Every discipline in your studio — connected in one place"
+msgstr "Studiyangizdagi har bir yoʻnalish — bir joyda oʻzaro bogʻlangan"
+
+msgid "Every isolated Sahaab workspace ships pre-configured with 21 specialized studio DocTypes, Browser 3D CAD, 4 PDF templates, Flow AI, and 41 languages."
+msgstr "Har bir izolyatsiyalangan Sahaab ish maydoni 21 ta ixtisoslashtirilgan studiya hujjat turi, brauzer 3D CAD, 4 ta PDF shablon, Flow AI va 41 ta til bilan oldindan sozlangan holda taqdim etiladi."
+
 #: sahaab/www/refund.html:15
 msgid "Every new Sahaab workspace includes a full 14-day free trial with no credit card required."
 msgstr "Har bir yangi Sahaab ish maydoni bank kartasi talab qilinmaydigan to'liq 14 kunlik bepul sinovni o'z ichiga oladi."
 
 #: sahaab/www/pricing.html:17
-msgid ""
-"Every plan includes an isolated cloud database, browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, "
-"and a 14-day free trial."
-msgstr ""
-"Har bir tarif izolyatsiya qilingan bulutli ma'lumotlar bazasi, brauzer 3D CAD Studio, AutoCAD .DXF importi, RTL bilan"
-" 41 ta til va 14 kunlik bepul sinovni o'z ichiga oladi."
+msgid "Every plan includes an isolated cloud database, browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, and a 14-day free trial."
+msgstr "Har bir tarif izolyatsiya qilingan bulutli ma'lumotlar bazasi, brauzer 3D CAD Studio, AutoCAD .DXF importi, RTL bilan 41 ta til va 14 kunlik bepul sinovni o'z ichiga oladi."
+
+msgid "Every plan includes an isolated cloud database, browser 3D Stair Studio, AutoCAD .DXF import, 41 languages with RTL, and a 14-day free trial."
+msgstr "Har bir tarif izolyatsiyalangan bulutli maʼlumotlar bazasi, brauzer 3D Zina Studiyasi, AutoCAD .DXF importi, RTL li 41 ta til va 14 kunlik bepul sinov davrini oʻz ichiga oladi."
+
+msgid "Every plan includes an isolated database, Browser 3D CAD Studio, AutoCAD .DXF import, 41 languages with RTL, and secure Paddle billing."
+msgstr "Har bir tarif izolyatsiyalangan maʼlumotlar bazasi, brauzer 3D CAD studiyasi, AutoCAD .DXF importi, RTL li 41 ta til va xavfsiz Paddle toʻlov tizimini oʻz ichiga oladi."
+
+msgid "Every revision, material slab, cutlist row, work order, and site QA check links back to the original Interior Design Project."
+msgstr "Har bir reviziya, material plitasi, kesish xaritasi qatori, ish buyurtmasi va obyekt sifat nazorati tekshiruvi asl Interyer dizayn loyihasiga bogʻlanadi."
+
+msgid "Every screen — from 3D Stair Studio and Workshop Cutlists to Client Proposals, Mobile App, Flow AI, and Accounting — switches cleanly across 41 languages including right-to-left Arabic and Persian."
+msgstr "3D Zina Studiyasi va sex kesish xaritalaridan tortib mijoz takliflari, mobil ilova, Flow AI va buxgalteriyagacha boʻlgan har bir ekran oʻngdan chapga yoziladigan arab va fors tillarini ham oʻz ichiga olgan 41 ta til oʻrtasida bexato almashadi."
 
 #: sahaab/www/index.html:133
-msgid ""
-"Every screen — from the Browser 3D CAD Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting —"
-" switches cleanly across 41 languages including right-to-left Arabic and Persian. Click any language below to preview"
-" right now."
-msgstr ""
-"Brauzer 3D CAD Studio va ustaxona kesim ro'yxatlaridan tortib mijoz takliflari, mobil ilova va buxgalteriyagacha "
-"bo'lgan har bir ekran o'ngdan chapga yoziladigan arab va fors tillarini ham o'z ichiga olgan 41 ta til o'rtasida "
-"muammosiz almashadi. Hozir ko'rib chiqish uchun quyidagi istalgan tilni bosing."
+msgid "Every screen — from the Browser 3D CAD Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting — switches cleanly across 41 languages including right-to-left Arabic and Persian. Click any language below to preview right now."
+msgstr "Brauzer 3D CAD Studio va ustaxona kesim ro'yxatlaridan tortib mijoz takliflari, mobil ilova va buxgalteriyagacha bo'lgan har bir ekran o'ngdan chapga yoziladigan arab va fors tillarini ham o'z ichiga olgan 41 ta til o'rtasida muammosiz almashadi. Hozir ko'rib chiqish uchun quyidagi istalgan tilni bosing."
+
+msgid "Every successful staircase or custom fit-out starts with verified floor-to-floor heights and ends with a clean client acceptance signature. Sahaab equips field surveyors and installers with structured checklists, snag punchlists, and a native iOS/Android companion app."
+msgstr "Har bir muvaffaqiyatli zina yoki buyurtma interyer pardozlash ishi qavatlararo aniq balandlik oʻlchovlari bilan boshlanib, mijozning qabul qilish imzosi bilan yakunlanadi. Sahaab obyekt oʻlchovchilari va oʻrnatuvchilarini tuzilgan nazorat roʻyxatlari, kamchiliklar jadvallari va mahalliy iOS/Android ilovasi bilan taʼminlaydi."
+
+msgid "Every tool call respects the signed-in user's exact studio roles and writes to a sanitized audit log."
+msgstr "Har bir vosita chaqiruvi tizimga kirgan foydalanuvchining aniq studiya rollariga amal qiladi va tozalangan audit jurnaliga yoziladi."
+
+msgid "Every tread, stringer, glass panel, shelf, and slat listed with exact L × W × T (mm) and edge-banding specs."
+msgstr "Har bir pogʻona, kosour, shisha panel, tokcha va reyka aniq L × W × T (mm) oʻlchamlari va qirra tasmasi xususiyatlari bilan koʻrsatilgan."
+
+msgid "Everything included — know exactly what you get"
+msgstr "Hammasi kiritilgan — nimalarga ega boʻlishingizni aniq biling"
+
+msgid "Everything you need to know before starting your trial"
+msgstr "Sinov davrini boshlashdan oldin bilishingiz kerak boʻlgan hamma narsa"
+
+msgid "Executive Command"
+msgstr "Rahbar boshqaruvi"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:361
 msgid "Explode"
 msgstr "Ajratib ko'rsatish"
 
+msgid "Exploded assembly, 3D distance ruler & collision checker"
+msgstr "Qismlarga ajratilgan yigʻma koʻrinish, 3D masofa oʻlchagich va toʻqnashuvlarni tekshirgich"
+
 #: sahaab/www/index.html:30
 msgid "Explore 3D CAD Engine"
 msgstr "3D CAD dvigatelini ko'rish"
+
+msgid "Explore Workshop Tools →"
+msgstr "Sex vositalarini koʻrish →"
+
+msgid "Explore the platform"
+msgstr "Platformani oʻrganish"
+
+msgid "Expo iOS & Android App"
+msgstr "Expo iOS va Android ilovasi"
+
+msgid "Expo iOS & Android Field App"
+msgstr "Obyekt ishlari uchun Expo iOS va Android ilovasi"
 
 #: sahaab/www/pricing.html:47
 msgid "Expo iOS & Android Field Mobile App"
@@ -1221,10 +1691,16 @@ msgstr "Ishlab chiqarish DXF eksport qilish"
 msgid "Export Failed"
 msgstr "Eksport amalga oshmadi"
 
+msgid "Export assemblies cleanly to .DXF, .STL, .OBJ, and .GLB directly from the browser viewport."
+msgstr "Yigʻmalarni toʻgʻridan-toʻgʻri brauzer koʻrish oynasidan .DXF, .STL, .OBJ va .GLB formatlariga toza eksport qiling."
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:629
 #, python-brace-format
 msgid "Exported 3D model as .{0}"
 msgstr "3D model .{0} sifatida eksport qilindi"
+
+msgid "Exports 3D viewport thumbnails, dimensions, material finishes, and client sign-off lines as clean PDFs."
+msgstr "3D koʻrish oynasi eskizlari, oʻlchamlar, material qoplamalari va mijoz imzo satrlarini chiroyli PDF fayllar sifatida eksport qiladi."
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
@@ -1232,6 +1708,9 @@ msgstr "3D model .{0} sifatida eksport qilindi"
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
 msgid "FCStd"
 msgstr "FCStd"
+
+msgid "Fabrication & Shop Floor"
+msgstr "Ishlab chiqarish va sex maydoni"
 
 #. Option for the 'Result' (Select) field in DocType 'Site Installation
 #. Checklist Item'
@@ -1244,9 +1723,29 @@ msgstr "Muvaffaqiyatsiz"
 msgid "Failed"
 msgstr "Muvaffaqiyatsiz"
 
+msgid "Field & Installation Ops"
+msgstr "Obyekt va oʻrnatish jarayonlari"
+
 #: sahaab/www/index.html:120
 msgid "Field Mobile App for Installers"
 msgstr "O'rnatuvchilar uchun dala mobil ilovasi"
+
+msgid "Field Operations & Handover"
+msgstr "Obyekt ishlari va topshirish"
+
+msgid ""
+"Field Operations Snapshot (Next 14 Days)\n"
+"• Scheduled Installations: 2 (Palm Villa Floating Staircase — Dec 14; Noor Penthouse Wardrobe — Dec 18)\n"
+"• Open Site Snags: 1 Minor (Brass handrail end-cap polish — due Dec 13)\n"
+"• Handover Gate: 6/7 QA checks verified; ready for client sign-off once snag closes."
+msgstr ""
+"Obyekt ishlari qisqacha hisoboti (Keyingi 14 kun)\n"
+"• Rejalashtirilgan oʻrnatishlar: 2 (Palm Villa konsol zinasi — 14-dek; Noor Penthouse shkafi — 18-dek)\n"
+"• Obyektdagi ochiq kamchiliklar: 1 ta kichik (Latun tutqich uchlik qopqogʻini jilolash — muddat 13-dek)\n"
+"• Topshirish bosqichi: 6/7 sifat nazorati tekshiruvi tasdiqlangan; kamchilik bartaraf etilgach mijoz imzosiga tayyor."
+
+msgid "Field Operations Snapshot (Next 14 Days)\\n• Scheduled Installations: 2 (Palm Villa Floating Staircase — Dec 14; Noor Penthouse Wardrobe — Dec 18)\\n• Open Site Snags: 1 Minor (Brass handrail end-cap polish — due Dec 13)\\n• Handover Gate: 6/7 QA checks verified; ready for client sign-off once snag closes."
+msgstr "Obyekt ishlari qisqacha hisoboti (Keyingi 14 kun)\\n• Rejalashtirilgan oʻrnatishlar: 2 (Palm Villa konsol zinasi — 14-dek; Noor Penthouse shkafi — 18-dek)\\n• Obyektdagi ochiq kamchiliklar: 1 ta kichik (Latun tutqich uchlik qopqogʻini jilolash — muddat 13-dek)\\n• Topshirish bosqichi: 6/7 sifat nazorati tekshiruvi tasdiqlangan; kamchilik bartaraf etilgach mijoz imzosiga tayyor."
 
 #. Label of the file_size_bytes (Int) field in DocType 'Sahaab CAD Artifact'
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:51
@@ -1262,6 +1761,9 @@ msgstr "Fayl URL manzili"
 msgid "Filter parts or layers..."
 msgstr "Qismlar yoki qatlamlarni filtrlash..."
 
+msgid "Finance & Procurement"
+msgstr "Moliya va taʼminot"
+
 #. Label of the fingerprint (Data) field in DocType 'Sahaab Bank Statement
 #. Transaction'
 #: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:55
@@ -1273,6 +1775,9 @@ msgstr "Raqamli iz"
 msgid "Finished Floor Level (FFL) Confirmed"
 msgstr "Toza pol sathi (FFL) tasdiqlangan"
 
+msgid "Finishing"
+msgstr "Pardozlash"
+
 #. Label of the floor_to_floor_mm (Float) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:92
 msgid "Floor-to-Floor Height (mm)"
@@ -1282,6 +1787,12 @@ msgstr "Qavatlararo balandlik (mm)"
 msgid "Floor-to-floor heights, openings, DXF site plans & FFL verification"
 msgstr "Qavatlararo balandliklar, teshiklar, DXF obyekt rejalari va FFL tekshiruvi"
 
+msgid "Follow one bespoke commission from laser survey to final payment"
+msgstr "Lazerli oʻlchovdan yakuniy toʻlovgacha boʻlgan bitta buyurtma loyiha yoʻlini kuzating"
+
+msgid "For bespoke staircase builders, joinery factories & fit-out firms."
+msgstr "Buyurtma zina ishlab chiqaruvchilar, duradgorlik fabrikalari va interyer pardozlash kompaniyalari uchun."
+
 #: sahaab/www/pricing.html:40
 msgid "For bespoke staircase makers, joinery factories & fit-out firms."
 msgstr "Buyurtma zina ishlab chiqaruvchilar, duradgorlik fabrikalari va pardozlash kompaniyalari uchun."
@@ -1289,6 +1800,15 @@ msgstr "Buyurtma zina ishlab chiqaruvchilar, duradgorlik fabrikalari va pardozla
 #: sahaab/www/pricing.html:23
 msgid "For boutique interior studios & independent furniture designers."
 msgstr "Butik interyer studiyalari va mustaqil mebel dizaynerlari uchun."
+
+msgid "For boutique interior studios & independent furniture makers."
+msgstr "Butik interyer studiyalari va mustaqil mebel ustalari uchun."
+
+msgid "For boutique interior studios & independent staircase designers."
+msgstr "Butik interyer studiyalari va mustaqil zina dizaynerlari uchun."
+
+msgid "For multi-showroom architectural groups & large factories."
+msgstr "Koʻp shourumli arxitektura guruhlari va yirik fabrikalar uchun."
 
 #: sahaab/www/pricing.html:56
 msgid "For multi-showroom architectural groups & large manufacturing plants."
@@ -1319,6 +1839,12 @@ msgstr "Muddati o'tgan {0} ta savdo hisob-fakturasi topildi."
 msgid "Found {0} upcoming site installation(s) in the next 14 days."
 msgstr "Yaqin 14 kun ichida {0} ta kutilayotgan obyektda o'rnatish topildi."
 
+msgid "Fragmented files, manual re-typing & margin leaks"
+msgstr "Tarqoq fayllar, qoʻlda qayta kiritish va foyda yoʻqotishlari"
+
+msgid "Frappe Support"
+msgstr "Texnik yordam"
+
 #: sahaab/www/index.html:62
 msgid "FreeCAD & AutoCAD Power — Directly Inside Your ERP Browser"
 msgstr "FreeCAD va AutoCAD quvvati — to'g'ridan-to'g'ri ERP brauzeringiz ichida"
@@ -1327,6 +1853,18 @@ msgstr "FreeCAD va AutoCAD quvvati — to'g'ridan-to'g'ri ERP brauzeringiz ichid
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:50
 msgid "FreeCAD 1.1"
 msgstr "FreeCAD 1.1"
+
+msgid "Frequently Asked Questions"
+msgstr "Koʻp soʻraladigan savollar"
+
+msgid "From custom walnut tables to full-height fluted wardrobes"
+msgstr "Buyurtma yongʻoq stollardan tortib shiftgacha boʻlgan frezerlangan shkaflargacha"
+
+msgid "From first sketch to"
+msgstr "Ilk eskizdan tortib"
+
+msgid "From sculptural walnut & glass staircases to bespoke furniture, 5-axis CNC joinery, and laser-verified site handovers, Sahaab unifies design geometry and workshop profitability."
+msgstr "Haykaltaroshona yongʻoq va shisha zinalardan tortib buyurtma mebellar, 5-oʻqli CNC duradgorligi va lazer bilan tekshirilgan obyekt topshirishlarigacha — Sahaab dizayn geometriyasi va sex rentabelligini birlashtiradi."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:353
 msgid "Front"
@@ -1337,6 +1875,9 @@ msgstr "Old tomon"
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
 msgid "Full Interior Fit-Out"
 msgstr "To'liq interyer pardozlash"
+
+msgid "Full multilingual mobile access (41 languages + Arabic RTL) for supervisors on residential and hotel sites."
+msgstr "Turar joy va mehmonxona obyektlaridagi boshqaruvchilar uchun toʻliq koʻp tilli mobil kirish (41 ta til + arabcha RTL)."
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
@@ -1368,18 +1909,15 @@ msgid "Generate Parametric STEP/FCStd"
 msgstr "Parametrik STEP/FCStd yaratish"
 
 #: sahaab/www/index.html:74
-msgid ""
-"Generate Straight, L-Shape, U-Shape, and Spiral staircases with live Blondel's Law (2R+G) engineering checks, plus "
-"custom dining tables, wardrobes, cabinetry, and acoustic wall slats."
-msgstr ""
-"Jonli Blondel qonuni (2R+G) muhandislik tekshiruvlari bilan to'g'ri, L-simon, U-simon va spiral zinalarni, shuningdek"
-" buyurtma ovqatlanish stollari, garderoblar, shkaflar va akustik devor reykalarini yarating."
+msgid "Generate Straight, L-Shape, U-Shape, and Spiral staircases with live Blondel's Law (2R+G) engineering checks, plus custom dining tables, wardrobes, cabinetry, and acoustic wall slats."
+msgstr "Jonli Blondel qonuni (2R+G) muhandislik tekshiruvlari bilan to'g'ri, L-simon, U-simon va spiral zinalarni, shuningdek buyurtma ovqatlanish stollari, garderoblar, shkaflar va akustik devor reykalarini yarating."
+
+msgid "Generate a branded Design Proposal PDF with 3D render plus a waste-adjusted Client Quotation routed cleanly through studio approval rules."
+msgstr "3D renderli brendlangan dizayn taklifi PDF hujjatini hamda studiya tasdiqlash qoidalaridan tartibli oʻtadigan, chiqindi hisobga olingan mijoz taklifini yarating."
 
 #: sahaab/public/js/sahaab-forms.js:29
 msgid "Generate an ERPNext BOM (with material waste factors) and Draft Quotation directly from this 3D CAD revision?"
-msgstr ""
-"Ushbu 3D CAD reviziyasidan to'g'ridan-to'g'ri ERPNext BOM (material chiqindi koeffitsientlari bilan) va qoralama "
-"tijorat taklifi yaratilsinmi?"
+msgstr "Ushbu 3D CAD reviziyasidan to'g'ridan-to'g'ri ERPNext BOM (material chiqindi koeffitsientlari bilan) va qoralama tijorat taklifi yaratilsinmi?"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:1115
 msgid "Generated BOM & Quotation!"
@@ -1408,13 +1946,18 @@ msgstr "Shisha maydoni"
 msgid "Glass Area (m2)"
 msgstr "Shisha maydoni (m2)"
 
+msgid "Glass Balustrade"
+msgstr "Shisha panjara"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Glass Panel"
 msgstr "Shisha panel"
 
-#: sahaab/templates/includes/marketing_footer.html:21 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:21
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Global & Support"
 msgstr "Global va qo'llab-quvvatlash"
@@ -1436,6 +1979,12 @@ msgstr "Bosqich chuqurligi {0} mm xavfsiz yurish oralig'idan (210–360 mm) tash
 #: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:49
 msgid "Grand Total"
 msgstr "Umumiy jami"
+
+msgid "Guided CSV Data Importer + 1-click Sample Villa Mode"
+msgstr "Yoʻriqnomali CSV maʼlumotlar importchisi + 1 bosishda Namuna Villa rejimi"
+
+msgid "Guided CSV Data Onboarding"
+msgstr "Yoʻriqnomali CSV maʼlumotlarni yuklash"
 
 #: sahaab/sahaab/page/import_data/import_data.js:13
 msgid "Guided CSV Importer for Materials, Clients & CAD Assets"
@@ -1467,6 +2016,9 @@ msgstr "Furnitura va mahkamlagich"
 msgid "Hardware & Fittings"
 msgstr "Furnitura va mahkamlagichlar"
 
+msgid "Heavy desktop CAD licenses disconnected from live timber & glass prices"
+msgstr "Yogʻoch va shishaning joriy narxlaridan uzilib qolgan ogʻir kompyuter CAD litsenziyalari"
+
 #. Label of the bbox_height_mm (Float) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:86
@@ -1487,9 +2039,24 @@ msgstr "Uy egalari, me'morchilik firmalari, quruvchilar va tijorat pardozlash mi
 msgid "Hospitality & Retail"
 msgstr "Mehmonxona va chakana savdo"
 
+msgid "Hours spent copying stair treads and cabinet panels into Excel cutlists"
+msgstr "Zina pogʻonalari va shkaf panellarini Excel kesish xaritalariga koʻchirishga ketadigan soatlar"
+
 #: sahaab/www/contact.html:24
 msgid "How can we help your studio?"
 msgstr "Studiyangizga qanday yordam bera olamiz?"
+
+msgid "How does Sahaab turn a 3D model into a workshop cutlist, BOM, and quotation?"
+msgstr "Sahaab 3D modelni qanday qilib sex kesish xaritasi, BOM va tijorat taklifiga aylantiradi?"
+
+msgid "How does Sahaab turn a 3D staircase or furniture model into a BOM and client quotation?"
+msgstr "Sahaab 3D zina yoki mebel modelini qanday qilib BOM va mijoz taklifiga aylantiradi?"
+
+msgid "How fast can our team evaluate Sahaab with realistic projects?"
+msgstr "Jamoamiz Sahaab ni real loyihalar misolida qanchalik tez sinab koʻrishi mumkin?"
+
+msgid "How it works"
+msgstr "Qanday ishlaydi"
 
 #. Option for the 'CAD Format' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:43
@@ -1510,12 +2077,11 @@ msgid "If you did not request this, you can safely ignore this email."
 msgstr "Agar siz buni so'ramagan bo'lsangiz, ushbu xatga e'tibor bermasangiz ham bo'ladi."
 
 #: sahaab/www/refund.html:16
-msgid ""
-"If you subscribe to a paid plan and request a refund within 14 days of your initial paid charge, contact "
-"billing@sahaab.app for a full refund."
-msgstr ""
-"Agar pullik tarifga obuna bo'lsangiz va dastlabki pullik to'lovdan keyin 14 kun ichida pulni qaytarishni so'rasangiz,"
-" to'liq qaytarib olish uchun billing@sahaab.app manziliga murojaat qiling."
+msgid "If you subscribe to a paid plan and request a refund within 14 days of your initial paid charge, contact billing@sahaab.app for a full refund."
+msgstr "Agar pullik tarifga obuna bo'lsangiz va dastlabki pullik to'lovdan keyin 14 kun ichida pulni qaytarishni so'rasangiz, to'liq qaytarib olish uchun billing@sahaab.app manziliga murojaat qiling."
+
+msgid "Immutable 3D Design Revisions & CAD Asset Library"
+msgstr "Oʻzgarmas 3D dizayn reviziyalari va CAD aktivlar kutubxonasi"
 
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:71
 msgid "Import"
@@ -1530,12 +2096,8 @@ msgid "Import AutoCAD / 3D CAD Model"
 msgstr "AutoCAD / 3D CAD modelini import qilish"
 
 #: sahaab/sahaab/page/overview/overview.js:34
-msgid ""
-"Import AutoCAD 3D models, build parametric staircases and custom furniture in your browser, and turn every revision "
-"into an ERPNext BOM, quotation, work order, and site handover."
-msgstr ""
-"AutoCAD 3D modellarini import qiling, brauzeringizda parametrik zinalar va maxsus mebellar yarating hamda har bir "
-"reviziyani ERPNext BOM, tijorat taklifi, ish buyurtmasi va obyekt topshirish hujjatiga aylantiring."
+msgid "Import AutoCAD 3D models, build parametric staircases and custom furniture in your browser, and turn every revision into an ERPNext BOM, quotation, work order, and site handover."
+msgstr "AutoCAD 3D modellarini import qiling, brauzeringizda parametrik zinalar va maxsus mebellar yarating hamda har bir reviziyani ERPNext BOM, tijorat taklifi, ish buyurtmasi va obyekt topshirish hujjatiga aylantiring."
 
 #. Option for the 'Job Type' (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:33
@@ -1563,13 +2125,22 @@ msgstr "Import holati"
 msgid "Import Studio Bank Statement (CSV)"
 msgstr "Studiya bank ko'chirmasini import qilish (CSV)"
 
+msgid "Import Studio Data"
+msgstr "Studiya maʼlumotlarini import qilish"
+
 #: sahaab/sahaab/page/import_data/import_data.js:4
 msgid "Import Studio Data (CSV)"
 msgstr "Studiya ma'lumotlarini import qilish (CSV)"
 
+msgid "Import bank CSVs with SHA-256 duplicate protection and match client wires or supplier payments in seconds."
+msgstr "SHA-256 dublikatlardan himoya bilan bank CSV fayllarini import qiling hamda mijoz oʻtkazmalari yoki yetkazib beruvchi toʻlovlarini soniyalarda solishtiring."
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:713
 msgid "Import error"
 msgstr "Import xatosi"
+
+msgid "Import the architect's .DXF floorplan, model parametric stairs or bespoke furniture right in the browser, swap walnut/oak/glass swatches live, and lock immutable client-approved revisions."
+msgstr "Arxitektorning .DXF qavat rejasini import qiling, brauzerning oʻzida parametrik zinalar yoki buyurtma mebellarni modellashtiring, yongʻoq/eman/shisha namunalarini jonli almashtiring va mijoz tasdiqlagan oʻzgarmas reviziyalarni qulflang."
 
 #. Option for the 'Import Status' (Select) field in DocType 'Sahaab Bank
 #. Statement'
@@ -1617,6 +2188,9 @@ msgstr "Loyihalashda"
 msgid "In Fabrication"
 msgstr "Ishlab chiqarishda"
 
+msgid "In Production"
+msgstr "Ishlab chiqarishda"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:53
@@ -1654,19 +2228,31 @@ msgstr "O'rnatish nomi"
 msgid "Installed"
 msgstr "Oʻrnatilgan"
 
+msgid "Instant .DXF, .OBJ, .STL & .GLB browser import/export"
+msgstr "Brauzerda tezkor .DXF, .OBJ, .STL va .GLB import/eksporti"
+
+msgid "Instant Estimate"
+msgstr "Tezkor smeta"
+
+msgid "Instant browser import & 2D-to-3D polyline extrusion for .DXF, .OBJ, .STL, and .GLB"
+msgstr ".DXF, .OBJ, .STL va .GLB uchun brauzerda tezkor import va 2D dan 3D ga poliliniya ekstruziyasi"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:672
-msgid ""
-"Instant browser import: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Precision "
-"B-Rep server import: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (via Sahaab CadQuery/FreeCAD "
-"engine)."
-msgstr ""
-"Brauzerda tezkor import: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Aniq B-Rep "
-"server importi: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (Sahaab CadQuery/FreeCAD dvigateli "
-"orqali)."
+msgid "Instant browser import: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Precision B-Rep server import: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (via Sahaab CadQuery/FreeCAD engine)."
+msgstr "Brauzerda tezkor import: <b>.DXF</b> (AutoCAD 2D/3D), <b>.OBJ</b>, <b>.STL</b>, <b>.GLB / .GLTF</b>.<br>Aniq B-Rep server importi: <b>.DWG</b>, <b>.STEP / .STP</b>, <b>.IGES</b>, <b>.FCStd</b> (Sahaab CadQuery/FreeCAD dvigateli orqali)."
+
+msgid "Instant comfort & structural checks on riser height, going depth, pitch angle, and 2R + G bounds."
+msgstr "Pogʻona balandligi, chuqurligi, nishab burchagi va 2R + G chegaralari boʻyicha tezkor qulaylik va konstruktiv tekshiruvlar."
+
+msgid "Instant plan activation with automatic VAT/sales tax invoicing via Paddle."
+msgstr "Paddle orqali avtomatik VAT/savdo soligʻi hisob-fakturasi bilan tarifni tezkor faollashtirish."
 
 #: sahaab/www/index.html:41
 msgid "Interactive 3D CAD Viewport"
 msgstr "Interaktiv 3D CAD ko'rish oynasi"
+
+msgid "Interactive 3D Presets"
+msgstr "Interaktiv 3D shablonlar"
 
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
@@ -1674,6 +2260,9 @@ msgstr "Interaktiv 3D CAD ko'rish oynasi"
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:24
 msgid "Interior Client Profile"
 msgstr "Interyer mijoz profili"
+
+msgid "Interior Client Profiles & architectural firm CRM"
+msgstr "Interyer mijozlari profillari va arxitektura firmalari CRM tizimi"
 
 #. Option for the 'Client Type' (Select) field in DocType 'Interior Client
 #. Profile'
@@ -1692,15 +2281,26 @@ msgstr "Interyer dizayni firmasi"
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:143
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:34
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:35
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:40 sahaab/sahaab/page/cad_studio/cad_studio.js:300
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:40
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:300
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:13
 msgid "Interior Design Project"
 msgstr "Interyer dizayni loyihasi"
 
 #. Label of a shortcut in the Sahaab Studio Workspace
-#: sahaab/sahaab/page/overview/overview.js:20 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:36
+#: sahaab/sahaab/page/overview/overview.js:20
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:36
 msgid "Interior Design Projects"
 msgstr "Interyer dizayni loyihalari"
+
+msgid "Interior Designer & 3D CAD"
+msgstr "Interyer dizayneri va 3D CAD"
+
+msgid "Interior architect and site supervisor inspecting a newly installed oak and glass feature staircase with a laser distance meter and tablet"
+msgstr "Interyer arxitektori va obyekt boshqaruvchisi lazer masofa oʻlchagich va planshet bilan yangi oʻrnatilgan eman va shishali bezak zinani tekshirmoqda"
+
+msgid "Invoices & Financials"
+msgstr "Hisob-fakturalar va moliya"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:351
 msgid "Iso"
@@ -1715,14 +2315,29 @@ msgstr "Muammo tavsifi"
 msgid "Item & Architectural Specification"
 msgstr "Mahsulot va me'moriy spetsifikatsiya"
 
+msgid "Iterate with clients in real-time 3D and quote before leaving the room"
+msgstr "Mijozlar bilan real vaqtdagi 3D da oʻzgartirishlar kiriting va xonadan chiqmasdanoq taklif bering"
+
 #. Label of the job_type (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:31
 msgid "Job Type"
 msgstr "Vazifa turi"
 
+msgid "Jobs in Production"
+msgstr "Ishlab chiqarishdagi buyurtmalar"
+
+msgid "Joinery & tread milling"
+msgstr "Duradgorlik va pogʻonalarni frezerlash"
+
 #: sahaab/sahaab/page/overview/overview.js:50
 msgid "Jump straight into 3D CAD design, workshop takeoffs, or site execution"
 msgstr "To'g'ridan-to'g'ri 3D CAD dizayni, ustaxona hisob-kitoblari yoki obyektda ijroga o'ting"
+
+msgid "Keep milestone deposits, supplier bills, and bank statements in sync"
+msgstr "Bosqichma-bosqich avanslar, yetkazib beruvchi hisoblari va bank koʻchirmalarini sinxron saqlang"
+
+msgid "Key Studio Metrics"
+msgstr "Asosiy studiya koʻrsatkichlari"
 
 #. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
 #. Profile'
@@ -1740,20 +2355,41 @@ msgstr "Oshxona va shkaflar"
 msgid "L × W × T (mm)"
 msgstr "U × K × Q (mm)"
 
-#: sahaab/public/js/sahaab-desk.js:43 sahaab/sahaab/page/overview/overview.js:10
-#: sahaab/templates/includes/marketing_nav.html:15 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Lacquered Carcass"
+msgstr "Laklangan korpus"
+
+#: sahaab/public/js/sahaab-desk.js:43
+#: sahaab/sahaab/page/overview/overview.js:10
+#: sahaab/templates/includes/marketing_nav.html:15 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Language"
 msgstr "Til"
+
+msgid "Laser Site Survey"
+msgstr "Lazerli obyekt oʻlchovi"
+
+msgid "Laser Site Survey Capture"
+msgstr "Lazerli obyekt oʻlchovini qayd etish"
 
 #: sahaab/www/index.html:95
 msgid "Laser Site Surveys & Room Capture"
 msgstr "Lazerli obyekt o'lchovlari va xonani qayd etish"
 
+msgid "Laser Site Surveys capturing floor-to-floor height, slab thickness, and stairwell opening in mm"
+msgstr "Qavatlararo balandlik, plita qalinligi va zina oʻyigʻini mm da qayd etuvchi lazerli obyekt oʻlchovlari"
+
+msgid "Laser Site Surveys with mm structural tolerances"
+msgstr "Millimetrli konstruktiv aniqlikdagi lazerli obyekt oʻlchovlari"
+
 #: sahaab/sahaab/page/overview/overview.js:36
 msgid "Launch 3D CAD Studio"
 msgstr "3D CAD Studioni ishga tushirish"
+
+msgid "Launch 3D CAD Studio →"
+msgstr "3D CAD studiyasini ishga tushirish →"
 
 #: sahaab/www/setup.html:81 sahaab/www/setup.html:122
 msgid "Launch Sahaab Studio →"
@@ -1764,12 +2400,14 @@ msgid "Launch Your Sahaab Studio Workspace"
 msgstr "Sahaab Studio ish maydoningizni ishga tushiring"
 
 #: sahaab/www/index.html:153
-msgid ""
-"Launch an isolated Sahaab Studio workspace with preloaded sample villa staircase & furniture projects in under 60 "
-"seconds."
-msgstr ""
-"Oldindan yuklangan namuna villa zinasi va mebel loyihalariga ega izolyatsiya qilingan Sahaab Studio ish maydonini 60 "
-"soniyadan kamroq vaqtda ishga tushiring."
+msgid "Launch an isolated Sahaab Studio workspace with preloaded sample villa staircase & furniture projects in under 60 seconds."
+msgstr "Oldindan yuklangan namuna villa zinasi va mebel loyihalariga ega izolyatsiya qilingan Sahaab Studio ish maydonini 60 soniyadan kamroq vaqtda ishga tushiring."
+
+msgid "Launch an isolated Sahaab workspace with preloaded sample villa staircase & bespoke furniture projects in under 60 seconds — no credit card required."
+msgstr "Namuna villa zinasi va buyurtma mebel loyihalari oldindan yuklangan izolyatsiyalangan Sahaab ish maydonini 60 soniyadan kamroq vaqtda ishga tushiring — bank kartasi talab qilinmaydi."
+
+msgid "Layouts mirror cleanly right-to-left for Arabic and Persian. Each designer, workshop engineer, or installer picks their own language independently."
+msgstr "Arab va fors tillari uchun maketlar o'ngdan chapga toza aks etadi. Har bir dizayner, sex muhandisi yoki o'rnatuvchi o'z tilini mustaqil tanlaydi."
 
 #. Label of the lead_designer (Link) field in DocType 'Interior Design Project'
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:72
@@ -1781,8 +2419,10 @@ msgstr "Bosh dizayner"
 msgid "Lead Installer"
 msgstr "Bosh o'rnatuvchi"
 
-#: sahaab/templates/includes/marketing_footer.html:27 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:27
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Legal"
 msgstr "Huquqiy"
@@ -1809,31 +2449,46 @@ msgstr "Bog'langan ERP yozuvlari"
 msgid "Linked ERPNext Item"
 msgstr "Bog'langan ERPNext mahsuloti"
 
+msgid "Live"
+msgstr "Jonli"
+
+msgid "Live 3D"
+msgstr "Jonli 3D"
+
+msgid "Live Blondel Staircase Validation"
+msgstr "Jonli Blondel zinapoya tekshiruvi"
+
+msgid "Live Blondel engineering checks & waste-adjusted material costing in real time"
+msgstr "Real vaqtda jonli Blondel muhandislik tekshiruvlari va chiqindini hisobga olgan material tannarxi"
+
+msgid "Live Blondel's Law (2R + G) riser, going, pitch, and clear-width engineering validation"
+msgstr "Blondel qonuni (2R + G) bo'yicha ko'tarma, bosqich chuqurligi, qiyalik va sof kenglikning jonli muhandislik tekshiruvi"
+
 #: sahaab/www/index.html:34
 msgid "Live Cutlist → BOM → Quotation"
 msgstr "Jonli Kesim ro'yxati → BOM → Tijorat taklifi"
 
+msgid "Live Studio Operations Overview"
+msgstr "Studiya operatsiyalarining jonli sharhi"
+
 #: sahaab/sahaab/page/overview/overview.js:46
 msgid "Live design, fabrication, and installation records across your studio"
 msgstr "Studiyangiz bo'ylab jonli dizayn, ishlab chiqarish va o'rnatish yozuvlari"
+
+msgid "Live parametric geometry · Auto cutlist & BOM"
+msgstr "Jonli parametrik geometriya · Avtomatik kesim ro'yxati va BOM"
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:305
 msgid "Load a multi-layer AutoCAD .DXF sample immediately"
 msgstr "Ko'p qatlamli AutoCAD .DXF namunasini darhol yuklang"
 
 #: sahaab/sahaab/page/overview/overview.js:124
-msgid ""
-"Load a removable sample studio portfolio (floating oak staircase, walnut table, kitchen millwork, 3D revisions, and "
-"site survey) in one click."
-msgstr ""
-"O'chirib bo'ladigan namuna studiya portfelini (konsolli eman zinasi, yong'oq stoli, oshxona duradgorligi, 3D "
-"reviziyalar va obyekt o'lchovi) bir bosishda yuklang."
+msgid "Load a removable sample studio portfolio (floating oak staircase, walnut table, kitchen millwork, 3D revisions, and site survey) in one click."
+msgstr "O'chirib bo'ladigan namuna studiya portfelini (konsolli eman zinasi, yong'oq stoli, oshxona duradgorligi, 3D reviziyalar va obyekt o'lchovi) bir bosishda yuklang."
 
 #: sahaab/www/setup.html:78
 msgid "Load removable sample Villa Staircase, Walnut Table & Site Survey data so I can test the 3D CAD Studio right away"
-msgstr ""
-"3D CAD Studioni darhol sinab ko'rishim uchun o'chirib bo'ladigan namuna Villa zinasi, Yong'oq stoli va Obyekt "
-"o'lchovi ma'lumotlarini yuklash"
+msgstr "3D CAD Studioni darhol sinab ko'rishim uchun o'chirib bo'ladigan namuna Villa zinasi, Yong'oq stoli va Obyekt o'lchovi ma'lumotlarini yuklash"
 
 #: sahaab/sahaab/page/overview/overview.js:127
 msgid "Load sample studio data"
@@ -1849,30 +2504,40 @@ msgstr "{0} yuklandi"
 msgid "Loaded {0} material & finish profiles (timber, tempered glass, architectural metal, stone)."
 msgstr "{0} ta material va pardozlash profili (yog'och, toblangan shisha, me'moriy metall, tosh) yuklandi."
 
+msgid "Loading Secure Checkout..."
+msgstr "Xavfsiz to'lov sahifasi yuklanmoqda..."
+
 #: sahaab/sahaab/page/overview/overview.js:47
 msgid "Loading studio KPIs…"
 msgstr "Studiya KPIlari yuklanmoqda…"
 
+msgid "Loading studio projects…"
+msgstr "Studiya loyihalari yuklanmoqda…"
+
 #: sahaab/sahaab/page/overview/overview.js:132
 msgid "Loading…"
 msgstr "Yuklanmoqda…"
+
+msgid "Localized specifically for interior design, staircases, timber treads, stringers, balustrades, Blondel math, CNC cutlists, BOMs, and site snags."
+msgstr "Interyer dizayni, zinapoyalar, yog'och pog'onalar, kosourlar, panjaralar, Blondel hisob-kitoblari, CNC kesim ro'yxatlari, BOMlar va obyektdagi nuqsonlar uchun maxsus mahalliylashtirilgan."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:914
 msgid "Lock"
 msgstr "Qulflash"
 
 #: sahaab/www/index.html:79
-msgid ""
-"Lock any 3D Design Revision to calculate timber board m², tempered glass m², steel linear meters, edge banding, and "
-"waste — then generate a full ERP BOM and branded client quotation in one click."
-msgstr ""
-"Yog'och plita m², toblangan shisha m², po'lat chiziqli metrlari, chekka tasma va chiqindini hisoblash uchun istalgan "
-"3D dizayn reviziyasini qulflang — so'ngra bir bosishda to'liq ERP BOM va brendlangan mijoz tijorat taklifini "
-"yarating."
+msgid "Lock any 3D Design Revision to calculate timber board m², tempered glass m², steel linear meters, edge banding, and waste — then generate a full ERP BOM and branded client quotation in one click."
+msgstr "Yog'och plita m², toblangan shisha m², po'lat chiziqli metrlari, chekka tasma va chiqindini hisoblash uchun istalgan 3D dizayn reviziyasini qulflang — so'ngra bir bosishda to'liq ERP BOM va brendlangan mijoz tijorat taklifini yarating."
+
+msgid "Log client profile, architectural firm, preferred style, budget tier, and verified laser floor-to-floor & opening measurements in mm."
+msgstr "Mijoz profili, arxitektura firmasi, afzal ko'rilgan uslub, byudjet darajasi hamda qavatlararo va o'yiqlarning lazerda tekshirilgan o'lchamlarini mm da kiriting."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:441
 msgid "L×W×T (mm)"
 msgstr "U×K×Q (mm)"
+
+msgid "Main Factory"
+msgstr "Asosiy fabrika"
 
 #. Option for the 'Severity' (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:48
@@ -1880,12 +2545,17 @@ msgid "Major"
 msgstr "Major"
 
 #: sahaab/www/index.html:116
-msgid ""
-"Manage milestone deposits, multi-currency client invoices, supplier bills, and CSV bank statement reconciliation "
-"inside one clean ledger."
-msgstr ""
-"Bosqichma-bosqich avanslar, ko'p valyutali mijoz hisob-fakturalari, yetkazib beruvchi hisobvaraqalari va CSV bank "
-"ko'chirmalarini solishtirishni bitta tartibli daftarda boshqaring."
+msgid "Manage milestone deposits, multi-currency client invoices, supplier bills, and CSV bank statement reconciliation inside one clean ledger."
+msgstr "Bosqichma-bosqich avanslar, ko'p valyutali mijoz hisob-fakturalari, yetkazib beruvchi hisobvaraqalari va CSV bank ko'chirmalarini solishtirishni bitta tartibli daftarda boshqaring."
+
+msgid "Mandatory QA Handover Gate"
+msgstr "Majburiy QA topshirish nazorati"
+
+msgid "Mandatory QA installation checklists enforced before marking a project Handed Over"
+msgstr "Loyihani «Topshirilgan» deb belgilashdan oldin o'rnatish bo'yicha majburiy QA nazorat ro'yxatlari talab etiladi"
+
+msgid "Mark Reconciled (Optional PE)..."
+msgstr "Solishtirilgan deb belgilash (ixtiyoriy PE)..."
 
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:53
 msgid "Match"
@@ -1911,6 +2581,16 @@ msgstr "Moslangan to'lov yozuvi"
 msgid "Material"
 msgstr "Materiallar"
 
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:875
+msgid "Material & Finish Swatch"
+msgstr "Material va pardozlash namunasi"
+
+#. Label of the material_code (Data) field in DocType 'Material & Finish
+#. Profile'
+#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:33
+msgid "Material Code"
+msgstr "Material kodi"
+
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
 #: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:121
@@ -1922,15 +2602,11 @@ msgstr "Material va pardozlash profili"
 msgid "Material Finish Profiles"
 msgstr "Material va pardozlash profillari"
 
-#: sahaab/sahaab/page/cad_studio/cad_studio.js:875
-msgid "Material & Finish Swatch"
-msgstr "Material va pardozlash namunasi"
+msgid "Material Finish Profiles with PBR swatches & waste %"
+msgstr "PBR namunalari va chiqindi % ko'rsatilgan material qoplama profillari"
 
-#. Label of the material_code (Data) field in DocType 'Material & Finish
-#. Profile'
-#: sahaab/sahaab/doctype/material_finish_profile/material_finish_profile.json:33
-msgid "Material Code"
-msgstr "Material kodi"
+msgid "Material Inventory Allocation"
+msgstr "Material zaxirasini taqsimlash"
 
 #. Label of the material_name (Data) field in DocType 'Material & Finish
 #. Profile'
@@ -1943,11 +2619,20 @@ msgstr "Material nomi"
 msgid "Material Profile"
 msgstr "Material profili"
 
+msgid "Material Stock"
+msgstr "Material zaxirasi"
+
 #. Label of the sec_metrics (Section Break) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:92
 msgid "Material Takeoff Summary"
 msgstr "Material sarfi xulosasi"
+
+msgid "Materials & Inventory"
+msgstr "Materiallar va zaxira"
+
+msgid "Matte Black Steel"
+msgstr "Mat qora po'lat"
 
 #. Option for the 'Status' (Select) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:66
@@ -1964,6 +2649,12 @@ msgstr "Xabarlar soni"
 msgid "Metalness (0-1)"
 msgstr "Metallik darajasi (0-1)"
 
+msgid "Migrate your existing Material Finish Profiles, Studio Clients, and CAD Assets with built-in templates."
+msgstr "Mavjud material qoplama profillari, studiya mijozlari va CAD aktivlaringizni o'rnatilgan shablonlar yordamida ko'chirib o'tkazing."
+
+msgid "Milestone Billing & Receivables"
+msgstr "Bosqichma-bosqich hisob-kitob va debitorlik qarzlari"
+
 #: sahaab/www/setup.html:53
 msgid "Millimeters (mm) — Architectural Standard"
 msgstr "Millimetr (mm) — Me'moriy standart"
@@ -1979,6 +2670,15 @@ msgstr "Minimal miqdor"
 msgid "Minor"
 msgstr "Kichik"
 
+msgid "Mobile Navigation"
+msgstr "Mobil navigatsiya"
+
+msgid "Model parametrically in WebGL or import .DXF/.DWG/.STEP files, validate Blondel geometry, inspect collisions, and lock an immutable Design Revision."
+msgstr "WebGL da parametrik modellashtiring yoki .DXF/.DWG/.STEP fayllarini import qiling, Blondel geometriyasini tekshiring, to'qnashuvlarni ko'zdan kechiring va o'zgarmas dizayn tahririni qulflang."
+
+msgid "Model staircases in 3D CAD and verify Blondel comfort live"
+msgstr "Zinapoyalarni 3D CAD da modellashtiring va Blondel qulayligini jonli tekshiring"
+
 #: sahaab/www/pricing.html:38
 msgid "Most Popular"
 msgstr "Eng ommabop"
@@ -1991,17 +2691,28 @@ msgstr "Ko'chirish"
 msgid "Move (G)"
 msgstr "Ko'chirish (G)"
 
+msgid "Move/Rotate/Scale gizmos, mm snap grid & Ortho/Persp views"
+msgstr "Ko'chirish/Aylantirish/Masshtablash gizmolar, mm bog'lash to'ri va Orto/Persp ko'rinishlari"
+
 #: sahaab/www/pricing.html:61
 msgid "Multi-Showroom Accounting & Bank Reconciliation"
 msgstr "Ko'p ko'rgazma zalli buxgalteriya va bank solishtiruvi"
 
+msgid "Multi-Warehouse Stock"
+msgstr "Ko'p omborli zaxira"
+
+msgid "Multi-currency pricing (USD, EUR, GBP, AED, SAR) with customizable studio markup"
+msgstr "Moslashtiriladigan studiya ustamasi bilan ko'p valyutali narxlash (USD, EUR, GBP, AED, SAR)"
+
+msgid "Multi-warehouse timber, glass & hardware inventory"
+msgstr "Ko'p omborli yog'och, shisha va furnitura zaxirasi"
+
 #: sahaab/www/index.html:121
-msgid ""
-"Native Expo iOS & Android app for site supervisors and surveyors with room measurements, checklists, snags, "
-"approvals, and 41 languages with full RTL."
-msgstr ""
-"Obyekt nazoratchilari va o'lchovchilar uchun xona o'lchamlari, tekshiruv ro'yxatlari, nuqsonlar, tasdiqlashlar hamda "
-"to'liq RTL bilan 41 ta tilga ega nativ Expo iOS va Android ilovasi."
+msgid "Native Expo iOS & Android app for site supervisors and surveyors with room measurements, checklists, snags, approvals, and 41 languages with full RTL."
+msgstr "Obyekt nazoratchilari va o'lchovchilar uchun xona o'lchamlari, tekshiruv ro'yxatlari, nuqsonlar, tasdiqlashlar hamda to'liq RTL bilan 41 ta tilga ega nativ Expo iOS va Android ilovasi."
+
+msgid "Native Expo iOS & Android field companion app"
+msgstr "Obyekt ishlari uchun mahalliy Expo iOS va Android hamroh ilovasi"
 
 #. Option for the 'Category' (Select) field in DocType 'Material & Finish
 #. Profile'
@@ -2011,9 +2722,7 @@ msgstr "Tabiiy tosh"
 
 #: sahaab/www/contact.html:17
 msgid "Need custom parametric furniture generators, CNC post-processors, or multi-showroom onboarding? Send us a message."
-msgstr ""
-"Maxsus parametrik mebel generatorlari, CNC post-protsessorlari yoki ko'p ko'rgazma zalli joriy etish kerakmi? Bizga "
-"xabar yuboring."
+msgstr "Maxsus parametrik mebel generatorlari, CNC post-protsessorlari yoki ko'p ko'rgazma zalli joriy etish kerakmi? Bizga xabar yuboring."
 
 #: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:47
 msgid "Net Total"
@@ -2031,9 +2740,15 @@ msgstr "Yangi interyer dizayni loyihasi nomi"
 msgid "New Interior Project on Save..."
 msgstr "Saqlashda yangi interyer loyihasi..."
 
+msgid "New Project"
+msgstr "Yangi loyiha"
+
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:56
 msgid "No bank transactions imported yet."
 msgstr "Hali bank operatsiyalari import qilinmagan."
+
+msgid "No matching design projects yet."
+msgstr "Hozircha mos keladigan dizayn loyihalari yo'q."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:858
 msgid "No part selected."
@@ -2042,6 +2757,9 @@ msgstr "Hech qanday qism tanlanmagan."
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:476
 msgid "No saved CAD assets yet."
 msgstr "Hali saqlangan CAD aktivlari yo'q."
+
+msgid "No visibility into real project profit after timber waste and site snags"
+msgstr "Yog'och chiqindilari va obyektdagi nuqsonlardan keyingi haqiqiy loyiha foydasini ko'rib bo'lmaydi"
 
 #. Option for the 'Pricing UOM' (Select) field in DocType 'Material & Finish
 #. Profile'
@@ -2072,6 +2790,9 @@ msgstr "Izohlar"
 msgid "OBJ"
 msgstr "OBJ"
 
+msgid "Oak"
+msgstr "Eman"
+
 #: sahaab/sahaab/page/overview/overview.js:25
 msgid "Oak, walnut, steel, glass & stone rates, waste % and 3D PBR swatches"
 msgstr "Eman, yong'oq, po'lat, shisha va tosh narxlari, chiqindi % va 3D PBR namunalari"
@@ -2080,18 +2801,20 @@ msgstr "Eman, yong'oq, po'lat, shisha va tosh narxlari, chiqindi % va 3D PBR nam
 msgid "Off"
 msgstr "O'chirilgan"
 
+msgid "Oil & matte resin coat"
+msgstr "Moy va mat smola qoplamasi"
+
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:53
 msgid "On Hold"
 msgstr "Ushlab qolingan"
 
+msgid "One unified 3D CAD + Workshop + Site ERP"
+msgstr "Yagona birlashtirilgan 3D CAD + Sex + Obyekt ERP tizimi"
+
 #: sahaab/www/index.html:90
-msgid ""
-"One unified operating system connecting your architects, 3D CAD engineers, CNC joinery workshop, procurement team, "
-"site installers, and finance."
-msgstr ""
-"Me'morlaringiz, 3D CAD muhandislaringiz, CNC duradgorlik ustaxonangiz, xaridlar jamoangiz, obyekt o'rnatuvchilaringiz"
-" va moliya bo'limingizni bog'laydigan yagona operatsion tizim."
+msgid "One unified operating system connecting your architects, 3D CAD engineers, CNC joinery workshop, procurement team, site installers, and finance."
+msgstr "Me'morlaringiz, 3D CAD muhandislaringiz, CNC duradgorlik ustaxonangiz, xaridlar jamoangiz, obyekt o'rnatuvchilaringiz va moliya bo'limingizni bog'laydigan yagona operatsion tizim."
 
 #: sahaab/api/demo_data.py:33
 msgid "Only System Managers or Studio Managers can load sample studio data."
@@ -2107,13 +2830,17 @@ msgid "Opacity (0-1)"
 msgstr "Shaffofsizlik (0-1)"
 
 #. Option for the 'Status' (Select) field in DocType 'Site Snag Issue'
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56 sahaab/sahaab/page/cad_studio/cad_studio.js:487
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:56
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:487
 msgid "Open"
 msgstr "Ochiq"
 
 #: sahaab/sahaab/page/overview/overview.js:9
 msgid "Open 3D CAD Studio"
 msgstr "3D CAD Studioni ochish"
+
+msgid "Open Estimates"
+msgstr "Ochiq smetalar"
 
 #: sahaab/www/index.html:52
 msgid "Open Full CAD Studio →"
@@ -2131,6 +2858,9 @@ msgstr "Reviziyani 3D CADda ochish"
 msgid "Open Site Snags"
 msgstr "Ochiq obyekt nuqsonlari"
 
+msgid "Open Studio →"
+msgstr "Studiyani ochish →"
+
 #: sahaab/sahaab/page/overview/overview.js:103
 msgid "Open in 3D CAD"
 msgstr "3D CADda ochish"
@@ -2138,6 +2868,12 @@ msgstr "3D CADda ochish"
 #: sahaab/public/js/sahaab-forms.js:6
 msgid "Open in 3D CAD Studio"
 msgstr "3D CAD Studioda ochish"
+
+msgid "Open in Stair Studio"
+msgstr "Stair Studio da ochish"
+
+msgid "Open navigation"
+msgstr "Navigatsiyani ochish"
 
 #. Label of the opening_width_mm (Float) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:104
@@ -2171,28 +2907,48 @@ msgstr "Chiqish xulosasi JSON"
 msgid "Overall Envelope"
 msgstr "Umumiy gabarit"
 
+msgid "Overview"
+msgstr "Umumiy sharh"
+
+msgid "PBR Finish Swatches"
+msgstr "PBR qoplama namunalari"
+
 #. Option for the 'Format' (Select) field in DocType 'Sahaab CAD Artifact'
 #: sahaab/sahaab/doctype/sahaab_cad_artifact/sahaab_cad_artifact.json:35
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Paddle Billing Merchant-of-Record subscriptions & VAT"
+msgstr "Paddle Billing Merchant-of-Record obunalari va VAT"
+
+msgid "Paddle Client Token Not Configured Yet"
+msgstr "Paddle mijoz tokeni hali sozlanmagan"
+
+msgid "Paddle Merchant-of-Record Checkout"
+msgstr "Paddle Merchant-of-Record to'lov tizimi"
+
+msgid "Paddle catalog prices are active"
+msgstr "Paddle katalog narxlari faol"
+
 #: sahaab/www/terms.html:21
-msgid ""
-"Paid subscriptions renew monthly or annually and may be cancelled anytime from Subscription & Billing before the next"
-" billing cycle."
-msgstr ""
-"Pullik obunalar har oyda yoki har yili uzaytiriladi va keyingi hisob-kitob davridan oldin istalgan vaqtda «Obuna va "
-"to'lovlar» bo'limidan bekor qilinishi mumkin."
+msgid "Paid subscriptions renew monthly or annually and may be cancelled anytime from Subscription & Billing before the next billing cycle."
+msgstr "Pullik obunalar har oyda yoki har yili uzaytiriladi va keyingi hisob-kitob davridan oldin istalgan vaqtda «Obuna va to'lovlar» bo'limidan bekor qilinishi mumkin."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:370
 msgid "Parametric"
 msgstr "Parametrik"
+
+msgid "Parametric Dining/Conference Tables, Modular Wardrobes, and Acoustic Timber Wall Slats"
+msgstr "Parametrik ovqatlanish/anjuman stollari, modulli shkaflar va akustik yog'och devor reykalar"
 
 #. Label of the parametric_spec_json (Code) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:145
 msgid "Parametric Spec JSON"
 msgstr "Parametrik spetsifikatsiya JSON"
+
+msgid "Parametric Stair Studio"
+msgstr "Parametrik Stair Studio"
 
 #: sahaab/www/index.html:73
 msgid "Parametric Staircases & Furniture"
@@ -2211,7 +2967,8 @@ msgid "Part Inspector"
 msgstr "Qism inspektori"
 
 #. Label of the part_name (Data) field in DocType 'Cutlist Line Item'
-#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:24 sahaab/sahaab/page/cad_studio/cad_studio.js:867
+#: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:24
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:867
 #: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:26
 msgid "Part Name"
 msgstr "Qism nomi"
@@ -2226,10 +2983,19 @@ msgstr "Qismlar"
 msgid "Pass"
 msgstr "Yo'llanma"
 
+msgid "Pass mandatory installation QA checklists, resolve snags, issue a signed Handover Certificate PDF, collect final invoices, and reconcile bank CSVs."
+msgstr "O'rnatish bo'yicha majburiy QA nazorat ro'yxatlaridan o'ting, nuqsonlarni bartaraf eting, imzolangan Topshirish sertifikati PDF hujjatini bering, yakuniy hisob-fakturalarni yig'ing va bank CSV ko'chirmalarini solishtiring."
+
+msgid "Pay"
+msgstr "To'lash"
+
 #. Label of the sec_io (Section Break) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:75
 msgid "Payload & Logs"
 msgstr "Ma'lumotlar va jurnallar"
+
+msgid "Payment confirmed! Activating your upgraded workspace..."
+msgstr "To'lov tasdiqlandi! Yangilangan ish maydoningiz faollashtirilmoqda..."
 
 #. Option for the 'Status' (Select) field in DocType 'Sahaab Approval Request'
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
@@ -2250,7 +3016,8 @@ msgstr "Davr tugashi"
 msgid "Period Start"
 msgstr "Davr boshlanishi"
 
-#: sahaab/sahaab/page/cad_studio/cad_studio.js:355 sahaab/sahaab/page/cad_studio/cad_studio.js:539
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:355
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:539
 msgid "Persp"
 msgstr "Persp"
 
@@ -2273,6 +3040,9 @@ msgstr "Reja"
 msgid "Plan limit reached for {0} ({1}/{2}). Upgrade your Sahaab plan in Subscription & Billing."
 msgstr "{0} uchun tarif limiti tugadi ({1}/{2}). «Obuna va to'lovlar» bo'limida Sahaab tarifingizni yangilang."
 
+msgid "Platform"
+msgstr "Platforma"
+
 #: sahaab/flow/agents.py:27
 msgid "Please enter a question for Sahaab Flow."
 msgstr "Iltimos, Sahaab Flow uchun savol kiriting."
@@ -2287,18 +3057,20 @@ msgstr "Joylashuv (X / Y / Z mm)"
 msgid "Posted"
 msgstr "Oʻtkazildi"
 
+msgid "Powered by DeepSeek and 20 read-only, permission-aware studio tools — ask Sahaab Flow AI about Blondel staircase compliance, timber takeoffs, open site snags, or overdue invoices in any of 41 languages."
+msgstr "DeepSeek va faqat o'qish uchun mo'ljallangan, ruxsatlarga asoslangan 20 ta studiya vositasi bilan ishlaydi — Sahaab Flow AI dan 41 tildan istalgan birida Blondel zinapoya mosligi, yog'och sarfi hisobi, obyektdagi ochiq nuqsonlar yoki muddati o'tgan hisob-fakturalar haqida so'rang."
+
 #. Label of the cad_engine_url (Data) field in DocType 'Sahaab Settings'
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:31
 msgid "Precision CAD Engine URL (CadQuery/FreeCAD)"
 msgstr "Aniq CAD dvigateli URL manzili (CadQuery/FreeCAD)"
 
+msgid "Precision CadQuery & FreeCAD worker for B-Rep .DWG, .STEP, .IGES, and .FCStd solids"
+msgstr "B-Rep .DWG, .STEP, .IGES va .FCStd qattiq jismlar uchun aniq CadQuery va FreeCAD ishchisi"
+
 #: sahaab/api/cad_studio.py:458
-msgid ""
-"Precision STEP/IGES/DWG conversion requires configuring 'CAD Engine URL' in Sahaab Settings (CadQuery/FreeCAD "
-"service). AutoCAD .DXF, .OBJ, .STL, and .GLB files import instantly in your browser without a backend service."
-msgstr ""
-"Aniq STEP/IGES/DWG konvertatsiyasi uchun Sahaab sozlamalarida «CAD Engine URL» (CadQuery/FreeCAD xizmati) ni sozlash "
-"talab etiladi. AutoCAD .DXF, .OBJ, .STL va .GLB fayllari server xizmatisiz brauzeringizda darhol import qilinadi."
+msgid "Precision STEP/IGES/DWG conversion requires configuring 'CAD Engine URL' in Sahaab Settings (CadQuery/FreeCAD service). AutoCAD .DXF, .OBJ, .STL, and .GLB files import instantly in your browser without a backend service."
+msgstr "Aniq STEP/IGES/DWG konvertatsiyasi uchun Sahaab sozlamalarida «CAD Engine URL» (CadQuery/FreeCAD xizmati) ni sozlash talab etiladi. AutoCAD .DXF, .OBJ, .STL va .GLB fayllari server xizmatisiz brauzeringizda darhol import qilinadi."
 
 #. Label of the preferred_units (Select) field in DocType 'Interior Client
 #. Profile'
@@ -2314,11 +3086,23 @@ msgstr "Afzal ko'rilgan ish maydoni URL manzili"
 msgid "Prepared For"
 msgstr "Kim uchun tayyorlangan"
 
-#: sahaab/templates/includes/marketing_footer.html:17 sahaab/templates/includes/marketing_nav.html:11
-#: sahaab/www/checkout.html:11 sahaab/www/checkout.html:26 sahaab/www/contact.html:11 sahaab/www/contact.html:33
-#: sahaab/www/index.html:12 sahaab/www/index.html:162 sahaab/www/pricing.html:11 sahaab/www/pricing.html:71
-#: sahaab/www/privacy.html:11 sahaab/www/privacy.html:21 sahaab/www/refund.html:11 sahaab/www/refund.html:18
-#: sahaab/www/start-trial.html:11 sahaab/www/start-trial.html:49 sahaab/www/terms.html:11 sahaab/www/terms.html:23
+#, python-brace-format
+msgid "Preset: {0}"
+msgstr "Oldindan o'rnatma: {0}"
+
+msgid "Prevents premature handover until every balustrade torque, level check, and finish inspection passes."
+msgstr "Barcha panjara mahkamlash momenti, tekislik nazorati va qoplama tekshiruvi muvaffaqiyatli o'tmaguncha muddatidan oldin topshirishning oldini oladi."
+
+#: sahaab/templates/includes/marketing_footer.html:17
+#: sahaab/templates/includes/marketing_nav.html:11 sahaab/www/checkout.html:11
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:11
+#: sahaab/www/contact.html:33 sahaab/www/index.html:12
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:11
+#: sahaab/www/pricing.html:71 sahaab/www/privacy.html:11
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:11
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:11
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:11
+#: sahaab/www/terms.html:23
 msgid "Pricing"
 msgstr "Narxlar"
 
@@ -2331,6 +3115,9 @@ msgstr "Narxlash o'lchov birligi"
 msgid "Pricing — Sahaab 3D CAD & Interior Studio ERP"
 msgstr "Narxlar — Sahaab 3D CAD va Interyer studiyasi ERP"
 
+msgid "Pricing — Sahaab 3D Stair Studio & ERP"
+msgstr "Narxlar — Sahaab 3D Stair Studio va ERP"
+
 #. Label of the lead_designer_contact (Data) field in DocType 'Interior Client
 #. Profile'
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:57
@@ -2341,9 +3128,18 @@ msgstr "Asosiy aloqa"
 msgid "Primary Currency"
 msgstr "Asosiy valyuta"
 
-#: sahaab/templates/includes/marketing_footer.html:29 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:14 sahaab/www/privacy.html:21
-#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+msgid "Primary Navigation"
+msgstr "Asosiy navigatsiya"
+
+msgid "Printable Sahaab Workshop Cutlist PDF formatted cleanly for shop-floor supervisors"
+msgstr "Sex ustalari uchun qulay formatlangan chop etiladigan Sahaab sex kesim ro'yxati PDF"
+
+#: sahaab/templates/includes/marketing_footer.html:29
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:14 sahaab/www/privacy.html:21
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49
+#: sahaab/www/terms.html:23
 msgid "Privacy Policy"
 msgstr "Maxfiylik siyosati"
 
@@ -2362,8 +3158,10 @@ msgstr "Xususiy uy egasi"
 msgid "Processing"
 msgstr "Qayta ishlash"
 
-#: sahaab/templates/includes/marketing_footer.html:14 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:14
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Product"
 msgstr "Mahsulot"
@@ -2376,19 +3174,40 @@ msgstr "Loyiha"
 msgid "Project Accounting & Bank Reconciliation"
 msgstr "Loyiha buxgalteriyasi va bank solishtiruvi"
 
+msgid "Project Name"
+msgstr "Loyiha nomi"
+
+msgid "Projects & Orders"
+msgstr "Loyihalar va buyurtmalar"
+
+msgid "Projects, Site Ops & Mobile"
+msgstr "Loyihalar, obyekt operatsiyalari va mobil ilova"
+
 #: sahaab/www/start-trial.html:43
 msgid "Provision My 3D CAD Studio →"
 msgstr "3D CAD Studiyamni yaratish →"
 
+msgid "Provisioning failed"
+msgstr "Ish maydonini tayyorlash muvaffaqiyatsiz tugadi"
+
 #: sahaab/www/start-trial.html:69
 msgid "Provisioning your isolated Sahaab Studio workspace..."
 msgstr "Izolyatsiya qilingan Sahaab Studio ish maydoningiz yaratilmoqda..."
+
+msgid "Provisioning your isolated database, ERP & 3D CAD Studio at"
+msgstr "Ajratilgan ma'lumotlar bazangiz, ERP va 3D CAD Studio tizimingiz quyidagi manzilda tayyorlanmoqda:"
 
 #. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
 #. Rule'
 #: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28
 msgid "Purchase Order"
 msgstr "Xarid buyurtmasi"
+
+msgid "Purchasing & CNC Fabrication"
+msgstr "Xaridlar va CNC ishlab chiqarish"
+
+msgid "QA Handover Gate"
+msgstr "QA topshirish nazorati"
 
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:28
 msgid "QA Inspection Checkpoint"
@@ -2406,27 +3225,27 @@ msgid "Qty"
 msgstr "Miqdori"
 
 #: sahaab/www/index.html:111
-msgid ""
-"Query projects, Blondel staircase geometry, cutlists, low-stock timber, open snags, and overdue client invoices "
-"across 20 audited read-only studio tools."
-msgstr ""
-"20 ta tekshirilgan faqat o'qish uchun mo'ljallangan studiya vositalari orqali loyihalar, Blondel zina geometriyasi, "
-"kesim ro'yxatlari, kam qolgan yog'och zaxiralari, ochiq nuqsonlar va muddati o'tgan mijoz hisob-fakturalari bo'yicha "
-"so'rov bering."
+msgid "Query projects, Blondel staircase geometry, cutlists, low-stock timber, open snags, and overdue client invoices across 20 audited read-only studio tools."
+msgstr "20 ta tekshirilgan faqat o'qish uchun mo'ljallangan studiya vositalari orqali loyihalar, Blondel zina geometriyasi, kesim ro'yxatlari, kam qolgan yog'och zaxiralari, ochiq nuqsonlar va muddati o'tgan mijoz hisob-fakturalari bo'yicha so'rov bering."
 
 #. Option for the 'Status' (Select) field in DocType 'Sahaab CAD Job'
 #: sahaab/sahaab/doctype/sahaab_cad_job/sahaab_cad_job.json:42
 msgid "Queued"
 msgstr "Navbatda"
 
+msgid "Quick Inspect"
+msgstr "Tezkor tekshiruv"
+
 #. Label of the quotation (Link) field in DocType 'Cutlist Takeoff Sheet'
 #. Label of the quotation (Link) field in DocType 'Interior Design Project'
 #. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
 #. Rule'
 #. Label of a Link in the Sahaab Studio Workspace
-#: sahaab/public/js/sahaab-forms.js:41 sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:67
+#: sahaab/public/js/sahaab-forms.js:41
+#: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:67
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:101
-#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28 sahaab/sahaab/page/cad_studio/cad_studio.js:1130
+#: sahaab/sahaab/doctype/sahaab_approval_rule/sahaab_approval_rule.json:28
+#: sahaab/sahaab/page/cad_studio/cad_studio.js:1130
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:21
 msgid "Quotation"
 msgstr "Iqtibos"
@@ -2439,21 +3258,48 @@ msgstr "Taklif ustamasi %"
 msgid "Quote, Fabricate & Install in One Click."
 msgstr "Bir bosishda narx hisoblang, ishlab chiqaring va o'rnating."
 
+msgid "RTL & Per-User"
+msgstr "RTL va har bir foydalanuvchi uchun"
+
+msgid "Raise supplier Purchase Orders for shortages, track warehouse stock, and release CNC joinery & metalwork Work Orders to the factory floor."
+msgstr "Yetishmovchiliklar uchun yetkazib beruvchilarga xarid buyurtmalari yarating, ombor zaxirasini kuzating hamda CNC duradgorlik va metallga ishlov berish ish buyurtmalarini fabrika sexiga uzating."
+
 #. Label of the unit_rate (Currency) field in DocType 'Cutlist Line Item'
 #: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:88
 #: sahaab/sahaab/print_format/sahaab_client_quotation/sahaab_client_quotation.html:30
 msgid "Rate"
 msgstr "Narx"
 
+msgid "Ready"
+msgstr "Tayyor"
+
+msgid "Ready for next cutlist"
+msgstr "Keyingi kesim ro'yxati uchun tayyor"
+
 #: sahaab/www/index.html:151
 msgid "Ready to Unify 3D CAD and Your Studio ERP?"
 msgstr "3D CAD va studiyangiz ERP tizimini birlashtirishga tayyormisiz?"
+
+msgid "Ready to unify 3D CAD and your interior studio ERP?"
+msgstr "3D CAD va interyer studiyangiz ERP tizimini birlashtirishga tayyormisiz?"
 
 #. Option for the 'Client Type' (Select) field in DocType 'Interior Client
 #. Profile'
 #: sahaab/sahaab/doctype/interior_client_profile/interior_client_profile.json:41
 msgid "Real Estate Developer"
 msgstr "Ko'chmas mulk quruvchisi"
+
+msgid "Real-time warehouse stock tracking across oak slabs, veneer boards, glass & brass hardware"
+msgstr "Eman taxtalar, shpon plitalar, shisha va jez furnitura bo'yicha real vaqtda ombor zaxirasini kuzatish"
+
+msgid "Receive approved 3D revisions as structured Workshop Cutlists and ERP Bills of Materials, track solid timber & glass availability, and manage fabrication Work Orders from cutting to lacquering."
+msgstr "Tasdiqlangan 3D tahrirlarni tuzilgan sex kesim ro'yxatlari va ERP materiallar spetsifikatsiyasi (BOM) sifatida qabul qiling, yaxlit yog'och va shisha mavjudligini kuzating hamda kesishdan laklashgacha bo'lgan ishlab chiqarish buyurtmalarini boshqaring."
+
+msgid "Reconcile"
+msgstr "Solishtirish"
+
+msgid "Reconcile Payment Entry"
+msgstr "To'lov yozuvini solishtirish"
 
 #. Option for the 'Import Status' (Select) field in DocType 'Sahaab Bank
 #. Statement'
@@ -2463,6 +3309,9 @@ msgstr "Ko'chmas mulk quruvchisi"
 #: sahaab/sahaab/doctype/sahaab_bank_statement_transaction/sahaab_bank_statement_transaction.json:62
 msgid "Reconciled"
 msgstr "Yarashdi"
+
+msgid "Record floor-to-floor heights, opening spans, wall materials, and site notes tied directly to each project."
+msgstr "Har bir loyihaga bevosita bog'langan qavatlararo balandliklar, o'yiq o'lchamlari, devor materiallari va obyekt qaydlarni yozib boring."
 
 #: sahaab/sahaab/doctype/site_installation/site_installation.py:17
 msgid "Record the client representative sign-off name before marking Handed Over."
@@ -2490,9 +3339,12 @@ msgstr "Malumotnoma nomi"
 msgid "Reference Number"
 msgstr "Malumotnoma raqami"
 
-#: sahaab/templates/includes/marketing_footer.html:30 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:14
-#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
+#: sahaab/templates/includes/marketing_footer.html:30
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:14
+#: sahaab/www/refund.html:18 sahaab/www/start-trial.html:49
+#: sahaab/www/terms.html:23
 msgid "Refund Policy"
 msgstr "Toʻlovni qaytarish siyosati"
 
@@ -2510,6 +3362,9 @@ msgstr "Temir-beton"
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:48
 msgid "Rejected"
 msgstr "Rad etildi"
+
+msgid "Release millimeter-accurate cutlists straight to the woodshop"
+msgstr "Millimetr aniqligidagi kesim ro'yxatlarini to'g'ridan-to'g'ri duradgorlik sexiga uzating"
 
 #. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
 #: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
@@ -2531,6 +3386,9 @@ msgstr "Namuna maʼlumotlarini oʻchirish"
 #: sahaab/api/demo_data.py:245
 msgid "Removed all Sahaab sample studio records."
 msgstr "Barcha Sahaab namuna studiya yozuvlari o'chirildi."
+
+msgid "Replace six disconnected tools with one architectural Studio OS"
+msgstr "Oltita tarqoq vositani yagona arxitektura Studio OS bilan almashtiring"
 
 #. Label of the reported_on (Date) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:72
@@ -2576,11 +3434,12 @@ msgstr "Natija"
 msgid "Reusable AutoCAD profiles, steel brackets, treads & furniture assemblies"
 msgstr "Qayta ishlatiladigan AutoCAD profillari, po'lat kronshteynlar, zina bosqichlari va mebel yig'malari"
 
+msgid "Reusable CAD Model Asset library storing dimensions, triangles, and source formats"
+msgstr "O'lchamlar, uchburchaklar soni va manba formatlarini saqlovchi qayta foydalaniladigan CAD model aktivlari kutubxonasi"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:394
 msgid "Reusable studio AutoCAD & 3D assets. Drag any .DXF, .OBJ, .STL, .GLB, .STEP, or .DWG onto the canvas."
-msgstr ""
-"Qayta ishlatiladigan studiya AutoCAD va 3D aktivlari. Istalgan .DXF, .OBJ, .STL, .GLB, .STEP yoki .DWG faylini ish "
-"maydoniga sudrab tashlang."
+msgstr "Qayta ishlatiladigan studiya AutoCAD va 3D aktivlari. Istalgan .DXF, .OBJ, .STL, .GLB, .STEP yoki .DWG faylini ish maydoniga sudrab tashlang."
 
 #. Option for the 'Match Status' (Select) field in DocType 'Sahaab Bank
 #. Statement Transaction'
@@ -2603,6 +3462,9 @@ msgstr "Reviziya yorlig'i"
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:42
 msgid "Revision Number"
 msgstr "Reviziya raqami"
+
+msgid "Revision confusion between architects, CNC operators, and site fitters"
+msgstr "Arxitektorlar, CNC operatorlari va obyekt montajchilari o'rtasidagi tahrir chalkashliklari"
 
 #: sahaab/flow/tools.py:62
 msgid "Revision not found"
@@ -2677,6 +3539,9 @@ msgstr "Tekshirilgan importni ishga tushirish"
 msgid "Run Your Interior Studio & Workshop in Your Team's Native Language"
 msgstr "Interyer studiyangiz va ustaxonangizni jamoangizning ona tilida boshqaring"
 
+msgid "Run your studio and workshop in your team's native language"
+msgstr "Studiya va sexingizni jamoangizning ona tilida boshqaring"
+
 #: sahaab/sahaab/page/overview/overview.js:99
 msgid "SAMPLE STUDIO DATA ACTIVE"
 msgstr "NAMUNA STUDIYA MA'LUMOTLARI FAOL"
@@ -2704,17 +3569,25 @@ msgstr "STEP"
 msgid "STL"
 msgstr "STL"
 
+msgid "Sahaab"
+msgstr "Sahaab"
+
 #: sahaab/www/terms.html:15
-msgid ""
-"Sahaab (sahaab.app) is operated by Bekheet LLC. By provisioning or accessing a Sahaab Studio workspace, you agree to "
-"these Terms of Service."
-msgstr ""
-"Sahaab (sahaab.app) Bekheet LLC tomonidan boshqariladi. Sahaab Studio ish maydonini yaratish yoki unga kirish orqali "
-"siz ushbu Xizmat ko'rsatish shartlariga rozilik bildirasiz."
+msgid "Sahaab (sahaab.app) is operated by Bekheet LLC. By provisioning or accessing a Sahaab Studio workspace, you agree to these Terms of Service."
+msgstr "Sahaab (sahaab.app) Bekheet LLC tomonidan boshqariladi. Sahaab Studio ish maydonini yaratish yoki unga kirish orqali siz ushbu Xizmat ko'rsatish shartlariga rozilik bildirasiz."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:407
 msgid "Sahaab 3D CAD · Ready"
 msgstr "Sahaab 3D CAD · Tayyor"
+
+msgid "Sahaab AI is not configured for this workspace yet."
+msgstr "Sahaab AI hali ushbu ish maydoni uchun sozlanmagan."
+
+msgid "Sahaab AI is not enabled for this workspace."
+msgstr "Ushbu ish maydoni uchun Sahaab AI yoqilmagan."
+
+msgid "Sahaab AI model is disabled."
+msgstr "Sahaab AI modeli o'chirilgan."
 
 #. Name of a DocType
 #: sahaab/sahaab/doctype/sahaab_approval_request/sahaab_approval_request.json:76
@@ -2770,13 +3643,20 @@ msgstr "Sahaab dizayn reviziyasi"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:67
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:81
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:153
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:133 sahaab/sahaab/doctype/site_survey/site_survey.json:167
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:133
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:167
 msgid "Sahaab Fabrication Engineer"
 msgstr "Sahaab ishlab chiqarish muhandisi"
 
 #: sahaab/www/pricing.html:60
 msgid "Sahaab Flow AI Copilot (20 Audited Studio Tools)"
 msgstr "Sahaab Flow AI yordamchisi (20 ta tekshirilgan studiya vositasi)"
+
+msgid "Sahaab Flow AI Copilot (DeepSeek + 20 Audited Tools)"
+msgstr "Sahaab Flow AI Copilot (DeepSeek + 20 ta tekshirilgan vosita)"
+
+msgid "Sahaab Flow AI · Press Ctrl+I Anywhere"
+msgstr "Sahaab Flow AI · Istalgan joyda Ctrl+I bosing"
 
 #. Name of a DocType
 #: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:50
@@ -2814,7 +3694,8 @@ msgstr "Sahaab Flow vosita auditi"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:60
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:74
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:146
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:126 sahaab/sahaab/doctype/site_survey/site_survey.json:160
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:126
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:160
 msgid "Sahaab Interior Designer"
 msgstr "Sahaab interyer dizayneri"
 
@@ -2840,9 +3721,13 @@ msgstr "Sahaab sozlamalari"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:74
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:88
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:160
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:140 sahaab/sahaab/doctype/site_survey/site_survey.json:174
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:140
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:174
 msgid "Sahaab Site Installer"
 msgstr "Sahaab obyekt o'rnatuvchisi"
+
+msgid "Sahaab Stair Studio"
+msgstr "Sahaab Stair Studio"
 
 #. Name of a Workspace
 #: sahaab/config/desktop.py:9 sahaab/sahaab/page/overview/overview.js:4
@@ -2871,26 +3756,40 @@ msgstr "Sahaab Studio to'lovi"
 #: sahaab/sahaab/doctype/sahaab_flow_message/sahaab_flow_message.json:53
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:67
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:139
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:119 sahaab/sahaab/doctype/site_survey/site_survey.json:153
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:119
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:153
 msgid "Sahaab Studio Manager"
 msgstr "Sahaab Studio menejeri"
+
+msgid "Sahaab Studio OS for"
+msgstr "Sahaab Studio OS kimlar uchun:"
+
+msgid "Sahaab Studio Overview"
+msgstr "Sahaab Studio sharhi"
+
+msgid "Sahaab Studio Roles"
+msgstr "Sahaab Studio rollari"
 
 #: sahaab/www/setup.html:6 sahaab/www/setup.py:17
 msgid "Sahaab Studio Setup"
 msgstr "Sahaab Studio sozlash"
 
 #: sahaab/www/terms.html:19
-msgid ""
-"Sahaab provides parametric geometry helpers and Blondel staircase calculations as design aids. Final structural "
-"engineering approval and local building code sign-off remain the responsibility of a licensed engineer."
-msgstr ""
-"Sahaab loyihalashda yordamchi vosita sifatida parametrik geometriya yordamchilari va Blondel zina hisob-kitoblarini "
-"taqdim etadi. Yakuniy konstruktiv muhandislik tasdig'i va mahalliy qurilish me'yorlari bo'yicha imzo litsenziyalangan"
-" muhandis zimmasida qoladi."
+msgid "Sahaab provides parametric geometry helpers and Blondel staircase calculations as design aids. Final structural engineering approval and local building code sign-off remain the responsibility of a licensed engineer."
+msgstr "Sahaab loyihalashda yordamchi vosita sifatida parametrik geometriya yordamchilari va Blondel zina hisob-kitoblarini taqdim etadi. Yakuniy konstruktiv muhandislik tasdig'i va mahalliy qurilish me'yorlari bo'yicha imzo litsenziyalangan muhandis zimmasida qoladi."
+
+msgid "Sahaab tailors permissions, workspaces, approvals, and mobile views to each person in your architectural studio and fabrication plant."
+msgstr "Sahaab ruxsatlar, ish maydonlari, tasdiqlashlar va mobil ko'rinishlarni arxitektura studiyangiz va ishlab chiqarish korxonangizdagi har bir xodimga moslashtiradi."
 
 #: sahaab/www/index.html:6
 msgid "Sahaab — Browser 3D CAD & ERP for Interior Designers, Staircases & Custom Furniture"
 msgstr "Sahaab — Interyer dizaynerlari, zinalar va maxsus mebellar uchun brauzerda 3D CAD va ERP"
+
+msgid "Sahaab — Browser 3D CAD & Interior Studio ERP"
+msgstr "Sahaab — Brauzerda 3D CAD va Interyer Studiyasi ERP tizimi"
+
+msgid "Sahaab — From First Sketch to Finished Staircase | 3D CAD Studio & Interior ERP"
+msgstr "Sahaab — Ilk eskizdan tayyor zinapoyagacha | 3D CAD Studio va Interyer ERP"
 
 #. Option for the 'Document Type' (Select) field in DocType 'Sahaab Approval
 #. Rule'
@@ -2929,12 +3828,8 @@ msgid "Sample interior studio data is already active."
 msgstr "Namuna interyer studiyasi ma'lumotlari allaqachon faol."
 
 #: sahaab/sahaab/page/overview/overview.js:100
-msgid ""
-"Sample luxury villa staircase, walnut conference table, wardrobe project, site survey, and installation checklist are"
-" loaded."
-msgstr ""
-"Namuna hashamatli villa zinasi, yong'oq majlislar stoli, garderob loyihasi, obyekt o'lchovi va o'rnatish tekshiruv "
-"ro'yxati yuklandi."
+msgid "Sample luxury villa staircase, walnut conference table, wardrobe project, site survey, and installation checklist are loaded."
+msgstr "Namuna hashamatli villa zinasi, yong'oq majlislar stoli, garderob loyihasi, obyekt o'lchovi va o'rnatish tekshiruv ro'yxati yuklandi."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:397
 msgid "Save Active Scene to Asset Library"
@@ -2993,7 +3888,8 @@ msgstr "Masshtab (X / Y / Z)"
 
 #. Option for the 'Status' (Select) field in DocType 'Site Installation'
 #. Option for the 'Status' (Select) field in DocType 'Site Survey'
-#: sahaab/sahaab/doctype/site_installation/site_installation.json:53 sahaab/sahaab/doctype/site_survey/site_survey.json:66
+#: sahaab/sahaab/doctype/site_installation/site_installation.json:53
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:66
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:18
 msgid "Scheduled"
 msgstr "Rejalashtirilgan"
@@ -3011,10 +3907,19 @@ msgstr "Rejalashtirilgan o'rnatishlar"
 msgid "Search 41 languages..."
 msgstr "41 ta til orasidan qidirish..."
 
+msgid "Search projects, quotes, clients..."
+msgstr "Loyihalar, narx takliflari, mijozlarni qidirish..."
+
+msgid "Search..."
+msgstr "Qidirish..."
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Seating / Furniture"
 msgstr "O'rindiqlar / Mebel"
+
+msgid "Secure Checkout — Sahaab Studio"
+msgstr "Xavfsiz to'lov — Sahaab Studio"
 
 #: sahaab/www/checkout.html:18
 msgid "Secure subscription billing powered by Paddle / Stripe. Taxes & VAT invoices are generated automatically."
@@ -3023,6 +3928,12 @@ msgstr "Paddle / Stripe orqali xavfsiz obuna to'lovlari. Soliqlar va QQS hisob-f
 #: sahaab/www/privacy.html:18
 msgid "Security & Contact"
 msgstr "Xavfsizlik va aloqa"
+
+msgid "See Field Workflows →"
+msgstr "Obyekt ish jarayonlarini ko'rish →"
+
+msgid "See every project's design status, shop load, and margin in one glance"
+msgstr "Har bir loyihaning dizayn holati, sex yuklamasi va marjasini bir qarashda ko'ring"
 
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:52
 msgid "Select Invoice..."
@@ -3037,6 +3948,9 @@ msgstr "{0} ni tanlang"
 msgid "Selected Plan"
 msgstr "Tanlangan tarif"
 
+msgid "Self-Service Plan & Seat Management"
+msgstr "Tarif va o'rinlarni mustaqil boshqarish"
+
 #: sahaab/www/contact.html:26
 msgid "Send Inquiry"
 msgstr "So'rov yuborish"
@@ -3044,6 +3958,9 @@ msgstr "So'rov yuborish"
 #: sahaab/templates/emails/new_user.html:17
 msgid "Sent by Sahaab Studio · sahaab.app"
 msgstr "Sahaab Studio tomonidan yuborildi · sahaab.app"
+
+msgid "Set"
+msgstr "O'rnatish"
 
 #: sahaab/templates/emails/new_user.html:13
 msgid "Set Password & Open Studio"
@@ -3056,6 +3973,9 @@ msgstr "Studiya ma'lumotlaringizni, me'moriy birliklarni va ish maydoni tilini b
 #: sahaab/www/setup.html:99
 msgid "Setting up your 3D Studio..."
 msgstr "3D Studiyangiz sozlanmoqda..."
+
+msgid "Settings"
+msgstr "Sozlamalar"
 
 #. Label of the severity (Select) field in DocType 'Site Snag Issue'
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:46
@@ -3072,20 +3992,49 @@ msgstr "Soyalangan"
 msgid "Sheet Board (MDF/Plywood)"
 msgstr "Listli plita (MDF/Fanera)"
 
-#: sahaab/templates/includes/marketing_nav.html:20 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Shop Floor"
+msgstr "Ishlab chiqarish sexi"
+
+msgid "Shop Floor Queue & Scheduling"
+msgstr "Sex navbati va rejalashtirish"
+
+msgid "Shop Floor Status"
+msgstr "Sex holati"
+
+msgid "Shop Floor: 0 Jobs in Production"
+msgstr "Sex: ishlab chiqarishda 0 ta vazifa"
+
+msgid "Shop Status: Fully Operational"
+msgstr "Sex holati: To'liq ishchi holatda"
+
+msgid "Show open site snags and scheduled installations for the next 14 days"
+msgstr "Keyingi 14 kun uchun obyektdagi ochiq nuqsonlar va rejalashtirilgan o'rnatishlarni ko'rsatish"
+
+#: sahaab/templates/includes/marketing_nav.html:20 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Sign In"
 msgstr "Tizimga kirish"
+
+msgid "Sign in"
+msgstr "Kirish"
 
 #. Label of the client_signoff_date (Date) field in DocType 'Site Installation'
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:113
 msgid "Sign-Off Date"
 msgstr "Tasdiqlash sanasi"
 
+msgid "Signed Handover PDF"
+msgstr "Imzolangan topshirish PDF hujjati"
+
 #: sahaab/www/pricing.html:16
 msgid "Simple, Studio-Friendly Pricing"
 msgstr "Oddiy va studiyalar uchun qulay narxlar"
+
+msgid "Simple, studio-friendly pricing"
+msgstr "Oddiy, studiyalar uchun qulay narxlar"
 
 #. Label of the site_notes (Text) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:132
@@ -3101,6 +4050,9 @@ msgstr "Obyekt manzili"
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:127
 msgid "Site AutoCAD DXF / Plan File"
 msgstr "Obyekt AutoCAD DXF / Reja fayli"
+
+msgid "Site Handover & Reconciliation"
+msgstr "Obyektni topshirish va solishtirish"
 
 #. Name of a DocType
 #. Label of the site_installation (Link) field in DocType 'Site Snag Issue'
@@ -3133,6 +4085,9 @@ msgstr "Obyektda o'rnatishlar"
 msgid "Site Installations & Snags"
 msgstr "Obyektda o'rnatishlar va nuqsonlar"
 
+msgid "Site Installations with mandatory QA handover gate"
+msgstr "Majburiy QA topshirish nazoratiga ega obyekt o'rnatishlari"
+
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
 #: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:108
@@ -3140,17 +4095,30 @@ msgstr "Obyektda o'rnatishlar va nuqsonlar"
 msgid "Site Snag Issue"
 msgstr "Obyektdagi nuqson muammosi"
 
+msgid "Site Snag Issue register tracking defect severity, due dates, and closure resolution"
+msgstr "Nuqson darajasi, muddatlar va yopilish qarorlarini kuzatuvchi obyekt nuqsonlari reyestri"
+
+msgid "Site Snag Issue register with severity & due dates"
+msgstr "Muhimlik darajasi va muddatlarga ega obyekt nuqsonlari reyestri"
+
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:22
 msgid "Site Supervisor"
 msgstr "Obyekt nazoratchisi"
+
+msgid "Site Supervisor & Installer"
+msgstr "Obyekt prorabi va o'rnatuvchi"
 
 #. Label of the site_survey (Link) field in DocType 'Interior Design Project'
 #. Name of a DocType
 #. Label of a Link in the Sahaab Studio Workspace
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:78
-#: sahaab/sahaab/doctype/site_survey/site_survey.json:142 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:25
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:142
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:25
 msgid "Site Survey"
 msgstr "Obyekt o'lchovi"
+
+msgid "Site Survey & Brief"
+msgstr "Obyekt o'lchovi va texnik topshiriq"
 
 #: sahaab/api/dashboard.py:57
 msgid "Site Surveys"
@@ -3163,6 +4131,12 @@ msgstr "Obyekt o'lchovlari va lazerli o'lchamlar"
 #: sahaab/www/pricing.html:46
 msgid "Site Surveys, Installations, QA Handover & Snags"
 msgstr "Obyekt o'lchovlari, o'rnatishlar, QA topshirish va nuqsonlar"
+
+msgid "Site Surveys, QA Handover, Snags & Mobile Field App"
+msgstr "Obyekt o'lchovlari, QA topshirish, nuqsonlar va mobil dala ilovasi"
+
+msgid "Site survey measurements buried in phone chats and paper notebooks"
+msgstr "Telefon chatlari va qog'oz daftarlarda yo'qolib qolgan obyekt o'lchovlari"
 
 #. Label of the dim_x_mm (Float) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:82
@@ -3188,9 +4162,11 @@ msgstr "Nuqson mavzusi"
 msgid "Snap"
 msgstr "Bog'lash"
 
-#: sahaab/templates/includes/marketing_nav.html:9 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/privacy.html:11 sahaab/www/refund.html:11
-#: sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+#: sahaab/templates/includes/marketing_nav.html:9 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Solutions"
 msgstr "Yechimlar"
 
@@ -3211,14 +4187,26 @@ msgstr "Spiral"
 msgid "Stage"
 msgstr "Bosqich"
 
+msgid "Stair Studio"
+msgstr "Stair Studio"
+
+msgid "Stair Studio / Active Project"
+msgstr "Stair Studio / Faol loyiha"
+
 #. Option for the 'Design Category' (Select) field in DocType 'Interior Design
 #. Project'
-#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39 sahaab/www/index.html:43
+#: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:39
+#: sahaab/www/index.html:43
 msgid "Staircase"
 msgstr "Zina"
 
-#: sahaab/templates/includes/marketing_footer.html:16 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+msgid "Staircase, Furniture & Interior Professionals"
+msgstr "Zinapoya, mebel va interyer mutaxassislari"
+
+#: sahaab/templates/includes/marketing_footer.html:16
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Staircases & Furniture"
 msgstr "Zinalar va mebellar"
@@ -3230,9 +4218,7 @@ msgstr "Zinalar, buyurtma mebellar, oshxonalar, duradgorlik va to'liq pardozlash
 #: sahaab/flow/agents.py:42
 #, python-brace-format
 msgid "Standard 3000 mm / 16-riser check: Rise {0} mm, Going {1} mm, Blondel 2R+G = {2} mm ({3}° pitch)."
-msgstr ""
-"Standart 3000 mm / 16 pog'onali tekshiruv: Pog'ona balandligi {0} mm, Bosqich chuqurligi {1} mm, Blondel 2R+G = {2} "
-"mm ({3}° nishablik)."
+msgstr "Standart 3000 mm / 16 pog'onali tekshiruv: Pog'ona balandligi {0} mm, Bosqich chuqurligi {1} mm, Blondel 2R+G = {2} mm ({3}° nishablik)."
 
 #. Label of the unit_rate (Currency) field in DocType 'Material & Finish
 #. Profile'
@@ -3254,9 +4240,18 @@ msgstr "14 kunlik bepul sinovni boshlash"
 msgid "Start 14-Day Free Trial →"
 msgstr "14 kunlik bepul sinovni boshlash →"
 
-#: sahaab/templates/includes/marketing_nav.html:21 sahaab/www/checkout.html:11 sahaab/www/contact.html:11
-#: sahaab/www/index.html:12 sahaab/www/pricing.html:11 sahaab/www/pricing.html:33 sahaab/www/pricing.html:66
-#: sahaab/www/privacy.html:11 sahaab/www/refund.html:11 sahaab/www/start-trial.html:11 sahaab/www/terms.html:11
+msgid "Start 14-day free trial"
+msgstr "14 kunlik bepul sinovni boshlash"
+
+msgid "Start 14-day free trial →"
+msgstr "14 kunlik bepul sinovni boshlash →"
+
+#: sahaab/templates/includes/marketing_nav.html:21 sahaab/www/checkout.html:11
+#: sahaab/www/contact.html:11 sahaab/www/index.html:12
+#: sahaab/www/pricing.html:11 sahaab/www/pricing.html:33
+#: sahaab/www/pricing.html:66 sahaab/www/privacy.html:11
+#: sahaab/www/refund.html:11 sahaab/www/start-trial.html:11
+#: sahaab/www/terms.html:11
 msgid "Start Free Trial"
 msgstr "Bepul sinovni boshlash"
 
@@ -3268,6 +4263,15 @@ msgstr "Bepul sinovni boshlash →"
 msgid "Start Your 14-Day Free Trial — Sahaab"
 msgstr "14 kunlik bepul sinovingizni boshlang — Sahaab"
 
+msgid "Start a 14-day free trial in under 60 seconds with no credit card required. During your 10-second Studio Setup Wizard, keep the removable sample dataset enabled to explore a prebuilt luxury villa staircase, American walnut conference table, modular wardrobe, laser site survey, and installation handover — then remove sample data in one click and import your real materials and clients via CSV."
+msgstr "Kredit kartasiz 60 soniyadan kamroq vaqt ichida 14 kunlik bepul sinovni boshlang. 10 soniyalik Studiyani sozlash ustasida oldindan tayyorlangan hashamatli villa zinapoyasi, Amerika yong'og'idan anjuman stoli, modulli shkaf, lazerli obyekt o'lchovi va o'rnatishni topshirish jarayonini o'rganish uchun o'chiriladigan namuna ma'lumotlar to'plamini yoqilgan holda qoldiring — so'ng namuna ma'lumotlarni bir bosishda o'chiring va haqiqiy materiallaringiz hamda mijozlaringizni CSV orqali import qiling."
+
+msgid "Start free for 14 days — scale seats as your studio grows"
+msgstr "14 kun bepul boshlang — studiyangiz o'sishi bilan o'rinlarni ko'paytiring"
+
+msgid "Start free trial"
+msgstr "Bepul sinovni boshlash"
+
 #: sahaab/www/pricing.html:22
 msgid "Starter Studio"
 msgstr "Boshlang'ich studiya"
@@ -3275,6 +4279,9 @@ msgstr "Boshlang'ich studiya"
 #: sahaab/www/start-trial.html:37
 msgid "Starter Studio ($49/mo)"
 msgstr "Boshlang'ich studiya ($49/oy)"
+
+msgid "Starting your isolated Sahaab Studio workspace..."
+msgstr "Ajratilgan Sahaab Studio ish maydoningiz ishga tushirilmoqda..."
 
 #. Label of the statement_reference (Data) field in DocType 'Sahaab Bank
 #. Statement'
@@ -3302,7 +4309,8 @@ msgstr "Ko'chirma nomi"
 #: sahaab/sahaab/doctype/sahaab_flow_conversation/sahaab_flow_conversation.json:31
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:37
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:51
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:54 sahaab/sahaab/doctype/site_survey/site_survey.json:64
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:54
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:64
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:36
 msgid "Status"
 msgstr "Holat"
@@ -3323,10 +4331,28 @@ msgstr "Po'lat / Metall uzunligi (m)"
 msgid "Steel Frame"
 msgstr "Po'lat karkas"
 
+msgid "Steel Spindles"
+msgstr "Po'lat ustunchalar"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Steel Support"
 msgstr "Po'lat tayanch"
+
+msgid "Steps"
+msgstr "Pog'onalar"
+
+msgid "Still finishing setup in the background. Open"
+msgstr "Sozlash hali ham fonda yakunlanmoqda. Ochish:"
+
+msgid "Stop re-typing dimensions from CAD into Excel. Locking a 3D Design Revision generates a complete Workshop Cutlist (length × width × thickness in mm, edge-banding notes, board area m², steel linear meters) and builds a live ERP Bill of Materials ready for CNC Work Orders and timber purchasing."
+msgstr "O'lchamlarni CAD dan Excel ga qayta kiritishni to'xtating. 3D dizayn tahririni qulflash to'liq sex kesim ro'yxatini (uzunlik × kenglik × qalinlik mm da, qirra yopishtirish qaydlari, plita maydoni m², po'latning chiziqli metrlari) yaratadi hamda CNC ish buyurtmalari va yog'och xaridi uchun tayyor jonli ERP materiallar spetsifikatsiyasini (BOM) shakllantiradi."
+
+msgid "Straight"
+msgstr "To'g'ri"
+
+msgid "Straight, L-Shape, U-Shape & Spiral Staircase builders"
+msgstr "To'g'ri, L-simon, U-simon va vintli zinapoya konstruktorlari"
 
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
@@ -3343,6 +4369,9 @@ msgstr "Konstruktiv metall"
 msgid "Structural Steel"
 msgstr "Konstruktiv po'lat"
 
+msgid "Structured laser Site Surveys, QA installation checklists & snag tracking"
+msgstr "Tuzilgan lazerli obyekt o'lchovlari, QA o'rnatish nazorat ro'yxatlari va nuqsonlarni kuzatish"
+
 #: sahaab/www/setup.html:38 sahaab/www/start-trial.html:20
 msgid "Studio / Workshop Name"
 msgstr "Studiya / Ustaxona nomi"
@@ -3351,9 +4380,40 @@ msgstr "Studiya / Ustaxona nomi"
 msgid "Studio Clients & Architects"
 msgstr "Studiya mijozlari va me'morlari"
 
+msgid "Studio Director / Owner"
+msgstr "Studiya direktori / Egasi"
+
+msgid "Studio Finance & Supply"
+msgstr "Studiya moliyasi va ta'minoti"
+
+msgid "Studio Manager"
+msgstr "Studiya menejeri"
+
+msgid "Studio Member"
+msgstr "Studiya a'zosi"
+
+msgid "Studio Navigation"
+msgstr "Studiya navigatsiyasi"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:12
 msgid "Studio Overview"
 msgstr "Studiya sharhi"
+
+msgid ""
+"Studio Pipeline Summary\n"
+"• Active Interior Design Projects: 14 (6 In Design · 5 In Fabrication · 3 Scheduled Install)\n"
+"• Immutable 3D CAD Revisions: 29  |  Workshop Cutlists: 18\n"
+"• Open Client Quotations: 7 ($184,500 pipeline)\n"
+"• Low-Stock Alerts: European White Oak 40mm below reorder point (8.5 m² left)."
+msgstr ""
+"Studiya jarayonlari xulosasi\n"
+"• Faol interyer dizayni loyihalari: 14 (6 ta dizaynda · 5 ta ishlab chiqarishda · 3 ta rejalashtirilgan o'rnatishda)\n"
+"• O'zgarmas 3D CAD tahrirlar: 29  |  Sex kesim ro'yxatlari: 18\n"
+"• Mijozlarning ochiq narx takliflari: 7 ($184,500 hajm)\n"
+"• Kam zaxira ogohlantirishi: Yevropa oq emani 40mm qayta buyurtma darajasidan past (8.5 m² qoldi)."
+
+msgid "Studio Pipeline Summary\\n• Active Interior Design Projects: 14 (6 In Design · 5 In Fabrication · 3 Scheduled Install)\\n• Immutable 3D CAD Revisions: 29  |  Workshop Cutlists: 18\\n• Open Client Quotations: 7 ($184,500 pipeline)\\n• Low-Stock Alerts: European White Oak 40mm below reorder point (8.5 m² left)."
+msgstr "Studiya jarayonlari xulosasi\\n• Faol interyer dizayni loyihalari: 14 (6 ta dizaynda · 5 ta ishlab chiqarishda · 3 ta rejalashtirilgan o'rnatishda)\\n• O'zgarmas 3D CAD tahrirlar: 29  |  Sex kesim ro'yxatlari: 18\\n• Mijozlarning ochiq narx takliflari: 7 ($184,500 hajm)\\n• Kam zaxira ogohlantirishi: Yevropa oq emani 40mm qayta buyurtma darajasidan past (8.5 m² qoldi)."
 
 #. Label of the sec_pref (Section Break) field in DocType 'Interior Client
 #. Profile'
@@ -3371,18 +4431,17 @@ msgstr "Studiya o'rinlari"
 msgid "Studio Specialties"
 msgstr "Studiya ixtisosliklari"
 
+msgid "Studio User"
+msgstr "Studiya foydalanuvchisi"
+
 #: sahaab/sahaab/page/overview/overview.js:46
 msgid "Studio operations overview"
 msgstr "Studiya faoliyati sharhi"
 
 #: sahaab/flow/agents.py:68
 #, python-brace-format
-msgid ""
-"Studio snapshot: {0} active design projects, {1} 3D revisions, {2} CAD assets, {3} cutlist sheets, {4} scheduled "
-"installations, and {5} open site snags."
-msgstr ""
-"Studiya holati: {0} ta faol dizayn loyihasi, {1} ta 3D reviziya, {2} ta CAD aktivi, {3} ta kesim varag'i, {4} ta "
-"rejalashtirilgan o'rnatish va {5} ta ochiq obyekt nuqsoni."
+msgid "Studio snapshot: {0} active design projects, {1} 3D revisions, {2} CAD assets, {3} cutlist sheets, {4} scheduled installations, and {5} open site snags."
+msgstr "Studiya holati: {0} ta faol dizayn loyihasi, {1} ta 3D reviziya, {2} ta CAD aktivi, {3} ta kesim varag'i, {4} ta rejalashtirilgan o'rnatish va {5} ta ochiq obyekt nuqsoni."
 
 #. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
 #. Revision'
@@ -3390,15 +4449,25 @@ msgstr ""
 msgid "Submitted for Review"
 msgstr "Ko'rib chiqishga yuborilgan"
 
-#: sahaab/sahaab/page/overview/overview.js:15 sahaab/sahaab/page/subscription_billing/subscription_billing.js:4
+#: sahaab/sahaab/page/overview/overview.js:15
+#: sahaab/sahaab/page/subscription_billing/subscription_billing.js:4
 msgid "Subscription & Billing"
 msgstr "Obuna va hisob-kitob"
+
+msgid "Summarize active design projects, 3D revisions, cutlists, and open quotations"
+msgstr "Faol dizayn loyihalari, 3D tahrirlar, kesim ro'yxatlari va ochiq narx takliflarini umumlashtiring"
+
+msgid "Sunlit architectural joinery and staircase fabrication workshop with stacked oak treads, walnut slabs, steel stringers, and 5-axis CNC router"
+msgstr "Taxlangan eman pog'onalari, yong'oq taxtalari, po'lat kosourlari va 5 o'qli CNC frezer dastgohi joylashgan quyoshli arxitektura duradgorlik va zinapoya ishlab chiqarish sexi"
 
 #. Option for the 'Approval Status' (Select) field in DocType 'Sahaab Design
 #. Revision'
 #: sahaab/sahaab/doctype/sahaab_design_revision/sahaab_design_revision.json:58
 msgid "Superseded"
 msgstr "Yangisi bilan almashtirilgan"
+
+msgid "Supplier Purchase Orders & Purchase Receipts"
+msgstr "Yetkazib beruvchilarga xarid buyurtmalari va qabul hujjatlari"
 
 #. Label of the survey_date (Date) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/site_survey/site_survey.json:51
@@ -3420,6 +4489,18 @@ msgstr "O'lchovchi"
 msgid "Swatch Hex Color"
 msgstr "Namuna Hex rangi"
 
+msgid "Switch Language"
+msgstr "Tilni almashtirish"
+
+msgid "Switch finishes between European White Oak, American Black Walnut, matte black steel, brushed brass, and natural stone with physically based 3D swatches. Every material carries live per-m² / per-meter pricing and workshop waste factors so client estimates update the instant you drag a slider."
+msgstr "Fizik asoslangan 3D namunalar yordamida qoplamalarni Yevropa oq emani, Amerika qora yong'og'i, mat qora po'lat, cho'tkalangan jez va tabiiy tosh o'rtasida almashtiring. Har bir material jonli m² / metr narxlari va sex chiqindi koeffitsientlariga ega bo'lib, slayderni surishingiz bilan mijoz smetasi darhol yangilanadi."
+
+msgid "Switch timber finish"
+msgstr "Yog'och qoplamasini almashtirish"
+
+msgid "System Health"
+msgstr "Tizim holati"
+
 #. Name of a role
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:119
 #: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:129
@@ -3438,7 +4519,8 @@ msgstr "Namuna Hex rangi"
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:60
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:62
 #: sahaab/sahaab/doctype/site_installation/site_installation.json:132
-#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:112 sahaab/sahaab/doctype/site_survey/site_survey.json:146
+#: sahaab/sahaab/doctype/site_snag_issue/site_snag_issue.json:112
+#: sahaab/sahaab/doctype/site_survey/site_survey.json:146
 msgid "System Manager"
 msgstr "Tizim menejeri"
 
@@ -3460,6 +4542,9 @@ msgstr "Hisob-kitob nomi"
 msgid "Talk to Our CAD & Studio ERP Engineers"
 msgstr "CAD va studiya ERP muhandislarimiz bilan gaplashing"
 
+msgid "Target Delivery"
+msgstr "Rejalashtirilgan yetkazib berish"
+
 #. Label of the target_delivery_date (Date) field in DocType 'Interior Design
 #. Project'
 #: sahaab/sahaab/doctype/interior_design_project/interior_design_project.json:128
@@ -3477,9 +4562,12 @@ msgstr "Soliqlar"
 msgid "Tempered Glass"
 msgstr "Toblangan shisha"
 
-#: sahaab/templates/includes/marketing_footer.html:28 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
-#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:14 sahaab/www/terms.html:23
+#: sahaab/templates/includes/marketing_footer.html:28
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/www/start-trial.html:49 sahaab/www/terms.html:14
+#: sahaab/www/terms.html:23
 msgid "Terms of Service"
 msgstr "Xizmat koʻrsatish shartlari"
 
@@ -3496,16 +4584,15 @@ msgstr "Hudud"
 msgid "Thank you! Our Sahaab engineering team will reply within 1 business day (hello@sahaab.app)."
 msgstr "Rahmat! Bizning Sahaab muhandislik jamoamiz 1 ish kuni ichida javob beradi (hello@sahaab.app)."
 
+msgid "The Sahaab AI model is managed centrally."
+msgstr "Sahaab AI modeli markazlashgan holda boshqariladi."
+
+msgid "The all-in-one browser 3D CAD Studio and ERP built for interior designers, bespoke staircase makers, custom furniture workshops, and architectural millwork teams — with AutoCAD .DXF/.DWG/.STEP import, 1-click cutlists, BOMs, quotations, Flow AI, and 41 languages."
+msgstr "Interyer dizaynerlari, buyurtma asosida zinapoya yasovchilar, maxsus mebel sexlari va arxitektura duradgorlik jamoalari uchun yaratilgan yagona brauzer 3D CAD Studio va ERP tizimi — AutoCAD .DXF/.DWG/.STEP importi, 1 bosishda kesim ro'yxatlari, BOMlar, narx takliflari, Flow AI va 41 til bilan."
+
 #: sahaab/www/index.html:26
-msgid ""
-"The all-in-one cloud ERP built for interior design studios, bespoke staircase builders, and custom furniture "
-"workshops. Import AutoCAD .DXF/.DWG & .STEP models, model parametrically in your browser, and turn every 3D revision "
-"into CNC cutlists, BOMs, quotations, work orders, and site handovers."
-msgstr ""
-"Interyer dizayni studiyalari, buyurtma zina quruvchilari va maxsus mebel ustaxonalari uchun yaratilgan yagona bulutli"
-" ERP. AutoCAD .DXF/.DWG va .STEP modellarini import qiling, brauzeringizda parametrik modellashtiring hamda har bir "
-"3D reviziyani CNC kesim ro'yxatlari, BOMlar, tijorat takliflari, ish buyurtmalari va obyekt topshirish hujjatlariga "
-"aylantiring."
+msgid "The all-in-one cloud ERP built for interior design studios, bespoke staircase builders, and custom furniture workshops. Import AutoCAD .DXF/.DWG & .STEP models, model parametrically in your browser, and turn every 3D revision into CNC cutlists, BOMs, quotations, work orders, and site handovers."
+msgstr "Interyer dizayni studiyalari, buyurtma zina quruvchilari va maxsus mebel ustaxonalari uchun yaratilgan yagona bulutli ERP. AutoCAD .DXF/.DWG va .STEP modellarini import qiling, brauzeringizda parametrik modellashtiring hamda har bir 3D reviziyani CNC kesim ro'yxatlari, BOMlar, tijorat takliflari, ish buyurtmalari va obyekt topshirish hujjatlariga aylantiring."
 
 #: sahaab/flow/agents.py:34
 #, python-brace-format
@@ -3516,6 +4603,9 @@ msgstr "{0} ta ochiq obyekt nuqsoni mavjud."
 #: sahaab/sahaab/doctype/cutlist_line_item/cutlist_line_item.json:58
 msgid "Thickness (mm)"
 msgstr "Qalinlik (mm)"
+
+msgid "This conversation is not available in Sahaab AI."
+msgstr "Ushbu suhbat Sahaab AI da mavjud emas."
 
 #: sahaab/api/cad_studio.py:336
 msgid "This revision has no cutlist items. Add parts in the 3D CAD Studio first."
@@ -3553,6 +4643,9 @@ msgstr "Sarlavha"
 msgid "Toggle Visibility"
 msgstr "Ko'rinishni almashtirish"
 
+msgid "Toggle navigation menu"
+msgstr "Navigatsiya menyusini ochish/yopish"
+
 #. Label of the tool_name (Data) field in DocType 'Sahaab Flow Tool Audit'
 #: sahaab/sahaab/doctype/sahaab_flow_tool_audit/sahaab_flow_tool_audit.json:23
 msgid "Tool Name"
@@ -3587,6 +4680,9 @@ msgstr "Umumiy material xarajati"
 msgid "Total Parts"
 msgstr "Jami qismlar"
 
+msgid "Total Rise"
+msgstr "Umumiy balandlik"
+
 #: sahaab/sahaab/print_format/sahaab_workshop_cutlist/sahaab_workshop_cutlist.html:55
 msgid "Total Timber/Board Area"
 msgstr "Umumiy yog'och/plita maydoni"
@@ -3597,13 +4693,15 @@ msgstr "Umumiy yog'och/plita maydoni"
 msgid "Totals"
 msgstr "Jami"
 
+msgid "Track active staircases and fit-outs from initial brief through fabrication and client sign-off. Approve high-value client quotes, monitor seat limits, and query live KPIs with Sahaab Flow AI."
+msgstr "Faol zinapoyalar va interyer jihozlash ishlarini dastlabki texnik topshiriqdan ishlab chiqarish va mijoz tasdig'igacha kuzatib boring. Yuqori qiymatli mijoz takliflarini tasdiqlang, o'rin limitlarini nazorat qiling va Sahaab Flow AI orqali jonli KPI larni so'rang."
+
+msgid "Track client quotations, deposit Sales Invoices, timber & hardware Purchase Orders, and CSV bank statement matching inside one auditable accounting ledger."
+msgstr "Mijozlarga narx takliflari, avans savdo hisob-fakturalari, yog'och va furnitura xarid buyurtmalari hamda bank CSV ko'chirmalarini moslashtirishni bitta tekshiriladigan buxgalteriya daftarida yuriting."
+
 #: sahaab/www/index.html:101
-msgid ""
-"Track solid oak slabs, walnut veneer sheets, tempered glass, and brushed brass hardware across warehouses, Work "
-"Orders, and supplier Purchase Orders."
-msgstr ""
-"Omborlar, ish buyurtmalari va yetkazib beruvchi xarid buyurtmalari bo'ylab yaxlit eman plitalari, yong'oq shpon "
-"listlari, toblangan shisha va mat latun furniturasini kuzatib boring."
+msgid "Track solid oak slabs, walnut veneer sheets, tempered glass, and brushed brass hardware across warehouses, Work Orders, and supplier Purchase Orders."
+msgstr "Omborlar, ish buyurtmalari va yetkazib beruvchi xarid buyurtmalari bo'ylab yaxlit eman plitalari, yong'oq shpon listlari, toblangan shisha va mat latun furniturasini kuzatib boring."
 
 #. Label of the transaction_date (Date) field in DocType 'Sahaab Bank Statement
 #. Transaction'
@@ -3615,19 +4713,40 @@ msgstr "Tranzaksiya sanasi"
 msgid "Transaction reconciled"
 msgstr "Operatsiya solishtirildi"
 
+msgid "Transparent Paddle subscription billing with instant seat & project quota upgrades right inside Desk."
+msgstr "To'g'ridan-to'g'ri Desk ichida o'rinlar va loyiha kvotalarini bir zumda oshirish imkonini beruvchi shaffof Paddle obuna to'lovlari."
+
+msgid "Transparent Studio Plans"
+msgstr "Shaffof studiya tariflari"
+
+msgid "Transparent Studio Pricing"
+msgstr "Shaffof studiya narxlari"
+
 #. Option for the 'Component Role' (Select) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:35
 msgid "Tread"
 msgstr "Zina bosqichi"
+
+msgid "Treads"
+msgstr "Bosqichlar"
 
 #. Label of the triangle_count (Int) field in DocType 'CAD Model Asset'
 #: sahaab/sahaab/doctype/cad_model_asset/cad_model_asset.json:71
 msgid "Triangles"
 msgstr "Uchburchaklar"
 
+msgid "Try a Live Tool Prompt"
+msgstr "Jonli vosita so'rovini sinab ko'ring"
+
+msgid "Try the Studio Dashboard →"
+msgstr "Studiya boshqaruv panelini sinab ko'ring →"
+
 #: sahaab/sahaab/page/bank_statement_reconciliation/bank_statement_reconciliation.js:34
 msgid "Type"
 msgstr "Turi"
+
+msgid "U-Shape"
+msgstr "U-simon"
 
 #: sahaab/api/billing.py:118
 #, python-brace-format
@@ -3665,6 +4784,9 @@ msgstr "100 tagacha foydalanuvchi va 2 000 ta dizayn loyihasi"
 msgid "Up to 20 Users & 250 Active Design Projects"
 msgstr "20 tagacha foydalanuvchi va 250 ta faol dizayn loyihasi"
 
+msgid "Up to 5 Studio Seats & 25 Active Design Projects"
+msgstr "5 tagacha studiya o'rni va 25 ta faol dizayn loyihasi"
+
 #: sahaab/www/pricing.html:26
 msgid "Up to 5 Studio Users & 25 Active Projects"
 msgstr "5 tagacha studiya foydalanuvchisi va 25 ta faol loyiha"
@@ -3692,6 +4814,12 @@ msgstr "CSV faylini yuklash"
 msgid "User"
 msgstr "Foydalanuvchi"
 
+msgid "Value"
+msgstr "Qiymat"
+
+msgid "Value-threshold Approval Rules & Request workflow"
+msgstr "Qiymat chegarasi bo'yicha tasdiqlash qoidalari va so'rov jarayoni"
+
 #. Option for the 'Status' (Select) field in DocType 'Cutlist Takeoff Sheet'
 #. Option for the 'Status' (Select) field in DocType 'Site Survey'
 #: sahaab/sahaab/doctype/cutlist_takeoff_sheet/cutlist_takeoff_sheet.json:51
@@ -3699,6 +4827,12 @@ msgstr "Foydalanuvchi"
 #: sahaab/sahaab/print_format/sahaab_site_handover/sahaab_site_handover.html:29
 msgid "Verified"
 msgstr "Tasdiqlangan"
+
+msgid "Verify laser tolerances on site and hand over with zero snags"
+msgstr "Obyektda lazer og'ishlarini tekshiring va nol nuqson bilan topshiring"
+
+msgid "View All"
+msgstr "Barchasini ko'rish"
 
 #: sahaab/www/index.html:157
 msgid "View Plans & Pricing"
@@ -3723,6 +4857,9 @@ msgstr "Devor / Plita konstruksiyasi"
 msgid "Wall Paneling & Doors"
 msgstr "Devor panellari va eshiklar"
 
+msgid "Walnut"
+msgstr "Yong'oq"
+
 #: sahaab/www/index.html:46
 msgid "Wardrobe"
 msgstr "Garderob"
@@ -3733,17 +4870,22 @@ msgstr "Garderob"
 msgid "Waste Factor (%)"
 msgstr "Chiqindi koeffitsienti (%)"
 
+msgid "Waste-Adjusted Costing"
+msgstr "Chiqindini hisobga olgan tannarx"
+
+msgid "Waste-Adjusted Material BOMs"
+msgstr "Chiqindi hisobga olingan material BOMlari"
+
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:321
 msgid "Wavefront .OBJ"
 msgstr "Wavefront .OBJ"
 
 #: sahaab/www/privacy.html:17
-msgid ""
-"We collect only account registration details, billing metadata processed via Paddle/Stripe, and workspace records you"
-" explicitly create."
-msgstr ""
-"Biz faqat hisobni ro'yxatdan o'tkazish ma'lumotlarini, Paddle/Stripe orqali qayta ishlanadigan to'lov "
-"metama'lumotlarini va siz aniq yaratgan ish maydoni yozuvlarini to'playmiz."
+msgid "We collect only account registration details, billing metadata processed via Paddle/Stripe, and workspace records you explicitly create."
+msgstr "Biz faqat hisobni ro'yxatdan o'tkazish ma'lumotlarini, Paddle/Stripe orqali qayta ishlanadigan to'lov metama'lumotlarini va siz aniq yaratgan ish maydoni yozuvlarini to'playmiz."
+
+msgid "Website, Desk, PDFs & Mobile"
+msgstr "Veb-sayt, Desk, PDF lar va mobil ilova"
 
 #: sahaab/website.py:19
 msgid "Welcome to Sahaab — Set your password to launch your studio workspace"
@@ -3752,6 +4894,15 @@ msgstr "Sahaabga xush kelibsiz — Studiya ish maydoningizni ishga tushirish uch
 #: sahaab/templates/emails/new_user.html:7
 msgid "Welcome to your Sahaab 3D CAD & Interior ERP Workspace"
 msgstr "Sahaab 3D CAD va Interyer ERP ish maydoningizga xush kelibsiz"
+
+msgid "What every studio role gets on day one"
+msgstr "Har bir studiya roli birinchi kundanoq nimaga ega bo'ladi"
+
+msgid "White Oak"
+msgstr "Oq eman"
+
+msgid "Why Studios Switch to Sahaab"
+msgstr "Nima uchun studiyalar Sahaab ga o'tmoqda"
 
 #. Label of the width_mm (Float) field in DocType 'Cutlist Line Item'
 #. Label of the bbox_width_mm (Float) field in DocType 'Sahaab Design Revision'
@@ -3763,6 +4914,12 @@ msgstr "Kenglik (mm)"
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:358
 msgid "Wire"
 msgstr "Karkas"
+
+msgid "With Sahaab"
+msgstr "Sahaab bilan"
+
+msgid "Woodshop"
+msgstr "Duradgorlik sexi"
 
 #: sahaab/www/contact.html:22 sahaab/www/start-trial.html:32
 msgid "Work Email"
@@ -3777,6 +4934,9 @@ msgstr "Ish elektron pochtasi"
 msgid "Work Order"
 msgstr "Ish tartibi"
 
+msgid "Workshop & CNC Engineer"
+msgstr "Sex va CNC muhandisi"
+
 #. Label of a Card Break in the Sahaab Studio Workspace
 #: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:17
 msgid "Workshop & Fabrication"
@@ -3786,8 +4946,12 @@ msgstr "Ustaxona va ishlab chiqarish"
 msgid "Workshop CNC & Timber Inventory"
 msgstr "Ustaxona CNC va yog'och ombori"
 
+msgid "Workshop Cutlist & BOM"
+msgstr "Sex kesim ro'yxati va BOM"
+
 #. Label of a shortcut in the Sahaab Studio Workspace
-#: sahaab/api/dashboard.py:51 sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:38
+#: sahaab/api/dashboard.py:51
+#: sahaab/sahaab/workspace/sahaab_studio/sahaab_studio.json:38
 msgid "Workshop Cutlists"
 msgstr "Ustaxona kesim ro'yxatlari"
 
@@ -3799,14 +4963,28 @@ msgstr "Ustaxona kesim ro'yxatlari va BOMlar"
 msgid "Workshop Work Orders, Stock, Purchasing & Approvals"
 msgstr "Ustaxona ish buyurtmalari, ombor, xaridlar va tasdiqlashlar"
 
+msgid "Workshop, BOM & Supply"
+msgstr "Sex, BOM va ta'minot"
+
+msgid "Workspace"
+msgstr "Ish maydoni"
+
 #: sahaab/www/setup.html:43
 msgid "Workspace Language (41 Languages)"
 msgstr "Ish maydoni tili (41 ta til)"
 
-#: sahaab/templates/includes/marketing_footer.html:24 sahaab/www/checkout.html:26 sahaab/www/contact.html:33
-#: sahaab/www/index.html:162 sahaab/www/pricing.html:71 sahaab/www/privacy.html:21 sahaab/www/refund.html:18
+#: sahaab/templates/includes/marketing_footer.html:24
+#: sahaab/www/checkout.html:26 sahaab/www/contact.html:33
+#: sahaab/www/index.html:162 sahaab/www/pricing.html:71
+#: sahaab/www/privacy.html:21 sahaab/www/refund.html:18
 #: sahaab/www/start-trial.html:49 sahaab/www/terms.html:23
 msgid "Workspace Login"
+msgstr "Ish maydoniga kirish"
+
+msgid "Workspace Password (min. 8 characters)"
+msgstr "Ish maydoni paroli (kamida 8 ta belgi)"
+
+msgid "Workspace Sign in"
 msgstr "Ish maydoniga kirish"
 
 #: sahaab/www/start-trial.html:86
@@ -3817,15 +4995,22 @@ msgstr "Ish maydoni so'raldi!"
 msgid "X-Ray"
 msgstr "Rentgen"
 
+msgid "Yes — all 41 languages (including Arabic and Persian with full Right-to-Left layout, French, Spanish, German, Turkish, Chinese, Hindi, Russian, and more) are built in across the marketing site, Setup Wizard, 3D CAD Studio, Desk ERP, emails, and Expo Mobile App."
+msgstr "Ha — barcha 41 til (jumladan to'liq o'ngdan chapga maketli arab va fors tillari, fransuz, ispan, nemis, turk, xitoy, hind, rus va boshqa tillar) marketing sayti, Sozlash ustasi, 3D CAD Studio, Desk ERP, elektron pochta va Expo mobil ilovasiga o'rnatilgan."
+
+msgid "Yes. AutoCAD .DXF, .OBJ, .STL, and .GLB/.GLTF files import instantaneously inside your browser with 2D-to-3D polyline extrusion and unit scaling. Precision B-Rep .DWG, .STEP, .IGES, and .FCStd files are converted through Sahaab's CadQuery & FreeCAD worker."
+msgstr "Ha. AutoCAD .DXF, .OBJ, .STL va .GLB/.GLTF fayllari 2D dan 3D ga poliliniya ekstruziyasi va o'lchov birligini masshtablash bilan brauzeringizda bir zumda import qilinadi. Aniq B-Rep .DWG, .STEP, .IGES va .FCStd fayllari Sahaab ning CadQuery va FreeCAD ishchisi orqali konvertatsiya qilinadi."
+
+msgid "Yes. Drop AutoCAD .DXF, .OBJ, .STL, or .GLB/.GLTF files directly onto the 3D CAD Studio canvas for instant client-side parsing, unit scaling (mm/cm/m/inch), and 2D-to-3D polyline extrusion. For precision B-Rep .DWG, .STEP, .IGES, and .FCStd files, Sahaab connects cleanly to our bundled CadQuery & FreeCAD geometry worker."
+msgstr "Ha. Mijoz tomonida tezkor tahlil qilish, o'lchov birliklarini masshtablash (mm/cm/m/inch) va 2D dan 3D ga poliliniya ekstruziyasi uchun AutoCAD .DXF, .OBJ, .STL yoki .GLB/.GLTF fayllarini to'g'ridan-to'g'ri 3D CAD Studio maydoniga tashlang. Aniq B-Rep .DWG, .STEP, .IGES va .FCStd fayllari uchun Sahaab o'rnatilgan CadQuery va FreeCAD geometriya ishchisiga muammosiz ulanadi."
+
 #: sahaab/www/terms.html:17
 #, python-format
-msgid ""
-"You retain 100% ownership of all 3D CAD drawings (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), cutlists, architectural "
-"specifications, and business records uploaded to or generated in your isolated tenant database."
-msgstr ""
-"Izolyatsiya qilingan ma'lumotlar bazangizga yuklangan yoki unda yaratilgan barcha 3D CAD chizmalari (.DXF, .DWG, "
-".STEP, .GLB, .OBJ, .STL), kesim ro'yxatlari, me'moriy spetsifikatsiyalar va biznes yozuvlariga 100% egalik huquqini "
-"saqlab qolasiz."
+msgid "You retain 100% ownership of all 3D CAD drawings (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), cutlists, architectural specifications, and business records uploaded to or generated in your isolated tenant database."
+msgstr "Izolyatsiya qilingan ma'lumotlar bazangizga yuklangan yoki unda yaratilgan barcha 3D CAD chizmalari (.DXF, .DWG, .STEP, .GLB, .OBJ, .STL), kesim ro'yxatlari, me'moriy spetsifikatsiyalar va biznes yozuvlariga 100% egalik huquqini saqlab qolasiz."
+
+msgid "Your 3D CAD Studio is ready!"
+msgstr "3D CAD Studio tizimingiz tayyor!"
 
 #: sahaab/flow/agents.py:48
 #, python-brace-format
@@ -3841,25 +5026,28 @@ msgid "Your Name"
 msgstr "Sizning ismingiz"
 
 #: sahaab/templates/emails/new_user.html:9
-msgid ""
-"Your architectural studio workspace is ready. Sign in to design bespoke staircases and custom furniture in your "
-"browser, import AutoCAD .DXF/.DWG models, and generate cutlists, BOMs, and quotations in one click."
-msgstr ""
-"Me'moriy studiya ish maydoningiz tayyor. Brauzeringizda buyurtma zinalar va maxsus mebellarni loyihalash, AutoCAD "
-".DXF/.DWG modellarini import qilish hamda bir bosishda kesim ro'yxatlari, BOMlar va tijorat takliflarini yaratish "
-"uchun tizimga kiring."
+msgid "Your architectural studio workspace is ready. Sign in to design bespoke staircases and custom furniture in your browser, import AutoCAD .DXF/.DWG models, and generate cutlists, BOMs, and quotations in one click."
+msgstr "Me'moriy studiya ish maydoningiz tayyor. Brauzeringizda buyurtma zinalar va maxsus mebellarni loyihalash, AutoCAD .DXF/.DWG modellarini import qilish hamda bir bosishda kesim ro'yxatlari, BOMlar va tijorat takliflarini yaratish uchun tizimga kiring."
+
+msgid "Zero Manual Re-Entry"
+msgstr "Qo'lda qayta kiritishsiz"
+
+msgid "Zero cross-tenant data sharing · Isolated DB per studio"
+msgstr "Mijozlararo ma'lumot almashinmaydi · Har bir studiya uchun alohida MB"
 
 #: sahaab/www/index.html:63
-msgid ""
-"Zero desktop installs or disconnected spreadsheets. Every 3D part carries real material pricing, waste factors, "
-"dimensions, and CNC cutlist data."
-msgstr ""
-"Kompyuterga o'rnatishlar yoki bir-biridan uzilgan jadvallar yo'q. Har bir 3D qism real material narxlari, chiqindi "
-"koeffitsientlari, o'lchamlar va CNC kesim ro'yxati ma'lumotlarini o'z ichiga oladi."
+msgid "Zero desktop installs or disconnected spreadsheets. Every 3D part carries real material pricing, waste factors, dimensions, and CNC cutlist data."
+msgstr "Kompyuterga o'rnatishlar yoki bir-biridan uzilgan jadvallar yo'q. Har bir 3D qism real material narxlari, chiqindi koeffitsientlari, o'lchamlar va CNC kesim ro'yxati ma'lumotlarini o'z ichiga oladi."
 
 #: sahaab/sahaab/page/cad_studio/cad_studio.js:578
 msgid "Zero geometry collisions detected — clean assembly!"
 msgstr "Hech qanday geometrik to'qnashuv aniqlanmadi — toza yig'ma!"
+
+msgid "active"
+msgstr "faol"
+
+msgid "capacity"
+msgstr "quvvat"
 
 #. Option for the 'Source Units' (Select) field in DocType 'CAD Model Asset'
 #. Option for the 'Preferred CAD Units' (Select) field in DocType 'Interior
@@ -3887,6 +5075,9 @@ msgstr "rad etilgan"
 msgid "failed"
 msgstr "muvaffaqiyatsiz"
 
+msgid "finished staircase."
+msgstr "tayyor zinapoyagacha."
+
 #: sahaab/www/index.html:177
 msgid "glass"
 msgstr "shisha"
@@ -3901,6 +5092,21 @@ msgstr "shisha"
 #: sahaab/sahaab/doctype/sahaab_settings/sahaab_settings.json:20
 msgid "in"
 msgstr "in"
+
+msgid "in a minute."
+msgstr "bir daqiqada."
+
+msgid "in design"
+msgstr "dizaynda"
+
+msgid "in fabrication"
+msgstr "ishlab chiqarishda"
+
+msgid "in shop"
+msgstr "sexda"
+
+msgid "installation"
+msgstr "o'rnatish"
 
 #: sahaab/api/data_import.py:52
 msgid "label"
@@ -3931,7 +5137,8 @@ msgstr "m2"
 msgid "mm"
 msgstr "mm"
 
-#: sahaab/www/pricing.html:24 sahaab/www/pricing.html:41 sahaab/www/pricing.html:57
+#: sahaab/www/pricing.html:24 sahaab/www/pricing.html:41
+#: sahaab/www/pricing.html:57
 msgid "mo"
 msgstr "oy"
 
@@ -3939,11 +5146,26 @@ msgstr "oy"
 msgid "parts"
 msgstr "qism"
 
+msgid "quotes pending"
+msgstr "kutilayotgan takliflar"
+
+msgid "ready"
+msgstr "tayyor"
+
+msgid "sheets"
+msgstr "varaq"
+
 #: sahaab/www/index.html:177
 msgid "steel"
 msgstr "po'lat"
 
+msgid "this week"
+msgstr "shu hafta"
+
 #: sahaab/www/index.html:177
 msgid "timber"
 msgstr "yog'och"
+
+msgid "to open the Paddle overlay."
+msgstr "Paddle oynasini ochish uchun."
 
