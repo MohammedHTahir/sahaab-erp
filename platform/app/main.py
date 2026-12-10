@@ -6,13 +6,15 @@ import hashlib
 import hmac
 import json
 import re
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
+from urllib.request import Request as UrlRequest, urlopen
 
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from .config import PLANS, RESERVED_SLUGS, get_settings
+from .config import PLANS, RESERVED_SLUGS, Settings, get_settings
 from .models import get_conn, init_db, now_iso, trial_end_iso
 from .provisioner import provision_bench_site, sync_tenant_subscription_to_site
 
@@ -32,8 +34,17 @@ class ProvisionRequest(BaseModel):
 class CheckoutRequest(BaseModel):
     tenant_slug: str
     plan_code: str
+    interval: str = "month"
     return_url: str = ""
     cancel_url: str = ""
+
+
+class PortalRequest(BaseModel):
+    tenant_slug: str
+
+
+def _norm_interval(interval: str | None) -> str:
+    return "year" if str(interval or "").strip().lower() in ("year", "annual", "yearly") else "month"
 
 
 def verify_paddle_signature(raw_body: bytes, signature_header: str, secret: str) -> bool:
@@ -49,8 +60,64 @@ def verify_paddle_signature(raw_body: bytes, signature_header: str, secret: str)
     return hmac.compare_digest(expected, h1)
 
 
+def _create_paddle_portal_session(
+    settings: Settings, customer_id: str, subscription_id: str = ""
+) -> dict:
+    """Create a temporary Paddle Customer Portal session via Paddle Billing API."""
+    if not settings.paddle_api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Paddle server API key (PADDLE_API_KEY) is not configured yet on the server.",
+        )
+    if not customer_id:
+        raise HTTPException(
+            status_code=400,
+            detail="No active Paddle billing profile found for this workspace yet. Activate a paid plan first.",
+        )
+    body: dict = {}
+    if subscription_id:
+        body["subscription_ids"] = [subscription_id]
+
+    url = f"{settings.paddle_api_base}/customers/{customer_id}/portal-sessions"
+    req = UrlRequest(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {settings.paddle_api_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "SahaabControlPlane/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except HTTPError as exc:
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8")[:240]
+        except Exception:
+            pass
+        raise HTTPException(status_code=502, detail=f"Paddle portal session request failed ({exc.code}): {err_body}")
+    except (URLError, TimeoutError, ValueError, OSError) as exc:
+        raise HTTPException(status_code=502, detail=f"Unable to reach Paddle API: {str(exc)[:180]}")
+
+    data = payload.get("data") or {}
+    urls = data.get("urls") or {}
+    general = urls.get("general") or {}
+    overview = general.get("overview") or ""
+    if not overview:
+        raise HTTPException(status_code=502, detail="Paddle did not return a customer portal URL.")
+    return {
+        "portal_url": overview,
+        "subscriptions": urls.get("subscriptions") or [],
+        "paddle_env": settings.paddle_env,
+    }
+
+
 def create_app() -> FastAPI:
-    app = FastAPI(title="Sahaab Control Plane", version="1.0.0")
+    app = FastAPI(title="Sahaab Control Plane", version="1.1.0")
 
     @app.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception):
@@ -96,8 +163,8 @@ def create_app() -> FastAPI:
             conn.execute(
                 """
                 INSERT INTO tenants
-                (slug, studio_name, owner_name, owner_email, plan_code, subscription_status, provisioning_status, provisioning_error, language, max_users, max_projects, trial_ends_on, created_at)
-                VALUES (?, ?, ?, ?, ?, 'trialing', ?, '', ?, ?, ?, ?, ?)
+                (slug, studio_name, owner_name, owner_email, plan_code, billing_cycle, subscription_status, provisioning_status, provisioning_error, language, max_users, max_projects, trial_ends_on, created_at)
+                VALUES (?, ?, ?, ?, ?, 'month', 'trialing', ?, '', ?, ?, ?, ?, ?)
                 """,
                 (
                     slug,
@@ -162,10 +229,11 @@ def create_app() -> FastAPI:
             return dict(row)
 
     @app.get("/api/v1/billing/config")
-    def billing_config(plan: str = "workshop", tenant: str = ""):
+    def billing_config(plan: str = "workshop", tenant: str = "", interval: str = "month"):
         settings = get_settings()
         init_db(settings.db_path)
         plan_code = plan if plan in PLANS else "workshop"
+        norm_interval = _norm_interval(interval)
         plan_info = PLANS[plan_code]
         owner_email = ""
         studio_name = ""
@@ -179,7 +247,12 @@ def create_app() -> FastAPI:
             "paddle_env": settings.paddle_env,
             "client_token_configured": bool(settings.paddle_client_token),
             "client_token": settings.paddle_client_token,
-            "price_id": settings.price_id_for(plan_code),
+            "interval": norm_interval,
+            "price_id": settings.price_id_for(plan_code, norm_interval),
+            "price_ids": {
+                "month": settings.price_id_for(plan_code, "month"),
+                "year": settings.price_id_for(plan_code, "year"),
+            },
             "plan": plan_info,
             "tenant_slug": tenant.lower(),
             "owner_email": owner_email,
@@ -192,15 +265,38 @@ def create_app() -> FastAPI:
         init_db(settings.db_path)
         if payload.plan_code not in PLANS:
             raise HTTPException(status_code=400, detail="Unknown plan_code")
+        norm_interval = _norm_interval(payload.interval)
         cancel = quote(payload.cancel_url or f"https://{settings.base_domain}/pricing", safe="")
         ret = quote(payload.return_url or f"https://{payload.tenant_slug}.{settings.base_domain}/desk/sahaab/subscription-billing?upgraded=1", safe="")
         return {
             "tenant_slug": payload.tenant_slug,
             "plan_code": payload.plan_code,
-            "price_id": settings.price_id_for(payload.plan_code),
+            "interval": norm_interval,
+            "price_id": settings.price_id_for(payload.plan_code, norm_interval),
             "paddle_env": settings.paddle_env,
-            "checkout_url": f"https://{settings.base_domain}/checkout?plan={payload.plan_code}&tenant={payload.tenant_slug}&return_url={ret}&cancel_url={cancel}",
+            "checkout_url": (
+                f"https://{settings.base_domain}/checkout?plan={payload.plan_code}"
+                f"&interval={norm_interval}&tenant={payload.tenant_slug}&return_url={ret}&cancel_url={cancel}"
+            ),
         }
+
+    @app.post("/api/v1/billing/portal")
+    def create_portal(payload: PortalRequest):
+        settings = get_settings()
+        init_db(settings.db_path)
+        slug = payload.tenant_slug.strip().lower()
+        with get_conn(settings.db_path) as conn:
+            row = conn.execute(
+                "SELECT paddle_customer_id, paddle_subscription_id FROM tenants WHERE slug = ?",
+                (slug,),
+            ).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Workspace not found.")
+        return _create_paddle_portal_session(
+            settings,
+            customer_id=str(row["paddle_customer_id"] or ""),
+            subscription_id=str(row["paddle_subscription_id"] or ""),
+        )
 
     @app.post("/api/v1/webhooks/paddle")
     async def paddle_webhook(request: Request, paddle_signature: str = Header(default="", alias="Paddle-Signature")):
@@ -213,9 +309,20 @@ def create_app() -> FastAPI:
         event = json.loads(raw.decode("utf-8"))
         event_id = str(event.get("event_id") or "")
         event_type = str(event.get("event_type") or "")
-        custom = (event.get("data") or {}).get("custom_data") or {}
+        data = event.get("data") or {}
+        custom = data.get("custom_data") or {}
         slug = str(custom.get("tenant_slug") or "").lower()
         plan_code = str(custom.get("plan_code") or "")
+        customer_id = str(data.get("customer_id") or "")
+        subscription_id = (
+            str(data.get("id") or "")
+            if event_type.startswith("subscription.")
+            else str(data.get("subscription_id") or "")
+        )
+        billing_cycle_obj = data.get("billing_cycle") or {}
+        interval = _norm_interval(custom.get("billing_cycle") or billing_cycle_obj.get("interval") or "month")
+        period = data.get("current_billing_period") or {}
+        period_end = str(period.get("ends_at") or "")[:10]
         synced_status = None
 
         with get_conn(settings.db_path) as conn:
@@ -226,27 +333,89 @@ def create_app() -> FastAPI:
                     "INSERT INTO webhook_events (event_id, event_type, tenant_slug, received_at) VALUES (?, ?, ?, ?)",
                     (event_id, event_type, slug, now_iso()),
                 )
-            if slug and event_type in ("subscription.activated", "subscription.updated", "transaction.completed"):
+
+            # Fallback lookup by paddle_customer_id or paddle_subscription_id if custom_data omitted on portal changes
+            if not slug and (subscription_id or customer_id):
+                match = conn.execute(
+                    "SELECT slug, plan_code FROM tenants WHERE (paddle_subscription_id != '' AND paddle_subscription_id = ?) OR (paddle_customer_id != '' AND paddle_customer_id = ?) LIMIT 1",
+                    (subscription_id, customer_id),
+                ).fetchone()
+                if match:
+                    slug = match["slug"]
+                    if not plan_code:
+                        plan_code = match["plan_code"]
+
+            if slug and event_type in ("subscription.created", "subscription.activated", "subscription.updated", "transaction.completed"):
                 synced_status = "active"
                 plan = PLANS.get(plan_code)
                 if plan:
                     conn.execute(
-                        "UPDATE tenants SET subscription_status='active', plan_code=?, max_users=?, max_projects=? WHERE slug=?",
-                        (plan_code, plan["max_users"], plan["max_projects"], slug),
+                        """
+                        UPDATE tenants
+                        SET subscription_status='active',
+                            plan_code=?,
+                            billing_cycle=?,
+                            max_users=?,
+                            max_projects=?,
+                            paddle_customer_id=CASE WHEN ?!='' THEN ? ELSE paddle_customer_id END,
+                            paddle_subscription_id=CASE WHEN ?!='' THEN ? ELSE paddle_subscription_id END,
+                            current_period_end=CASE WHEN ?!='' THEN ? ELSE current_period_end END
+                        WHERE slug=?
+                        """,
+                        (
+                            plan_code,
+                            interval,
+                            plan["max_users"],
+                            plan["max_projects"],
+                            customer_id,
+                            customer_id,
+                            subscription_id,
+                            subscription_id,
+                            period_end,
+                            period_end,
+                            slug,
+                        ),
                     )
                 else:
-                    conn.execute("UPDATE tenants SET subscription_status='active' WHERE slug=?", (slug,))
-            elif slug and event_type == "subscription.past_due":
-                synced_status = "past_due"
-                conn.execute("UPDATE tenants SET subscription_status='past_due' WHERE slug=?", (slug,))
+                    conn.execute(
+                        """
+                        UPDATE tenants
+                        SET subscription_status='active',
+                            billing_cycle=?,
+                            paddle_customer_id=CASE WHEN ?!='' THEN ? ELSE paddle_customer_id END,
+                            paddle_subscription_id=CASE WHEN ?!='' THEN ? ELSE paddle_subscription_id END,
+                            current_period_end=CASE WHEN ?!='' THEN ? ELSE current_period_end END
+                        WHERE slug=?
+                        """,
+                        (interval, customer_id, customer_id, subscription_id, subscription_id, period_end, period_end, slug),
+                    )
+            elif slug and event_type in ("subscription.past_due", "subscription.paused"):
+                synced_status = "past_due" if event_type == "subscription.past_due" else "paused"
+                conn.execute("UPDATE tenants SET subscription_status=? WHERE slug=?", (synced_status, slug))
             elif slug and event_type == "subscription.canceled":
                 synced_status = "cancelled"
                 conn.execute("UPDATE tenants SET subscription_status='cancelled' WHERE slug=?", (slug,))
 
         if slug and synced_status:
-            sync_tenant_subscription_to_site(settings, slug, plan_code or None, synced_status)
+            sync_tenant_subscription_to_site(
+                settings,
+                slug,
+                plan_code or None,
+                synced_status,
+                billing_cycle=interval,
+                paddle_customer_id=customer_id or None,
+                paddle_subscription_id=subscription_id or None,
+                current_period_end=period_end or None,
+            )
 
-        return {"ok": True, "event_type": event_type, "tenant_slug": slug, "subscription_status": synced_status}
+        return {
+            "ok": True,
+            "event_type": event_type,
+            "tenant_slug": slug,
+            "subscription_status": synced_status,
+            "paddle_customer_id": customer_id,
+            "paddle_subscription_id": subscription_id,
+        }
 
     return app
 

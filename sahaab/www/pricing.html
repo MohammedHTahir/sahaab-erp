@@ -7,7 +7,7 @@
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261210" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261211" />
 </head>
 <body class="sh-web">
   {% include "sahaab/templates/includes/marketing_nav.html" %}
@@ -17,13 +17,25 @@
         <span class="sh-sec-kicker">{{ _("Transparent Studio Plans") }}</span>
         <h2>{{ _("Simple, studio-friendly pricing") }}</h2>
         <p>{{ _("Every plan includes an isolated cloud database, browser 3D Stair Studio, AutoCAD .DXF import, 41 languages with RTL, and a 14-day free trial.") }}</p>
+
+        <!-- Monthly / Annual (Save 20%) Billing Toggle -->
+        <div style="display:inline-flex;align-items:center;gap:6px;padding:4px;margin-top:20px;background:var(--sh-linen);border:1px solid var(--sh-border);border-radius:999px">
+          <button type="button" id="sh-pr-month" data-cycle="month" style="border:none;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--sh-ink);color:#ffffff;transition:all .15s">
+            {{ _("Monthly") }}
+          </button>
+          <button type="button" id="sh-pr-year" data-cycle="year" style="border:none;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;cursor:pointer;background:transparent;color:var(--sh-muted);transition:all .15s">
+            {{ _("Annual") }} <span style="display:inline-block;margin-inline-start:4px;padding:2px 7px;border-radius:999px;background:var(--sh-sage-bg);color:var(--sh-sage);font-size:11px;font-weight:700">{{ _("Save 20%") }}</span>
+          </button>
+        </div>
       </div>
+
       <div class="sh-grid-3">
         <div class="sh-price-card">
           <div>
             <h3>{{ _("Starter Studio") }}</h3>
             <p style="color:var(--sh-muted);font-size:14px;margin:6px 0 0">{{ _("For boutique interior studios & independent staircase designers.") }}</p>
-            <div class="sh-price-num">$49<span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <div class="sh-price-num"><span class="sh-pr-amt" data-month="$49" data-year="$39">$49</span><span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <div class="sh-pr-sub" data-month="{{ _('Billed monthly · cancel anytime') }}" data-year="{{ _('Billed $468 annually · save $120/yr') }}" style="font-size:12px;color:var(--sh-muted);margin:-10px 0 14px">{{ _("Billed monthly · cancel anytime") }}</div>
             <ul class="sh-price-list">
               <li>{{ _("Up to 5 Studio Users & 25 Active Projects") }}</li>
               <li>{{ _("Browser 3D Stair Studio (.DXF, .OBJ, .STL, .GLB)") }}</li>
@@ -32,7 +44,7 @@
               <li>{{ _("41 Languages + Full Arabic/Persian RTL") }}</li>
             </ul>
           </div>
-          <a href="/start-trial?plan=starter" class="sh-btn sh-btn-outline" style="width:100%">{{ _("Start free trial") }}</a>
+          <a href="/start-trial?plan=starter" data-base-href="/start-trial?plan=starter" class="sh-btn sh-btn-outline sh-pr-cta" style="width:100%">{{ _("Start free trial") }}</a>
         </div>
 
         <div class="sh-price-card featured">
@@ -40,7 +52,8 @@
             <span class="sh-price-pill">{{ _("Most Popular") }}</span>
             <h3>{{ _("Design Workshop") }}</h3>
             <p style="color:var(--sh-muted);font-size:14px;margin:6px 0 0">{{ _("For bespoke staircase makers, joinery factories & fit-out firms.") }}</p>
-            <div class="sh-price-num">$129<span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <div class="sh-price-num"><span class="sh-pr-amt" data-month="$129" data-year="$103">$129</span><span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <div class="sh-pr-sub" data-month="{{ _('Billed monthly · cancel anytime') }}" data-year="{{ _('Billed $1,236 annually · save $312/yr') }}" style="font-size:12px;color:var(--sh-muted);margin:-10px 0 14px">{{ _("Billed monthly · cancel anytime") }}</div>
             <ul class="sh-price-list">
               <li>{{ _("Up to 20 Users & 250 Active Design Projects") }}</li>
               <li>{{ _("CadQuery + FreeCAD .DWG / .STEP / .IGES / .FCStd Engine") }}</li>
@@ -49,14 +62,15 @@
               <li>{{ _("Expo iOS & Android Field Mobile App") }}</li>
             </ul>
           </div>
-          <a href="/start-trial?plan=workshop" class="sh-btn sh-btn-primary" style="width:100%">{{ _("Start free trial") }} →</a>
+          <a href="/start-trial?plan=workshop" data-base-href="/start-trial?plan=workshop" class="sh-btn sh-btn-primary sh-pr-cta" style="width:100%">{{ _("Start free trial") }} →</a>
         </div>
 
         <div class="sh-price-card">
           <div>
             <h3>{{ _("Enterprise Atelier") }}</h3>
             <p style="color:var(--sh-muted);font-size:14px;margin:6px 0 0">{{ _("For multi-showroom architectural groups & large manufacturing plants.") }}</p>
-            <div class="sh-price-num">$299<span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <div class="sh-price-num"><span class="sh-pr-amt" data-month="$299" data-year="$239">$299</span><span style="font-size:15px;font-weight:500;color:var(--sh-muted)">/{{ _("mo") }}</span></div>
+            <div class="sh-pr-sub" data-month="{{ _('Billed monthly · cancel anytime') }}" data-year="{{ _('Billed $2,868 annually · save $720/yr') }}" style="font-size:12px;color:var(--sh-muted);margin:-10px 0 14px">{{ _("Billed monthly · cancel anytime") }}</div>
             <ul class="sh-price-list">
               <li>{{ _("Up to 100 Users & 2,000 Design Projects") }}</li>
               <li>{{ _("Sahaab Flow AI Copilot (20 Audited Studio Tools)") }}</li>
@@ -65,11 +79,41 @@
               <li>{{ _("Custom Branded PDF Proposals & Handover Certificates") }}</li>
             </ul>
           </div>
-          <a href="/start-trial?plan=atelier" class="sh-btn sh-btn-outline" style="width:100%">{{ _("Start free trial") }}</a>
+          <a href="/start-trial?plan=atelier" data-base-href="/start-trial?plan=atelier" class="sh-btn sh-btn-outline sh-pr-cta" style="width:100%">{{ _("Start free trial") }}</a>
         </div>
       </div>
+
+      <p style="text-align:center;color:var(--sh-muted);font-size:13px;margin-top:26px">
+        {{ _("Payments, global VAT/sales tax invoicing, and self-service subscription management are securely handled by Paddle as our Merchant of Record.") }}
+      </p>
     </div>
   </section>
   {% include "sahaab/templates/includes/marketing_footer.html" %}
+  <script>
+    (function () {
+      const btnM = document.getElementById("sh-pr-month");
+      const btnY = document.getElementById("sh-pr-year");
+      function setCycle(cycle) {
+        const isYear = cycle === "year";
+        btnM.style.background = isYear ? "transparent" : "var(--sh-ink)";
+        btnM.style.color = isYear ? "var(--sh-muted)" : "#ffffff";
+        btnY.style.background = isYear ? "var(--sh-ink)" : "transparent";
+        btnY.style.color = isYear ? "#ffffff" : "var(--sh-muted)";
+        document.querySelectorAll(".sh-pr-amt").forEach((el) => {
+          el.textContent = isYear ? el.dataset.year : el.dataset.month;
+        });
+        document.querySelectorAll(".sh-pr-sub").forEach((el) => {
+          el.textContent = isYear ? el.dataset.year : el.dataset.month;
+        });
+        document.querySelectorAll(".sh-pr-cta").forEach((a) => {
+          a.href = isYear ? `${a.dataset.baseHref}&interval=year` : a.dataset.baseHref;
+        });
+      }
+      if (btnM && btnY) {
+        btnM.addEventListener("click", () => setCycle("month"));
+        btnY.addEventListener("click", () => setCycle("year"));
+      }
+    })();
+  </script>
 </body>
 </html>

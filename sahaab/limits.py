@@ -1,6 +1,8 @@
-"""SaaS tenant resource limits for Sahaab studios."""
+"""SaaS tenant resource limits & trial/subscription enforcement for Sahaab studios."""
 
 from __future__ import annotations
+
+from datetime import date
 
 import frappe
 from frappe import _
@@ -8,28 +10,67 @@ from frappe import _
 RESOURCE_CONFIG = {
     "enabled_users": {
         "doctype": "User",
+        "fallback_key": "sahaab_max_users",
         "filters": {"enabled": 1, "user_type": "System User", "name": ["not in", ["Administrator", "Guest"]]},
     },
     "customers": {
         "doctype": "Customer",
+        "fallback_key": None,
         "filters": {"disabled": 0},
     },
     "design_projects": {
         "doctype": "Interior Design Project",
+        "fallback_key": "sahaab_max_projects",
         "filters": {"status": ["!=", "Cancelled"]},
     },
 }
+
+
+def is_trial_expired(conf: dict | None = None) -> bool:
+    conf = conf if conf is not None else (frappe.get_site_config() or {})
+    status = str(conf.get("sahaab_subscription_status") or "").strip().lower()
+    if status != "trialing":
+        return False
+    trial_end_str = str(conf.get("sahaab_trial_ends_on") or "").strip()
+    if not trial_end_str:
+        return False
+    try:
+        return date.today() > date.fromisoformat(trial_end_str[:10])
+    except ValueError:
+        return False
+
+
+def _check_subscription_active(conf: dict):
+    status = str(conf.get("sahaab_subscription_status") or "").strip().lower()
+    if status in ("cancelled", "paused"):
+        frappe.throw(
+            _("Your Sahaab subscription is {0}. Reactivate your plan in Subscription & Billing to create new records.").format(
+                _(status)
+            ),
+            frappe.ValidationError,
+        )
+    if is_trial_expired(conf):
+        frappe.throw(
+            _("Your 14-day Sahaab free trial has ended. Upgrade in Subscription & Billing to continue creating new records."),
+            frappe.ValidationError,
+        )
 
 
 def _check_limit(metric: str, label: str):
     if getattr(frappe.flags, "in_install", False) or getattr(frappe.flags, "in_migrate", False):
         return
     conf = frappe.get_site_config() or {}
+    # Only enforce subscription status on SaaS tenant sites that declare a tenant slug
+    if conf.get("sahaab_tenant_slug"):
+        _check_subscription_active(conf)
+
     limits = conf.get("sahaab_plan_limits") or {}
+    cfg = RESOURCE_CONFIG[metric]
     max_val = limits.get(metric)
+    if max_val is None and cfg.get("fallback_key"):
+        max_val = conf.get(cfg["fallback_key"])
     if max_val is None:
         return
-    cfg = RESOURCE_CONFIG[metric]
     if not frappe.db.exists("DocType", cfg["doctype"]):
         return
     current = int(frappe.db.count(cfg["doctype"], cfg["filters"]))

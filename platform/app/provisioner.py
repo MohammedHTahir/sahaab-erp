@@ -80,10 +80,16 @@ def provision_bench_site(
         cfg.update({
             "sahaab_tenant_slug": slug,
             "sahaab_plan_code": plan_code,
+            "sahaab_billing_cycle": "month",
             "sahaab_subscription_status": "trialing",
             "sahaab_trial_ends_on": trial_ends_on,
             "sahaab_max_users": plan["max_users"],
             "sahaab_max_projects": plan["max_projects"],
+            "sahaab_plan_limits": {
+                "enabled_users": plan["max_users"],
+                "design_projects": plan["max_projects"],
+            },
+            "sahaab_has_billing_portal": False,
             "sahaab_owner_email": owner_email,
             "sahaab_control_plane_url": f"https://{settings.base_domain}",
         })
@@ -138,6 +144,11 @@ def sync_tenant_subscription_to_site(
     slug: str,
     plan_code: str | None,
     subscription_status: str,
+    *,
+    billing_cycle: str | None = None,
+    paddle_customer_id: str | None = None,
+    paddle_subscription_id: str | None = None,
+    current_period_end: str | None = None,
 ) -> bool:
     """Propagate Paddle subscription updates directly into the tenant's Frappe site_config.json."""
     if settings.dry_run_provisioning or not slug:
@@ -148,11 +159,24 @@ def sync_tenant_subscription_to_site(
         return False
     cfg = json.loads(site_cfg_path.read_text(encoding="utf-8"))
     cfg["sahaab_subscription_status"] = subscription_status
+    if billing_cycle:
+        cfg["sahaab_billing_cycle"] = billing_cycle
+    if paddle_customer_id:
+        cfg["sahaab_paddle_customer_id"] = paddle_customer_id
+        cfg["sahaab_has_billing_portal"] = True
+    if paddle_subscription_id:
+        cfg["sahaab_paddle_subscription_id"] = paddle_subscription_id
+    if current_period_end:
+        cfg["sahaab_current_period_end"] = current_period_end
     if plan_code and plan_code in PLANS:
         plan = PLANS[plan_code]
         cfg["sahaab_plan_code"] = plan_code
         cfg["sahaab_max_users"] = plan["max_users"]
         cfg["sahaab_max_projects"] = plan["max_projects"]
+        cfg["sahaab_plan_limits"] = {
+            "enabled_users": plan["max_users"],
+            "design_projects": plan["max_projects"],
+        }
     site_cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
     bench = _bench_bin(settings)
     env = os.environ.copy()

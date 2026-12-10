@@ -7,7 +7,7 @@
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261210" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261211" />
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body class="sh-web">
@@ -28,14 +28,25 @@
         {{ _("Instant plan activation with automatic VAT/sales tax invoicing via Paddle.") }}
       </p>
 
+      <!-- Monthly / Annual Billing Cycle Toggle -->
+      <div style="display:flex;gap:8px;padding:4px;background:var(--sh-linen);border:1px solid var(--sh-border);border-radius:999px;margin-bottom:16px">
+        <button type="button" id="sh-int-month" style="flex:1;border:none;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s">
+          {{ _("Monthly") }}
+        </button>
+        <button type="button" id="sh-int-year" style="flex:1;border:none;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s">
+          {{ _("Annual (Save 20%)") }}
+        </button>
+      </div>
+
       <div style="background:var(--sh-canvas);border:1px solid var(--sh-border);border-radius:12px;padding:16px;margin-bottom:18px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
           <strong id="sh-plan-title" style="font-size:16px;color:var(--sh-ink)">{{ plan|upper }}</strong>
           <div style="font-size:26px;font-weight:700;color:var(--sh-ink);font-variant-numeric:tabular-nums" id="sh-plan-price">...</div>
         </div>
         <div style="font-size:12.5px;color:var(--sh-muted);margin-top:6px" id="sh-plan-quota"></div>
+        <div style="font-size:12px;color:var(--sh-sage);margin-top:4px;font-weight:500" id="sh-plan-savings"></div>
         {% if tenant %}
-        <div style="font-size:12px;color:var(--sh-terracotta);margin-top:6px;font-weight:600">
+        <div style="font-size:12px;color:var(--sh-walnut);margin-top:6px;font-weight:600">
           {{ _("Workspace") }}: {{ tenant }}.sahaab.app
         </div>
         {% endif %}
@@ -62,32 +73,68 @@
   <script>
     (async function () {
       const planCode = {{ plan|tojson }};
+      let activeInterval = {{ interval|tojson }};
       const tenantSlug = {{ tenant|tojson }};
       const returnUrl = {{ return_url|tojson }};
       const payBtn = document.getElementById("sh-pay-btn");
       const msgEl = document.getElementById("sh-checkout-msg");
       const emailEl = document.getElementById("sh-billing-email");
+      const btnMonth = document.getElementById("sh-int-month");
+      const btnYear = document.getElementById("sh-int-year");
 
-      try {
-        const resp = await fetch(`/api/v1/billing/config?plan=${encodeURIComponent(planCode)}&tenant=${encodeURIComponent(tenantSlug)}`);
-        const cfg = await resp.json();
-        if (!resp.ok) throw new Error(cfg.detail || "Failed to load billing config");
+      let cfg = null;
+      let paddleReady = false;
+
+      function renderSummary() {
+        if (!cfg) return;
+        const isYear = activeInterval === "year";
+        btnMonth.style.background = isYear ? "transparent" : "var(--sh-ink)";
+        btnMonth.style.color = isYear ? "var(--sh-muted)" : "#ffffff";
+        btnYear.style.background = isYear ? "var(--sh-ink)" : "transparent";
+        btnYear.style.color = isYear ? "#ffffff" : "var(--sh-muted)";
 
         document.getElementById("sh-plan-title").textContent = cfg.plan.name;
-        document.getElementById("sh-plan-price").textContent = `$${cfg.plan.price_usd}/mo`;
+        const annualTotal = cfg.plan.price_annual_usd || (cfg.plan.price_usd * 10);
+        const annualMo = cfg.plan.price_annual_monthly_usd || Math.round(annualTotal / 12);
+        const savings = (cfg.plan.price_usd * 12) - annualTotal;
+
+        document.getElementById("sh-plan-price").textContent = isYear
+          ? `$${annualTotal.toLocaleString("en-US")}/{{ _("yr") }}`
+          : `$${cfg.plan.price_usd}/{{ _("mo") }}`;
         document.getElementById("sh-plan-quota").textContent =
           `Up to ${cfg.plan.max_users} studio seats · ${cfg.plan.max_projects} active 3D CAD design projects`;
+        document.getElementById("sh-plan-savings").textContent = isYear
+          ? `$${annualMo}/{{ _("mo") }} {{ _("effective") }} · {{ _("Save") }} $${savings}/{{ _("yr") }}`
+          : "";
+
+        if (paddleReady) {
+          payBtn.disabled = false;
+          payBtn.textContent = isYear
+            ? `{{ _("Pay") }} $${annualTotal.toLocaleString("en-US")}/{{ _("yr") }} & {{ _("Activate") }} →`
+            : `{{ _("Pay") }} $${cfg.plan.price_usd}/{{ _("mo") }} & {{ _("Activate") }} →`;
+        }
+      }
+
+      btnMonth.addEventListener("click", () => { activeInterval = "month"; renderSummary(); });
+      btnYear.addEventListener("click", () => { activeInterval = "year"; renderSummary(); });
+
+      try {
+        const resp = await fetch(`/api/v1/billing/config?plan=${encodeURIComponent(planCode)}&interval=${encodeURIComponent(activeInterval)}&tenant=${encodeURIComponent(tenantSlug)}`);
+        cfg = await resp.json();
+        if (!resp.ok) throw new Error(cfg.detail || "Failed to load billing config");
 
         if (cfg.owner_email) emailEl.value = cfg.owner_email;
         if (cfg.paddle_env === "sandbox") {
           document.getElementById("sh-paddle-env-pill").style.display = "inline-block";
         }
+        renderSummary();
 
         if (!cfg.client_token_configured || !cfg.client_token) {
           payBtn.disabled = true;
           payBtn.textContent = "{{ _('Paddle Client Token Not Configured Yet') }}";
+          const pid = (cfg.price_ids && cfg.price_ids[activeInterval]) || cfg.price_id;
           msgEl.innerHTML = `<div style="padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e">
-            ⚙️ {{ _("Paddle catalog prices are active") }} (<code>${cfg.price_id}</code>). {{ _("Set") }} <code>PADDLE_CLIENT_TOKEN</code> {{ _("in") }} <code>/home/frappe/sahaab-control-plane.env</code> {{ _("to open the Paddle overlay.") }}
+            ⚙️ {{ _("Paddle catalog prices are active") }} (<code>${pid}</code>). {{ _("Set") }} <code>PADDLE_CLIENT_TOKEN</code> {{ _("in") }} <code>/home/frappe/sahaab-control-plane.env</code> {{ _("to open the Paddle overlay.") }}
           </div>`;
           return;
         }
@@ -107,17 +154,19 @@
           },
         });
 
-        payBtn.disabled = false;
-        payBtn.textContent = `{{ _("Pay") }} $${cfg.plan.price_usd}/mo & {{ _("Activate") }} →`;
+        paddleReady = true;
+        renderSummary();
 
         payBtn.addEventListener("click", function () {
           const email = (emailEl.value || "").trim();
+          const priceId = (cfg.price_ids && cfg.price_ids[activeInterval]) || cfg.price_id;
           const opts = {
-            items: [{ priceId: cfg.price_id, quantity: 1 }],
+            items: [{ priceId: priceId, quantity: 1 }],
             customData: {
               app: "sahaab",
               tenant_slug: tenantSlug || "root",
               plan_code: cfg.plan.code,
+              billing_cycle: activeInterval,
             },
             settings: {
               displayMode: "overlay",

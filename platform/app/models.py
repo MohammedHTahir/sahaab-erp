@@ -17,7 +17,11 @@ def init_db(db_path: str) -> None:
                 owner_name TEXT NOT NULL,
                 owner_email TEXT NOT NULL,
                 plan_code TEXT NOT NULL,
+                billing_cycle TEXT NOT NULL DEFAULT 'month',
                 subscription_status TEXT NOT NULL DEFAULT 'trialing',
+                paddle_customer_id TEXT NOT NULL DEFAULT '',
+                paddle_subscription_id TEXT NOT NULL DEFAULT '',
+                current_period_end TEXT NOT NULL DEFAULT '',
                 provisioning_status TEXT NOT NULL DEFAULT 'provisioning',
                 provisioning_error TEXT NOT NULL DEFAULT '',
                 language TEXT NOT NULL DEFAULT 'en',
@@ -28,12 +32,19 @@ def init_db(db_path: str) -> None:
             )
             """
         )
-        # Ensure columns exist on upgraded SQLite DBs
+        # Idempotent schema migrations for existing SQLite databases
         cols = {row[1] for row in conn.execute("PRAGMA table_info(tenants)").fetchall()}
-        if "provisioning_status" not in cols:
-            conn.execute("ALTER TABLE tenants ADD COLUMN provisioning_status TEXT NOT NULL DEFAULT 'ready'")
-        if "provisioning_error" not in cols:
-            conn.execute("ALTER TABLE tenants ADD COLUMN provisioning_error TEXT NOT NULL DEFAULT ''")
+        migrations = {
+            "provisioning_status": "ALTER TABLE tenants ADD COLUMN provisioning_status TEXT NOT NULL DEFAULT 'ready'",
+            "provisioning_error": "ALTER TABLE tenants ADD COLUMN provisioning_error TEXT NOT NULL DEFAULT ''",
+            "billing_cycle": "ALTER TABLE tenants ADD COLUMN billing_cycle TEXT NOT NULL DEFAULT 'month'",
+            "paddle_customer_id": "ALTER TABLE tenants ADD COLUMN paddle_customer_id TEXT NOT NULL DEFAULT ''",
+            "paddle_subscription_id": "ALTER TABLE tenants ADD COLUMN paddle_subscription_id TEXT NOT NULL DEFAULT ''",
+            "current_period_end": "ALTER TABLE tenants ADD COLUMN current_period_end TEXT NOT NULL DEFAULT ''",
+        }
+        for col, ddl in migrations.items():
+            if col not in cols:
+                conn.execute(ddl)
 
         conn.execute(
             """
