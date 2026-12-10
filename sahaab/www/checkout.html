@@ -75,7 +75,7 @@
       const planCode = {{ plan|tojson }};
       let activeInterval = {{ interval|tojson }};
       const tenantSlug = {{ tenant|tojson }};
-      const returnUrl = {{ return_url|tojson }};
+      const returnUrl = new URL({{ return_url|tojson }}, window.location.origin).href;
       const payBtn = document.getElementById("sh-pay-btn");
       const msgEl = document.getElementById("sh-checkout-msg");
       const emailEl = document.getElementById("sh-billing-email");
