@@ -3,53 +3,157 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ _("Sahaab — Browser 3D CAD & ERP for Interior Designers, Staircases & Custom Furniture") }}</title>
-  <meta name="description" content="{{ _('Design bespoke staircases, custom furniture, and cabinetry right in your browser, import AutoCAD .DXF/.DWG and .STEP models, and generate cutlists, BOMs, quotations, work orders, and site handovers in one platform.') }}" />
+  <title>{{ _("Sahaab — From First Sketch to Finished Staircase | 3D Stair Studio & ERP") }}</title>
+  <meta name="description" content="{{ _('Design, configure, quote and deliver staircase and bespoke interior projects with one connected 3D CAD and ERP workspace.') }}" />
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
-  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261210" />
 </head>
 <body class="sh-web">
   {% include "sahaab/templates/includes/marketing_nav.html" %}
 
-  <!-- Hero with Live Interactive 3D CAD Preview -->
+  <!-- Hero with Live Interactive 3D CAD Studio Demo -->
   <section class="sh-hero">
-    <div class="sh-container sh-hero-grid">
-      <div>
+    <div class="sh-container">
+      <div class="sh-hero-center">
         <div class="sh-eyebrow">
-          <span>◆</span> {{ _("Browser 3D CAD + Full Interior & Workshop ERP · 41 Languages") }}
+          <span>{{ _("Sahaab Workspace for") }}</span>
+          <span class="sh-eyebrow-accent">{{ _("Staircase Professionals") }}</span>
         </div>
         <h1>
-          {{ _("Design in 3D CAD.") }} <span>{{ _("Quote, Fabricate & Install in One Click.") }}</span>
+          {{ _("From first sketch to") }}<br />{{ _("finished staircase.") }}
         </h1>
         <p class="lead">
-          {{ _("The all-in-one cloud ERP built for interior design studios, bespoke staircase builders, and custom furniture workshops. Import AutoCAD .DXF/.DWG & .STEP models, model parametrically in your browser, and turn every 3D revision into CNC cutlists, BOMs, quotations, work orders, and site handovers.") }}
+          {{ _("Design, configure, quote and deliver staircase projects with one connected workspace.") }}
         </p>
         <div class="sh-hero-ctas">
-          <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Start 14-Day Free Trial →") }}</a>
-          <a href="#cad-studio" class="sh-btn sh-btn-outline">{{ _("Explore 3D CAD Engine") }}</a>
-        </div>
-        <div class="sh-trust-strip">
-          <span>✓ {{ _("AutoCAD .DXF / .DWG & .STEP / .FCStd") }}</span>
-          <span>✓ {{ _("Live Cutlist → BOM → Quotation") }}</span>
-          <span>✓ {{ _("41 Languages + Arabic & Persian RTL") }}</span>
+          <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Explore Sahaab") }} <span aria-hidden="true">→</span></a>
+          <a href="/contact" class="sh-btn sh-btn-outline">{{ _("Book a walkthrough") }}</a>
         </div>
       </div>
 
-      <div class="sh-hero-cad-card">
-        <div class="sh-hero-cad-bar">
-          <strong>{{ _("Interactive 3D CAD Viewport") }}</strong>
-          <div class="sh-hero-cad-tabs" id="sh-hero-presets">
-            <button type="button" class="sh-hero-cad-tab active" data-preset="stair_straight">{{ _("Staircase") }}</button>
-            <button type="button" class="sh-hero-cad-tab" data-preset="stair_spiral">{{ _("Spiral") }}</button>
-            <button type="button" class="sh-hero-cad-tab" data-preset="dining_table">{{ _("Table") }}</button>
-            <button type="button" class="sh-hero-cad-tab" data-preset="cabinet_wardrobe">{{ _("Wardrobe") }}</button>
+      <!-- Architectural Showcase Frame with Interactive 3D CAD Viewport -->
+      <div class="sh-studio-frame" id="sh-interactive-demo">
+        <div class="sh-studio-topbar">
+          <div class="sh-studio-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span>{{ _("3D Stair Studio") }}</span>
+          </div>
+          <div class="sh-hero-cad-tabs" id="sh-hero-presets" role="tablist" aria-label="{{ _('Interactive 3D Presets') }}">
+            <button type="button" class="sh-hero-cad-tab active" data-preset="stair_u_shape" role="tab" aria-selected="true">{{ _("U-Shape") }}</button>
+            <button type="button" class="sh-hero-cad-tab" data-preset="stair_straight" role="tab" aria-selected="false">{{ _("Straight") }}</button>
+            <button type="button" class="sh-hero-cad-tab" data-preset="stair_spiral" role="tab" aria-selected="false">{{ _("Spiral") }}</button>
+            <button type="button" class="sh-hero-cad-tab" data-preset="dining_table" role="tab" aria-selected="false">{{ _("Table") }}</button>
+            <button type="button" class="sh-hero-cad-tab" data-preset="cabinet_wardrobe" role="tab" aria-selected="false">{{ _("Wardrobe") }}</button>
           </div>
         </div>
-        <div id="sh-hero-3d-canvas"></div>
-        <div class="sh-hero-cad-foot">
-          <span id="sh-hero-metrics">{{ _("Drag to orbit · Scroll to zoom · Live parametric geometry") }}</span>
-          <a href="/start-trial" style="color:#dfae75;font-weight:700;text-decoration:none">{{ _("Open Full CAD Studio →") }}</a>
+
+        <div class="sh-studio-stage">
+          <!-- Floating Spec Pills Overlay -->
+          <div class="sh-stage-pills">
+            <div class="sh-spec-bar" aria-live="polite">
+              <span class="sh-spec-chip" id="sh-chip-shape">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 20h4v-4h4v-4h4V8h4"></path>
+                </svg>
+                <span id="sh-chip-shape-txt">{{ _("U-Shape") }}</span>
+              </span>
+              <span class="sh-spec-chip" id="sh-chip-steps-txt">{{ _("16 Steps") }}</span>
+              <span class="sh-spec-chip" id="sh-chip-width-txt">1,000 mm</span>
+              <button type="button" class="sh-spec-chip is-interactive" id="sh-chip-material-btn" title="{{ _('Switch timber finish') }}">
+                <span class="sh-swatch-dot" id="sh-chip-swatch" style="background:#6b442a"></span>
+                <span id="sh-chip-material-txt">{{ _("Walnut") }}</span>
+              </button>
+              <span class="sh-spec-chip" id="sh-chip-balustrade-txt">{{ _("Glass Balustrade") }}</span>
+            </div>
+            <span class="sh-orbit-hint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+              </svg>
+              {{ _("Drag to orbit · Scroll to zoom") }}
+            </span>
+          </div>
+
+          <!-- Live Interactive Three.js 3D CAD Viewport -->
+          <div id="sh-hero-3d-canvas"></div>
+
+          <!-- Active Project Live Spec & Estimate Card -->
+          <div class="sh-active-project-card" aria-live="polite">
+            <div class="sh-ap-head">
+              <span>{{ _("Stair Studio / Active Project") }}</span>
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--sh-sage);display:inline-block" title="{{ _('Live 3D') }}"></span>
+            </div>
+            <div class="sh-ap-row">
+              <span class="sh-ap-label">{{ _("Dimensions") }}:</span>
+              <span class="sh-ap-val" id="sh-ap-dims">3,250 mm total rise</span>
+            </div>
+            <div class="sh-ap-row">
+              <span class="sh-ap-label">{{ _("Material") }}:</span>
+              <span class="sh-ap-val" id="sh-ap-mat">{{ _("American Walnut & Tempered Glass") }}</span>
+            </div>
+            <div class="sh-ap-est-wrap">
+              <div>
+                <span class="sh-ap-label">{{ _("Instant Estimate") }}:</span>
+                <span class="sh-ap-price" id="sh-ap-estimate">$14,800</span>
+              </div>
+              <a href="/start-trial" class="sh-ap-cta">{{ _("Open Studio →") }}</a>
+            </div>
+            <div class="sh-ap-metrics-sub" id="sh-hero-metrics">
+              {{ _("Live parametric geometry · Auto cutlist & BOM") }}
+            </div>
+          </div>
         </div>
+
+        <!-- 4-Step Connected Process Bar -->
+        <div class="sh-step-strip">
+          <div class="sh-step-item">
+            <span class="sh-step-num">01</span>
+            <span>{{ _("Capture the brief") }}</span>
+          </div>
+          <div class="sh-step-item">
+            <span class="sh-step-num">02</span>
+            <span>{{ _("Design precisely") }}</span>
+          </div>
+          <div class="sh-step-item">
+            <span class="sh-step-num">03</span>
+            <span>{{ _("Present the proposal") }}</span>
+          </div>
+          <div class="sh-step-item">
+            <span class="sh-step-num">04</span>
+            <span>{{ _("Coordinate delivery") }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <section class="sh-trust-section">
+    <div class="sh-container">
+      <p class="sh-trust-label">{{ _("Trusted by custom builders, architects, and staircase fabricators worldwide") }}</p>
+      <div class="sh-trust-logos" aria-hidden="true">
+        <span class="sh-trust-logo-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6"/></svg>
+          Nordic Joinery
+        </span>
+        <span class="sh-trust-logo-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 4v16h16"/></svg>
+          Atelier Staircraft
+        </span>
+        <span class="sh-trust-logo-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+          Kestrel Millwork
+        </span>
+        <span class="sh-trust-logo-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+          Form & Timber Co.
+        </span>
       </div>
     </div>
   </section>
@@ -58,25 +162,41 @@
   <section class="sh-section alt" id="cad-studio">
     <div class="sh-container">
       <div class="sh-sec-head">
-        <h2>{{ _("FreeCAD & AutoCAD Power — Directly Inside Your ERP Browser") }}</h2>
-        <p>{{ _("Zero desktop installs or disconnected spreadsheets. Every 3D part carries real material pricing, waste factors, dimensions, and CNC cutlist data.") }}</p>
+        <span class="sh-sec-kicker">{{ _("3D Stair Studio") }}</span>
+        <h2>{{ _("Precision CAD — directly inside your browser") }}</h2>
+        <p>{{ _("Zero desktop installs or disconnected spreadsheets. Every 3D component carries real material pricing, waste factors, dimensions, and CNC cutlist data.") }}</p>
       </div>
       <div class="sh-grid-3">
-        <div class="sh-card">
-          <div class="sh-card-icon">📐</div>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+          </div>
           <h3>{{ _("AutoCAD .DXF / .DWG & .STEP Import") }}</h3>
           <p>{{ _("Drop .DXF, .OBJ, .STL, or .GLB directly into the browser for instant 3D editing and 2D-to-3D polyline extrusion. Connect Sahaab's CadQuery & FreeCAD worker for precision B-Rep .DWG, .STEP, .IGES, and .FCStd.") }}</p>
-        </div>
-        <div class="sh-card">
-          <div class="sh-card-icon">🪜</div>
+        </article>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20h4v-4h4v-4h4V8h4"></path>
+              <path d="M4 12h4V8h4V4"></path>
+            </svg>
+          </div>
           <h3>{{ _("Parametric Staircases & Furniture") }}</h3>
           <p>{{ _("Generate Straight, L-Shape, U-Shape, and Spiral staircases with live Blondel's Law (2R+G) engineering checks, plus custom dining tables, wardrobes, cabinetry, and acoustic wall slats.") }}</p>
-        </div>
-        <div class="sh-card">
-          <div class="sh-card-icon">⚡</div>
+        </article>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
           <h3>{{ _("1-Click Cutlist → BOM → Quotation") }}</h3>
           <p>{{ _("Lock any 3D Design Revision to calculate timber board m², tempered glass m², steel linear meters, edge banding, and waste — then generate a full ERP BOM and branded client quotation in one click.") }}</p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -85,51 +205,115 @@
   <section class="sh-section" id="solutions">
     <div class="sh-container">
       <div class="sh-sec-head">
-        <h2>{{ _("Built for Every Stage from Laser Survey to Site Handover") }}</h2>
+        <span class="sh-sec-kicker">{{ _("Connected ERP Platform") }}</span>
+        <h2>{{ _("Built for every stage from laser survey to site handover") }}</h2>
         <p>{{ _("One unified operating system connecting your architects, 3D CAD engineers, CNC joinery workshop, procurement team, site installers, and finance.") }}</p>
       </div>
       <div class="sh-grid-3">
-        <div class="sh-card">
-          <div class="sh-card-icon">📏</div>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 6H3"></path><path d="M21 12H9"></path><path d="M21 18H7"></path><path d="M3 6v12"></path>
+            </svg>
+          </div>
           <h3>{{ _("Laser Site Surveys & Room Capture") }}</h3>
           <p>{{ _("Capture floor-to-floor heights, slab thicknesses, opening dimensions, and site photos on mobile so CAD designers start from verified millimeter tolerances.") }}</p>
-        </div>
-        <div class="sh-card">
-          <div class="sh-card-icon">🏭</div>
+        </article>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </div>
           <h3>{{ _("Workshop CNC & Timber Inventory") }}</h3>
           <p>{{ _("Track solid oak slabs, walnut veneer sheets, tempered glass, and brushed brass hardware across warehouses, Work Orders, and supplier Purchase Orders.") }}</p>
-        </div>
-        <div class="sh-card">
-          <div class="sh-card-icon">🛠️</div>
+        </article>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
           <h3>{{ _("Site Installation QA & Snag Tracking") }}</h3>
           <p>{{ _("Enforce mandatory QA checklists before client handover, log site snag punchlists with severity & photos, and export branded PDF handover certificates.") }}</p>
-        </div>
-        <div class="sh-card">
-          <div class="sh-card-icon">✨</div>
+        </article>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path>
+            </svg>
+          </div>
           <h3>{{ _("Sahaab Flow Studio AI Copilot") }}</h3>
           <p>{{ _("Query projects, Blondel staircase geometry, cutlists, low-stock timber, open snags, and overdue client invoices across 20 audited read-only studio tools.") }}</p>
-        </div>
-        <div class="sh-card">
-          <div class="sh-card-icon">🏦</div>
+        </article>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
           <h3>{{ _("Project Accounting & Bank Reconciliation") }}</h3>
           <p>{{ _("Manage milestone deposits, multi-currency client invoices, supplier bills, and CSV bank statement reconciliation inside one clean ledger.") }}</p>
-        </div>
-        <div class="sh-card">
-          <div class="sh-card-icon">📱</div>
+        </article>
+        <article class="sh-card">
+          <div class="sh-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
           <h3>{{ _("Field Mobile App for Installers") }}</h3>
           <p>{{ _("Native Expo iOS & Android app for site supervisors and surveyors with room measurements, checklists, snags, approvals, and 41 languages with full RTL.") }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="sh-section alt" id="workflow">
+    <div class="sh-container">
+      <div class="sh-sec-head">
+        <span class="sh-sec-kicker">{{ _("How it works") }}</span>
+        <h2>{{ _("Four connected stages, zero handoff friction") }}</h2>
+        <p>{{ _("Every dimension captured on site flows straight into 3D CAD, material takeoffs, CNC work orders, and final installation sign-off.") }}</p>
+      </div>
+      <div class="sh-workflow-grid">
+        <div class="sh-workflow-card">
+          <span class="sh-workflow-badge">01</span>
+          <h3>{{ _("Capture the brief") }}</h3>
+          <p>{{ _("Log floor-to-floor rise, stairwell openings, photos, and client material preferences in a verified Site Survey.") }}</p>
+        </div>
+        <div class="sh-workflow-card">
+          <span class="sh-workflow-badge">02</span>
+          <h3>{{ _("Design precisely") }}</h3>
+          <p>{{ _("Configure parametric U-shape, straight, or spiral stairs in 3D or import .DXF/.DWG/.STEP files with live Blondel checks.") }}</p>
+        </div>
+        <div class="sh-workflow-card">
+          <span class="sh-workflow-badge">03</span>
+          <h3>{{ _("Present the proposal") }}</h3>
+          <p>{{ _("Generate instant timber, steel, and glass estimates with branded client quotations and interactive 3D approval revisions.") }}</p>
+        </div>
+        <div class="sh-workflow-card">
+          <span class="sh-workflow-badge">04</span>
+          <h3>{{ _("Coordinate delivery") }}</h3>
+          <p>{{ _("Release CNC cutlists to the woodshop, track finishing & stock capacity, and close site QA checklists on handover.") }}</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 41-Language & RTL Global Showcase -->
-  <section class="sh-section dark" id="languages">
+  <section class="sh-section linen" id="languages">
     <div class="sh-container">
       <div class="sh-sec-head">
-        <div class="sh-eyebrow" style="margin-bottom:12px">🌍 {{ _("41 Languages · Full RTL Support") }}</div>
-        <h2>{{ _("Run Your Interior Studio & Workshop in Your Team's Native Language") }}</h2>
-        <p>{{ _("Every screen — from the Browser 3D CAD Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting — switches cleanly across 41 languages including right-to-left Arabic and Persian. Click any language below to preview right now.") }}</p>
+        <span class="sh-sec-kicker">{{ _("41 Languages · Full RTL Support") }}</span>
+        <h2>{{ _("Run your studio and workshop in your team's native language") }}</h2>
+        <p>{{ _("Every screen — from 3D Stair Studio and Workshop Cutlists to Client Proposals, Mobile App, and Accounting — switches cleanly across 41 languages including right-to-left Arabic and Persian.") }}</p>
       </div>
       <div class="sh-lang-grid">
         {% for l in (sahaab_languages or []) %}
@@ -137,23 +321,25 @@
                   class="sh-lang-chip {% if l.code == (sf_lang or 'en') %}active{% endif %}"
                   onclick="window.sahaabSwitchWebsiteLanguage('{{ l.code }}')">
             <span>{{ l.native_name }}</span>
-            <span style="opacity:.65;font-size:11px">{{ l.code }}</span>
+            <span style="opacity:.58;font-size:11px">{{ l.code }}</span>
           </button>
         {% endfor %}
       </div>
     </div>
   </section>
 
-  <!-- Pricing Teaser -->
-  <section class="sh-section alt">
-    <div class="sh-container" style="text-align:center">
-      <h2 style="font-size:34px;margin:0 0 12px">{{ _("Ready to Unify 3D CAD and Your Studio ERP?") }}</h2>
-      <p style="color:var(--sh-muted);max-width:600px;margin:0 auto 26px">
-        {{ _("Launch an isolated Sahaab Studio workspace with preloaded sample villa staircase & furniture projects in under 60 seconds.") }}
-      </p>
-      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-        <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Start 14-Day Free Trial") }}</a>
-        <a href="/pricing" class="sh-btn sh-btn-dark">{{ _("View Plans & Pricing") }}</a>
+  <!-- Bottom CTA -->
+  <section class="sh-section">
+    <div class="sh-container">
+      <div class="sh-cta-box">
+        <h2>{{ _("Ready to unify 3D CAD and your studio ERP?") }}</h2>
+        <p>
+          {{ _("Launch an isolated Sahaab workspace with preloaded sample villa staircase & bespoke furniture projects in under 60 seconds.") }}
+        </p>
+        <div class="sh-hero-ctas">
+          <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Start free trial") }} <span aria-hidden="true">→</span></a>
+          <a href="/pricing" class="sh-btn sh-btn-outline">{{ _("View plans & pricing") }}</a>
+        </div>
       </div>
     </div>
   </section>
@@ -165,26 +351,147 @@
     (function () {
       const mount = document.getElementById("sh-hero-3d-canvas");
       const metricsEl = document.getElementById("sh-hero-metrics");
-      if (!mount || !window.SahaabCADStudio) return;
+      const shapeTxt = document.getElementById("sh-chip-shape-txt");
+      const stepsTxt = document.getElementById("sh-chip-steps-txt");
+      const widthTxt = document.getElementById("sh-chip-width-txt");
+      const matTxt = document.getElementById("sh-chip-material-txt");
+      const matSwatch = document.getElementById("sh-chip-swatch");
+      const matBtn = document.getElementById("sh-chip-material-btn");
+      const balTxt = document.getElementById("sh-chip-balustrade-txt");
+      const apDims = document.getElementById("sh-ap-dims");
+      const apMat = document.getElementById("sh-ap-mat");
+      const apEst = document.getElementById("sh-ap-estimate");
+
+      const FINISHES = [
+        { code: "MAT-WALNUT-32", short: "{{ _('Walnut') }}", full: "{{ _('American Walnut') }}", color: "#6b442a" },
+        { code: "MAT-OAK-40", short: "{{ _('White Oak') }}", full: "{{ _('European White Oak') }}", color: "#c69f73" },
+      ];
+      let finishIdx = 0;
+      let activePreset = "stair_u_shape";
+
+      const PRESET_META = {
+        stair_u_shape: {
+          label: "{{ _('U-Shape') }}",
+          steps: "{{ _('16 Steps') }}",
+          width: "1,000 mm",
+          balustrade: "{{ _('Glass Balustrade') }}",
+          dims: "3,250 mm total rise",
+          secondaryMat: "{{ _('Tempered Glass') }}",
+          baseEst: 14800,
+          spec: (matCode) => ({ floor_height_mm: 3250, width_mm: 1000, risers: 16, tread_material: matCode }),
+        },
+        stair_straight: {
+          label: "{{ _('Straight') }}",
+          steps: "{{ _('16 Steps') }}",
+          width: "1,050 mm",
+          balustrade: "{{ _('Dual Glass Guard') }}",
+          dims: "3,000 mm rise · 4,200 mm run",
+          secondaryMat: "{{ _('Tempered Glass') }}",
+          baseEst: 12400,
+          spec: (matCode) => ({ floor_height_mm: 3000, horizontal_run_mm: 4200, width_mm: 1050, risers: 16, tread_material: matCode }),
+        },
+        stair_spiral: {
+          label: "{{ _('Spiral') }}",
+          steps: "{{ _('15 Steps') }}",
+          width: "900 mm R",
+          balustrade: "{{ _('Steel Spindles') }}",
+          dims: "3,000 mm rise · 300° sweep",
+          secondaryMat: "{{ _('Matte Black Steel') }}",
+          baseEst: 16900,
+          spec: (matCode) => ({ floor_height_mm: 3000, width_mm: 900, risers: 15, total_angle_deg: 300, tread_material: matCode }),
+        },
+        dining_table: {
+          label: "{{ _('Dining Table') }}",
+          steps: "{{ _('42 mm Slab') }}",
+          width: "2,800 × 1,100 mm",
+          balustrade: "{{ _('Brass Plinth') }}",
+          dims: "2,800 × 1,100 × 750 mm",
+          secondaryMat: "{{ _('Brushed Brass') }}",
+          baseEst: 6400,
+          spec: (matCode) => ({ length_mm: 2800, width_mm: 1100, height_mm: 750, top_thickness_mm: 42, top_material: matCode }),
+        },
+        cabinet_wardrobe: {
+          label: "{{ _('Wardrobe') }}",
+          steps: "{{ _('4 Bays') }}",
+          width: "2,400 mm W",
+          balustrade: "{{ _('Brass Pulls') }}",
+          dims: "2,400 × 2,400 × 600 mm",
+          secondaryMat: "{{ _('Lacquered Carcass') }}",
+          baseEst: 8900,
+          spec: (matCode) => ({ length_mm: 2400, height_mm: 2400, depth_mm: 600, bays: 4, shelves: 4, door_material: matCode }),
+        },
+      };
+
+      function syncReadouts(metrics) {
+        const meta = PRESET_META[activePreset] || PRESET_META.stair_u_shape;
+        const fin = FINISHES[finishIdx];
+        if (shapeTxt) shapeTxt.textContent = meta.label;
+        if (stepsTxt) stepsTxt.textContent = meta.steps;
+        if (widthTxt) widthTxt.textContent = meta.width;
+        if (matTxt) matTxt.textContent = fin.short;
+        if (matSwatch) matSwatch.style.background = fin.color;
+        if (balTxt) balTxt.textContent = meta.balustrade;
+        if (apDims) apDims.textContent = meta.dims;
+        if (apMat) apMat.textContent = fin.full + " & " + meta.secondaryMat;
+
+        if (metrics && apEst) {
+          const matCost = Number(metrics.estimated_material_cost || 0);
+          const finishMult = fin.code === "MAT-WALNUT-32" ? 1.0 : 0.92;
+          const turnkey = matCost > 0
+            ? Math.round((meta.baseEst * 0.72 + matCost * 1.45) * finishMult / 100) * 100
+            : Math.round((meta.baseEst * finishMult) / 100) * 100;
+          apEst.textContent = "$" + turnkey.toLocaleString("en-US");
+        }
+        if (metrics && metricsEl) {
+          metricsEl.textContent =
+            `${metrics.part_count || 0} {{ _("parts") }} · ${metrics.board_area_sqm || 0} m² {{ _("timber") }} · ${metrics.glass_area_sqm || 0} m² {{ _("glass") }} · ${metrics.steel_length_m || 0} m {{ _("steel") }}`;
+        }
+      }
+
+      if (!mount || !window.SahaabCADStudio) {
+        syncReadouts(null);
+        return;
+      }
+
       try {
         const vp = window.SahaabCADStudio.createViewport(mount, {
           onChange: (st) => {
-            if (!metricsEl || !st.metrics) return;
-            const m = st.metrics;
-            metricsEl.textContent =
-              `${m.part_count || 0} {{ _("parts") }} · ${m.board_area_sqm || 0} m² {{ _("timber") }} · ${m.glass_area_sqm || 0} m² {{ _("glass") }} · ${m.steel_length_m || 0} m {{ _("steel") }}`;
+            if (st && st.metrics) syncReadouts(st.metrics);
           },
         });
-        vp.loadParametric("stair_straight", { floor_height_mm: 3000, horizontal_run_mm: 4200, width_mm: 1050, risers: 16 });
+
+        function applyPreset() {
+          const meta = PRESET_META[activePreset] || PRESET_META.stair_u_shape;
+          const fin = FINISHES[finishIdx];
+          vp.loadParametric(activePreset, meta.spec(fin.code));
+          if (typeof vp.selectById === "function") vp.selectById(null);
+          syncReadouts(null);
+        }
+
+        applyPreset();
+
         document.querySelectorAll("#sh-hero-presets .sh-hero-cad-tab").forEach((btn) => {
           btn.addEventListener("click", () => {
-            document.querySelectorAll("#sh-hero-presets .sh-hero-cad-tab").forEach((b) => b.classList.remove("active"));
+            document.querySelectorAll("#sh-hero-presets .sh-hero-cad-tab").forEach((b) => {
+              b.classList.remove("active");
+              b.setAttribute("aria-selected", "false");
+            });
             btn.classList.add("active");
-            vp.loadParametric(btn.dataset.preset, {});
+            btn.setAttribute("aria-selected", "true");
+            activePreset = btn.dataset.preset;
+            applyPreset();
           });
         });
+
+        if (matBtn) {
+          matBtn.addEventListener("click", () => {
+            finishIdx = (finishIdx + 1) % FINISHES.length;
+            applyPreset();
+          });
+        }
       } catch (e) {
         console.warn("Hero 3D preview fallback:", e);
+        syncReadouts(null);
       }
     })();
   </script>

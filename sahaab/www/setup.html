@@ -5,30 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ _("Sahaab Studio Setup") }}</title>
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: #141923; color: #1c1917; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .card { width: 100%; max-width: 580px; background: #ffffff; border-radius: 18px; padding: 32px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
-    .brand img { height: 34px; }
-    h1 { margin: 0 0 6px 0; font-size: 24px; color: #141923; }
-    p.sub { margin: 0 0 22px 0; font-size: 14px; color: #64748b; }
+    body { margin: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; background: #faf9f6; color: #181715; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .card { width: 100%; max-width: 580px; background: #ffffff; border: 1px solid #e8e4dc; border-radius: 20px; padding: 34px; box-shadow: 0 2px 6px rgba(24,23,21,0.03), 0 20px 52px rgba(24,23,21,0.06); }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .brand img { height: 30px; width: 30px; border-radius: 7px; }
+    .brand strong { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -0.03em; color: #181715; }
+    h1 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; margin: 0 0 8px 0; font-size: 25px; font-weight: 600; letter-spacing: -0.025em; color: #181715; }
+    p.sub { margin: 0 0 24px 0; font-size: 14px; color: #68645c; line-height: 1.6; }
     .field { margin-bottom: 14px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d6d0c4; border-radius: 9px; font-size: 14px; }
+    label { display: block; font-size: 12.5px; font-weight: 500; color: #2e2c28; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d7d1c5; border-radius: 10px; font-family: inherit; font-size: 14px; background: #ffffff; color: #181715; }
+    input:focus, select:focus { outline: none; border-color: #a86432; box-shadow: 0 0 0 3px rgba(168,100,50,0.12); }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .check { display: flex; align-items: center; gap: 8px; padding: 12px; background: #faf8f4; border: 1px solid #e5e0d6; border-radius: 10px; margin: 16px 0; font-size: 13px; }
-    .check input { width: auto; }
-    button { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #c58b4e; color: #111827; font-size: 15px; font-weight: 700; cursor: pointer; }
-    button:hover { background: #d9a063; }
+    .check { display: flex; align-items: flex-start; gap: 10px; padding: 13px; background: #faf9f6; border: 1px solid #e8e4dc; border-radius: 12px; margin: 18px 0; font-size: 13px; color: #2e2c28; line-height: 1.5; cursor: pointer; }
+    .check input { width: auto; margin-top: 2px; accent-color: #8c5327; }
+    button { width: 100%; padding: 12px 20px; border: none; border-radius: 999px; background: #181715; color: #ffffff; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; }
+    button:hover { background: #2e2c28; }
     .err { color: #b91c1c; font-size: 13px; margin-top: 10px; }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; border-radius: 16px; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="brand">
       <img src="/assets/sahaab/images/sahaab-mark.svg" alt="Sahaab" />
-      <strong style="font-size:18px;letter-spacing:.04em;color:#141923">SAHAAB STUDIO</strong>
+      <strong>sahaab</strong>
     </div>
     <h1>{{ _("Configure Your Interior & 3D CAD Studio") }}</h1>
     <p class="sub">{{ _("Set your studio identity, architectural units, and workspace language. Ready in 10 seconds.") }}</p>

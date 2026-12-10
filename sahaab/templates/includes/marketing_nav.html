@@ -2,30 +2,63 @@
   <div class="sh-container sh-nav-inner">
     <a href="/" class="sh-brand-link">
       <img src="/assets/sahaab/images/sahaab-mark.svg" alt="Sahaab" />
-      <span>SAHAAB</span>
+      <span>sahaab</span>
     </a>
-    <nav class="sh-nav-links">
-      <a href="/#cad-studio">{{ _("3D CAD Studio") }}</a>
-      <a href="/#solutions">{{ _("Solutions") }}</a>
-      <a href="/#languages">{{ _("41 Languages") }}</a>
+
+    <nav class="sh-nav-links" aria-label="{{ _('Primary Navigation') }}">
+      <a href="/#solutions">{{ _("Platform") }}</a>
+      <a href="/#cad-studio">{{ _("Stair Studio") }}</a>
+      <a href="/#workflow">{{ _("How it works") }}</a>
       <a href="/pricing">{{ _("Pricing") }}</a>
-      <a href="/contact">{{ _("Contact") }}</a>
     </nav>
+
     <div class="sh-nav-actions">
-      <select id="sh-web-lang-switcher" class="sh-lang-select" aria-label="{{ _('Language') }}">
+      <div class="sh-lang-wrap">
+        <select id="sh-web-lang-switcher" class="sh-lang-select" aria-label="{{ _('Language') }}">
+          {% for l in (sahaab_languages or []) %}
+            <option value="{{ l.code }}" {% if l.code == (sf_lang or 'en') %}selected{% endif %}>{{ l.native_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <a href="/login" class="sh-nav-signin">{{ _("Sign in") }}</a>
+      <a href="/start-trial" class="sh-btn sh-btn-primary sh-btn-sm">{{ _("Start free trial") }}</a>
+    </div>
+
+    <button type="button"
+            id="sh-nav-toggle"
+            class="sh-nav-toggle"
+            aria-label="{{ _('Toggle navigation menu') }}"
+            aria-expanded="false"
+            aria-controls="sh-mobile-drawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div id="sh-mobile-drawer" class="sh-mobile-drawer">
+    <nav class="sh-mobile-nav-list" aria-label="{{ _('Mobile Navigation') }}">
+      <a href="/#solutions">{{ _("Platform") }}</a>
+      <a href="/#cad-studio">{{ _("Stair Studio") }}</a>
+      <a href="/#workflow">{{ _("How it works") }}</a>
+      <a href="/pricing">{{ _("Pricing") }}</a>
+      <a href="/contact">{{ _("Book a walkthrough") }}</a>
+    </nav>
+    <div class="sh-mobile-drawer-foot">
+      <select id="sh-web-lang-switcher-mobile" class="sh-lang-select" aria-label="{{ _('Language') }}">
         {% for l in (sahaab_languages or []) %}
           <option value="{{ l.code }}" {% if l.code == (sf_lang or 'en') %}selected{% endif %}>{{ l.native_name }}</option>
         {% endfor %}
       </select>
-      <a href="/login" class="sh-btn sh-btn-outline">{{ _("Sign In") }}</a>
-      <a href="/start-trial" class="sh-btn sh-btn-primary">{{ _("Start Free Trial") }}</a>
+      <a href="/login" class="sh-btn sh-btn-outline" style="width:100%">{{ _("Sign in") }}</a>
+      <a href="/start-trial" class="sh-btn sh-btn-primary" style="width:100%">{{ _("Start free trial") }}</a>
     </div>
   </div>
 </header>
 <script>
   (function () {
-    const sel = document.getElementById("sh-web-lang-switcher");
-    if (!sel) return;
     window.sahaabSwitchWebsiteLanguage = function (code) {
       if (!code) return;
       document.cookie = "preferred_language=" + encodeURIComponent(code) + "; path=/; max-age=31536000; SameSite=Lax";
@@ -33,8 +66,33 @@
       u.searchParams.set("_lang", code);
       window.location.href = u.toString();
     };
-    sel.addEventListener("change", function () {
-      window.sahaabSwitchWebsiteLanguage(this.value);
+    ["sh-web-lang-switcher", "sh-web-lang-switcher-mobile"].forEach(function (id) {
+      const sel = document.getElementById(id);
+      if (sel) {
+        sel.addEventListener("change", function () {
+          window.sahaabSwitchWebsiteLanguage(this.value);
+        });
+      }
     });
+    const toggle = document.getElementById("sh-nav-toggle");
+    const drawer = document.getElementById("sh-mobile-drawer");
+    if (toggle && drawer) {
+      toggle.addEventListener("click", function () {
+        const open = drawer.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      drawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          drawer.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && drawer.classList.contains("is-open")) {
+          drawer.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
   })();
 </script>

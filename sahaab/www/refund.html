@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ _("Refund Policy — Sahaab") }}</title>
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
-  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261209" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261210" />
 </head>
 <body class="sh-web">
   {% include "sahaab/templates/includes/marketing_nav.html" %}
-  <div class="sh-container" style="max-width:820px;padding:48px 24px">
-    <h1>{{ _("Refund Policy") }}</h1>
-    <p>{{ _("Every new Sahaab workspace includes a full 14-day free trial with no credit card required.") }}</p>
-    <p>{{ _("If you subscribe to a paid plan and request a refund within 14 days of your initial paid charge, contact billing@sahaab.app for a full refund.") }}</p>
+  <div class="sh-container">
+    <article class="sh-prose">
+      <h1>{{ _("Refund Policy") }}</h1>
+      <p>{{ _("Every new Sahaab workspace includes a full 14-day free trial with no credit card required.") }}</p>
+      <p>{{ _("If you subscribe to a paid plan and request a refund within 14 days of your initial paid charge, contact billing@sahaab.app for a full refund.") }}</p>
+    </article>
   </div>
   {% include "sahaab/templates/includes/marketing_footer.html" %}
 </body>

@@ -23,10 +23,10 @@ brand_html = (
 email_brand_image = "assets/sahaab/images/sahaab-mark.png"
 welcome_email = "sahaab.website.get_welcome_email_subject"
 
-app_include_css = ["/assets/sahaab/css/sahaab-desk.css?v=20261209"]
+app_include_css = ["/assets/sahaab/css/sahaab-desk.css?v=20261210"]
 app_include_js = [
-    "/assets/sahaab/js/sahaab-desk.js?v=20261209",
-    "/assets/sahaab/js/sahaab-forms.js?v=20261209",
+    "/assets/sahaab/js/sahaab-desk.js?v=20261210",
+    "/assets/sahaab/js/sahaab-forms.js?v=20261210",
 ]
 app_license = "MIT"
 
