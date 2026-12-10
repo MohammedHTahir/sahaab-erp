@@ -1186,3 +1186,523 @@ h1, h2, h3, h4 {
     padding: 36px 20px;
   }
 }
+
+
+/* ==================== CHUNKY EDITORIAL SHOWCASE & SEHAFLOW-STYLE SECTIONS ==================== */
+.sh-showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sh-showcase-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-xl);
+  padding: 22px;
+  box-shadow: var(--sh-shadow-card);
+}
+
+.sh-showcase-row.is-reversed .sh-showcase-media {
+  order: 2;
+}
+
+.sh-showcase-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--sh-border);
+  background: var(--sh-linen);
+  aspect-ratio: 16 / 9;
+}
+
+.sh-showcase-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sh-showcase-row:hover .sh-showcase-media img {
+  transform: scale(1.025);
+}
+
+.sh-showcase-badge {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(24, 23, 21, 0.78);
+  color: #faf9f6;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+
+.sh-showcase-copy {
+  padding: 8px 12px;
+}
+
+.sh-showcase-num {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sh-walnut);
+  background: var(--sh-walnut-tint);
+  border: 1px solid #eedcc7;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.sh-showcase-copy h3 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.sh-showcase-copy p {
+  font-size: 14.5px;
+  color: var(--sh-muted);
+  margin: 0 0 16px;
+}
+
+.sh-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sh-check-list li {
+  position: relative;
+  padding-inline-start: 22px;
+  font-size: 13.5px;
+  color: var(--sh-ink-soft);
+}
+
+.sh-check-list li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  color: var(--sh-sage);
+  font-weight: 700;
+}
+
+.sh-metric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sh-border);
+}
+
+.sh-metric-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sh-ink);
+  background: var(--sh-linen);
+  border: 1px solid var(--sh-border);
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+/* Interactive Role Tabs */
+.sh-role-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.sh-role-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--sh-border-strong);
+  background: var(--sh-surface);
+  color: var(--sh-muted);
+  font-family: var(--sh-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sh-role-tab:hover {
+  border-color: var(--sh-ink);
+  color: var(--sh-ink);
+}
+
+.sh-role-tab.is-active {
+  background: var(--sh-ink);
+  border-color: var(--sh-ink);
+  color: #faf9f6;
+}
+
+.sh-role-panel {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-xl);
+  padding: 32px;
+  box-shadow: var(--sh-shadow-card);
+}
+
+.sh-role-panel.is-active {
+  display: grid;
+}
+
+.sh-role-panel h3 {
+  font-size: 24px;
+  margin: 10px 0 12px;
+}
+
+.sh-role-panel p {
+  font-size: 14.5px;
+  color: var(--sh-muted);
+  margin: 0 0 20px;
+}
+
+.sh-role-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sh-role-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--sh-canvas);
+  border: 1px solid var(--sh-border);
+}
+
+.sh-role-card strong {
+  display: block;
+  font-size: 14px;
+  color: var(--sh-ink);
+  margin-bottom: 4px;
+}
+
+.sh-role-card span {
+  font-size: 13px;
+  color: var(--sh-muted);
+}
+
+/* Interactive Sahaab Flow AI Section */
+.sh-ai-box {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 28px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-xl);
+  padding: 28px;
+  box-shadow: var(--sh-shadow-frame);
+}
+
+.sh-ai-prompts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.sh-ai-prompt-btn {
+  text-align: start;
+  padding: 13px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--sh-border);
+  background: var(--sh-canvas);
+  color: var(--sh-ink);
+  font-family: var(--sh-font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sh-ai-prompt-btn:hover {
+  border-color: var(--sh-walnut);
+  background: var(--sh-walnut-tint);
+}
+
+.sh-ai-prompt-btn.is-active {
+  background: var(--sh-ink);
+  border-color: var(--sh-ink);
+  color: #faf9f6;
+}
+
+.sh-ai-terminal {
+  background: #181715;
+  color: #f4f1ea;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 310px;
+}
+
+.sh-ai-term-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  color: #c79253;
+  font-weight: 600;
+}
+
+.sh-ai-tool-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(199, 146, 83, 0.16);
+  border: 1px solid rgba(199, 146, 83, 0.35);
+  color: #f3d2a8;
+  margin-bottom: 12px;
+}
+
+.sh-ai-answer {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #f4f1ea;
+  white-space: pre-line;
+}
+
+/* 6-Stage Lifecycle Timeline */
+.sh-lifecycle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sh-lifecycle-card {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-lg);
+  padding: 24px;
+  box-shadow: var(--sh-shadow-card);
+}
+
+.sh-lifecycle-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--sh-walnut-tint);
+  border: 1px solid #eedcc7;
+  color: var(--sh-walnut);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.sh-lifecycle-card h4 {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+}
+
+.sh-lifecycle-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--sh-muted);
+}
+
+/* 4-Column Specification Matrix */
+.sh-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sh-matrix-col {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-lg);
+  padding: 22px;
+}
+
+.sh-matrix-col h4 {
+  font-size: 15px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sh-border);
+  color: var(--sh-walnut);
+}
+
+.sh-matrix-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sh-matrix-col li {
+  font-size: 13px;
+  color: var(--sh-ink-soft);
+  padding-inline-start: 16px;
+  position: relative;
+}
+
+.sh-matrix-col li::before {
+  content: "•";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--sh-oak);
+  font-weight: 700;
+}
+
+/* Before / After Comparison */
+.sh-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sh-compare-card {
+  border-radius: var(--sh-radius-xl);
+  padding: 28px;
+  border: 1px solid var(--sh-border);
+  background: var(--sh-surface);
+}
+
+.sh-compare-card.is-after {
+  border-color: var(--sh-sage-border);
+  background: linear-gradient(180deg, #ffffff 0%, #f5fbf7 100%);
+}
+
+.sh-compare-card h3 {
+  margin: 8px 0 14px;
+  font-size: 20px;
+}
+
+.sh-compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--sh-ink-soft);
+}
+
+/* Multilingual Pillars */
+.sh-lang-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.sh-lang-pillar {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-lg);
+  padding: 20px;
+}
+
+.sh-lang-pillar h4 {
+  margin: 6px 0 8px;
+  font-size: 15.5px;
+}
+
+.sh-lang-pillar p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--sh-muted);
+}
+
+/* FAQ Accordion */
+.sh-faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sh-faq-item {
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-md);
+  padding: 0;
+  overflow: hidden;
+}
+
+.sh-faq-item summary {
+  padding: 18px 22px;
+  font-family: var(--sh-font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--sh-ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.sh-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sh-faq-item summary::after {
+  content: "+";
+  font-size: 20px;
+  color: var(--sh-walnut);
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.sh-faq-item[open] summary::after {
+  content: "−";
+}
+
+.sh-faq-body {
+  padding: 0 22px 18px;
+  font-size: 14px;
+  color: var(--sh-muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  .sh-showcase-row,
+  .sh-role-panel,
+  .sh-ai-box,
+  .sh-lifecycle-grid,
+  .sh-matrix-grid,
+  .sh-compare-grid,
+  .sh-lang-pillars {
+    grid-template-columns: 1fr;
+  }
+  .sh-showcase-row.is-reversed .sh-showcase-media {
+    order: 0;
+  }
+}
