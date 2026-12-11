@@ -143,6 +143,11 @@ def get_overdue_invoices(ctx: ToolContext, limit: int = 20) -> dict:
     return _run_guarded(ctx, studio_tools.get_overdue_invoices, limit=limit)
 
 
+@tool(name="sahaab_generate_parametric_cad_design", description="Convert a natural-language staircase, table, wardrobe, or acoustic slat request into a validated 3D CAD preset, Blondel check, and direct 3D CAD Studio launch link.")
+def generate_parametric_cad_design(ctx: ToolContext, prompt: str) -> dict:
+    return _run_guarded(ctx, studio_tools.generate_parametric_cad_design, prompt=prompt)
+
+
 ALL_NATIVE_TOOLS = [
     search_design_projects,
     get_design_revision_details,
@@ -164,4 +169,5 @@ ALL_NATIVE_TOOLS = [
     validate_staircase_geometry,
     estimate_material_takeoff,
     get_overdue_invoices,
+    generate_parametric_cad_design,
 ]

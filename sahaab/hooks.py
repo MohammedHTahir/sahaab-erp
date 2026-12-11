@@ -83,6 +83,7 @@ sahaab_flow_tools = [
     "sahaab.flow.tools.validate_staircase_geometry",
     "sahaab.flow.tools.estimate_material_takeoff",
     "sahaab.flow.tools.get_overdue_invoices",
+    "sahaab.flow.tools.generate_parametric_cad_design",
 ]
 
 flow_agents = ["sahaab.flow.agents.get_agents"]

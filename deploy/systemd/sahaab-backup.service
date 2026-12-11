@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly Sahaab & Frappe Bench Backup
+After=network-online.target mariadb.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/frappe/medflow-bench/apps/sahaab/deploy/scripts/backup-sahaab.sh
+EnvironmentFile=-/home/frappe/sahaab-control-plane.env
+Nice=15
+IOSchedulingClass=idle

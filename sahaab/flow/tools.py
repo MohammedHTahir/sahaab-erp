@@ -400,3 +400,10 @@ def get_overdue_invoices(limit: int = 20) -> dict:
     )
     _audit("get_overdue_invoices", {}, len(rows))
     return {"overdue_invoices": rows, "count": len(rows)}
+
+
+def generate_parametric_cad_design(prompt: str) -> dict:
+    """Generate a validated 3D parametric staircase/furniture/wardrobe spec & Studio launch link from natural language."""
+    from sahaab.api.prompt_cad import parse_prompt_to_cad_spec
+
+    return parse_prompt_to_cad_spec(prompt, use_llm=False)

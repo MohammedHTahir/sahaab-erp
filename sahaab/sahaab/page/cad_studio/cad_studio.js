@@ -274,6 +274,27 @@ class SahaabCADStudioPage {
     this.bindKeyboard();
     this.renderParametricForm();
 
+    // Check if launched from Sahaab Flow AI with ?ai_preset=...&ai_spec=...
+    const urlParams = new URLSearchParams(window.location.search);
+    const aiPreset = urlParams.get("ai_preset");
+    const aiSpecRaw = urlParams.get("ai_spec");
+    if (aiPreset && SAHAAB_PRESET_SCHEMAS[aiPreset]) {
+      this.currentPreset = aiPreset;
+      let parsedSpec = {};
+      try { parsedSpec = JSON.parse(aiSpecRaw || "{}"); } catch (e) {}
+      this.currentSpec = { ...SAHAAB_PRESET_SCHEMAS[aiPreset].defaults, ...parsedSpec };
+      const pSel = this.root.querySelector("#cad-preset-select");
+      if (pSel) pSel.value = aiPreset;
+      const aiMarkup = urlParams.get("ai_markup");
+      const mInp = this.root.querySelector("#cad-markup-pct");
+      if (aiMarkup && mInp) mInp.value = aiMarkup;
+      this.renderParametricForm();
+      this.viewport.loadParametric(this.currentPreset, this.currentSpec);
+      this.validateStair();
+      this.updateStatusPill(__("Loaded from Sahaab Flow AI"));
+      return;
+    }
+
     if (this.bootstrap.active_revision && this.bootstrap.active_revision.scene_json) {
       try {
         const snap = JSON.parse(this.bootstrap.active_revision.scene_json);
@@ -320,6 +341,12 @@ class SahaabCADStudioPage {
               <option value="stl">${__("3D Print / CNC .STL")}</option>
               <option value="obj">${__("Wavefront .OBJ")}</option>
             </select>
+            <button class="sahaab-cad-btn" id="cad-cnc-nest-btn" title="${__("Optimize 2D CNC Sheet Nesting & Export Nested .DXF")}">
+              🧩 ${__("CNC Nesting")}
+            </button>
+            <button class="sahaab-cad-btn" id="cad-share-review-btn" title="${__("Generate Shareable Client 3D Review & E-Sign Link")}">
+              🔗 ${__("Share 3D Review")}
+            </button>
             <button class="sahaab-cad-btn primary" id="cad-save-rev">
               💾 ${__("Save Revision & Cutlist")}
             </button>
@@ -372,6 +399,15 @@ class SahaabCADStudioPage {
               <button class="sahaab-cad-tab" data-tab="library">${__("Assets")}</button>
             </div>
             <div class="sahaab-cad-pane active" data-pane="parametric">
+              <div style="background:#f8f5ef;border:1px solid #e5dfd3;border-radius:10px;padding:9px 10px;margin-bottom:10px">
+                <label style="display:block;font-size:11px;font-weight:700;color:#8c5327;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">
+                  ✦ ${__("Flow AI Prompt-to-3D")}
+                </label>
+                <div style="display:flex;gap:5px">
+                  <input type="text" id="cad-ai-prompt" placeholder="${__("e.g. 3300mm U-shape walnut stair...")}" style="flex:1;min-width:0;font-size:11.5px;padding:5px 8px;border:1px solid #dfd9cd;border-radius:7px;background:#fff" />
+                  <button type="button" class="sahaab-cad-btn primary" id="cad-ai-run" style="padding:5px 9px;font-size:11px;white-space:nowrap">${__("Build")}</button>
+                </div>
+              </div>
               <div class="sahaab-field">
                 <label>${__("Architectural Preset")}</label>
                 <select id="cad-preset-select">
@@ -635,6 +671,19 @@ class SahaabCADStudioPage {
 
     // Save Revision & Cutlist
     this.root.querySelector("#cad-save-rev").addEventListener("click", () => this.saveRevisionDialog());
+
+    // 2D CNC Sheet Nesting & Nested .DXF Exporter
+    this.root.querySelector("#cad-cnc-nest-btn").addEventListener("click", () => this.openCncNestingDialog());
+
+    // Shareable Client 3D Review & E-Sign Portal Link
+    this.root.querySelector("#cad-share-review-btn").addEventListener("click", () => this.openShareReviewDialog());
+
+    // Flow AI Prompt-to-3D Bar
+    const runAiPrompt = () => this.runPromptTo3D();
+    this.root.querySelector("#cad-ai-run").addEventListener("click", runAiPrompt);
+    this.root.querySelector("#cad-ai-prompt").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); runAiPrompt(); }
+    });
 
     // 1-Click Generate BOM & Quotation
     this.root.querySelector("#cad-gen-erp").addEventListener("click", () => this.generateERPBridge());
@@ -1172,5 +1221,188 @@ class SahaabCADStudioPage {
       },
     });
     d.show();
+  }
+
+  async runPromptTo3D() {
+    const inp = this.root.querySelector("#cad-ai-prompt");
+    const btn = this.root.querySelector("#cad-ai-run");
+    const prompt = (inp?.value || "").trim();
+    if (!prompt) {
+      frappe.show_alert({ message: __("Type a design brief like '3300mm U-shape walnut staircase'"), indicator: "orange" });
+      return;
+    }
+    btn.disabled = true;
+    this.updateStatusPill(__("Flow AI generating 3D geometry..."));
+    try {
+      const r = await frappe.call({
+        method: "sahaab.api.prompt_cad.generate_cad_from_prompt",
+        type: "POST",
+        args: { prompt },
+      });
+      const res = r.message || {};
+      if (res.preset && SAHAAB_PRESET_SCHEMAS[res.preset]) {
+        this.currentPreset = res.preset;
+        this.currentSpec = { ...SAHAAB_PRESET_SCHEMAS[res.preset].defaults, ...(res.spec || {}) };
+        const pSel = this.root.querySelector("#cad-preset-select");
+        if (pSel) pSel.value = res.preset;
+        const mInp = this.root.querySelector("#cad-markup-pct");
+        if (res.markup_pct && mInp) mInp.value = res.markup_pct;
+        this.renderParametricForm();
+        this.viewport.loadParametric(this.currentPreset, this.currentSpec);
+        this.validateStair();
+        this.updateStatusPill(__("AI Generated: {0}", [res.title || res.preset]));
+        frappe.show_alert({ message: res.summary || __("3D model generated!"), indicator: "green" });
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async openShareReviewDialog() {
+    if (!this.lastRevision) {
+      const schema = SAHAAB_PRESET_SCHEMAS[this.currentPreset] || { label: "3D Studio Design", category: "Staircase" };
+      await this.persistRevision({
+        revision_label: `Client Review — ${schema.label}`,
+        new_project_title: schema.label,
+        new_project_category: schema.category,
+      });
+    }
+    const r = await frappe.call({
+      method: "sahaab.api.client_review.create_client_review_link",
+      type: "POST",
+      args: { revision_name: this.lastRevision },
+    });
+    const info = r.message || {};
+    const reviewUrl = info.review_url || "";
+    const d = new frappe.ui.Dialog({
+      title: __("Shareable Client 3D Review & E-Sign Link"),
+      fields: [
+        {
+          fieldtype: "HTML",
+          options: `
+            <p style="font-size:13px;color:#5b574f;margin:0 0 10px">
+              ${__("Clients can orbit the live 3D model in any browser, inspect finishes, and digitally sign & approve without logging in.")}
+            </p>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+              <input type="text" id="sh-rev-link-inp" readonly value="${frappe.utils.escape_html(reviewUrl)}" style="flex:1;padding:8px 10px;border:1px solid #dfd9cd;border-radius:8px;font-size:12.5px;background:#faf9f6" />
+              <button type="button" class="btn btn-default btn-sm" id="sh-rev-copy-btn">${__("Copy")}</button>
+              <a href="${frappe.utils.escape_html(reviewUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${__("Open ↗")}</a>
+            </div>
+          `,
+        },
+        {
+          fieldname: "client_email",
+          fieldtype: "Data",
+          label: __("Email This 3D Review Link Directly to Client (optional)"),
+          options: "Email",
+          description: __("Sent automatically via your configured Resend studio email."),
+        },
+      ],
+      primary_action_label: __("Send Email to Client"),
+      primary_action: async (vals) => {
+        if (!vals.client_email) {
+          d.hide();
+          return;
+        }
+        const sr = await frappe.call({
+          method: "sahaab.api.client_review.create_client_review_link",
+          type: "POST",
+          args: { revision_name: this.lastRevision, send_email: 1, client_email: vals.client_email },
+        });
+        frappe.show_alert({
+          message: sr.message?.emailed ? __("3D Review invitation emailed to {0}", [vals.client_email]) : __("Link ready (SMTP skipped)"),
+          indicator: "green",
+        });
+        d.hide();
+      },
+    });
+    d.show();
+    d.$wrapper.find("#sh-rev-copy-btn").on("click", () => {
+      navigator.clipboard?.writeText(reviewUrl);
+      frappe.show_alert({ message: __("Client 3D Review link copied!"), indicator: "green" });
+    });
+  }
+
+  openCncNestingDialog() {
+    const { rows } = this.viewport.getCutlistAndMetrics();
+    if (!rows || !rows.length) {
+      frappe.msgprint(__("No cutlist parts available yet."));
+      return;
+    }
+    let lastDxf = "";
+    const d = new frappe.ui.Dialog({
+      title: __("2D CNC Sheet Nesting Optimizer & Nested .DXF"),
+      size: "extra-large",
+      fields: [
+        {
+          fieldname: "sheet_preset",
+          fieldtype: "Select",
+          label: __("Stock Sheet Size (mm)"),
+          options: "2440 x 1220 (Standard 8×4 ft)\n3050 x 1220 (10×4 ft)\n2800 x 2070 (Euro Board)\n3210 x 2250 (Jumbo Glass)",
+          default: "2440 x 1220 (Standard 8×4 ft)",
+        },
+        { fieldtype: "Column Break" },
+        { fieldname: "kerf_mm", fieldtype: "Float", label: __("CNC Bit / Saw Kerf (mm)"), default: 3.2 },
+        { fieldtype: "Column Break" },
+        { fieldname: "allow_rotation", fieldtype: "Check", label: __("Allow 90° Grain Rotation"), default: 1 },
+        { fieldtype: "Section Break" },
+        { fieldname: "nesting_html", fieldtype: "HTML" },
+      ],
+      primary_action_label: __("Run Nesting Optimizer"),
+      primary_action: async (vals) => {
+        const dims = (vals.sheet_preset || "2440 x 1220").split("(")[0].split("x").map((s) => Number(s.trim()));
+        const r = await frappe.call({
+          method: "sahaab.api.cnc_nesting.optimize_cnc_nesting",
+          type: "POST",
+          freeze: true,
+          freeze_message: __("Optimizing 2D CNC sheet nesting..."),
+          args: {
+            cutlist_json: JSON.stringify(rows),
+            sheet_length_mm: dims[0] || 2440,
+            sheet_width_mm: dims[1] || 1220,
+            kerf_mm: Number(vals.kerf_mm || 3.2),
+            allow_rotation: vals.allow_rotation ? 1 : 0,
+          },
+        });
+        const res = r.message || {};
+        lastDxf = res.dxf_content || "";
+        const sheetsHtml = (res.sheets || []).map((s) => `
+          <div style="background:#ffffff;border:1px solid #e4dfd5;border-radius:12px;padding:12px;margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px">
+              <strong>${__("Sheet #{0}", [s.sheet_index])} · ${frappe.utils.escape_html(s.material)} (${s.thickness_mm} mm)</strong>
+              <span style="color:#2f6f4e;font-weight:600">${s.part_count} ${__("parts")} · ${s.utilization_pct}% ${__("used")} (${s.waste_pct}% ${__("waste")})</span>
+            </div>
+            ${s.svg}
+          </div>
+        `).join("");
+        const oversizedNote = (res.oversized_parts || []).length
+          ? `<div style="padding:10px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e;font-size:12px;margin-bottom:12px">
+              ⚠️ ${__("{0} oversized linear/long part(s) exceed selected sheet size (e.g. long stringers — cut from bar stock or choose a larger sheet).", [res.oversized_parts.length])}
+            </div>`
+          : "";
+        d.fields_dict.nesting_html.$wrapper.html(`
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#faf9f6;border:1px solid #e4dfd5;border-radius:12px;padding:12px 14px;margin-bottom:12px">
+            <div style="font-size:13px">
+              <b>${res.total_sheets || 0}</b> ${__("sheets")} · <b>${res.total_parts_nested || 0}</b> ${__("parts nested")} ·
+              ${__("Avg Utilization")}: <b style="color:#2f6f4e">${res.overall_utilization_pct || 0}%</b>
+            </div>
+            ${lastDxf ? `<button type="button" class="btn btn-primary btn-sm" id="sh-dl-nested-dxf">⬇ ${__("Download Nested CNC .DXF")}</button>` : ""}
+          </div>
+          ${oversizedNote}
+          ${sheetsHtml || `<div style="color:#64748b;font-size:13px">${__("No sheet-sized panels nested for this sheet dimension.")}</div>`}
+        `);
+        d.fields_dict.nesting_html.$wrapper.find("#sh-dl-nested-dxf").on("click", () => {
+          const blob = new Blob([lastDxf], { type: "application/dxf" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `sahaab-cnc-nested-${Date.now()}.dxf`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+      },
+    });
+    d.show();
+    // Auto-run once immediately with standard 2440x1220 sheet
+    setTimeout(() => d.get_primary_btn().trigger("click"), 120);
   }
 }

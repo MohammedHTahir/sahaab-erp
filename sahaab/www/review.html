@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="{{ sf_lang or 'en' }}" dir="{{ 'rtl' if sf_is_rtl else 'ltr' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ _("Interactive 3D Design Review & E-Sign — Sahaab") }}</title>
+  <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261211" />
+  <style>
+    .sh-rev-shell { max-width: 1320px; margin: 0 auto; padding: 24px 20px 56px; }
+    .sh-rev-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+    .sh-rev-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.9fr); gap: 22px; align-items: start; }
+    .sh-rev-stage-card { background: #ffffff; border: 1px solid var(--sh-border); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(24,23,21,.045); }
+    .sh-rev-stage-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--sh-border); background: var(--sh-linen); }
+    .sh-rev-canvas { width: 100%; height: 540px; position: relative; background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f4f1ea 100%); }
+    .sh-rev-side { background: #ffffff; border: 1px solid var(--sh-border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(24,23,21,.045); }
+    .sh-rev-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 18px; }
+    .sh-rev-kpi { background: var(--sh-canvas); border: 1px solid var(--sh-border); border-radius: 12px; padding: 10px 12px; }
+    .sh-rev-kpi small { display: block; font-size: 11px; color: var(--sh-muted); text-transform: uppercase; letter-spacing: .04em; }
+    .sh-rev-kpi strong { font-size: 15px; color: var(--sh-ink); font-variant-numeric: tabular-nums; }
+    .sh-rev-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+    .sh-rev-swatch { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: var(--sh-canvas); border: 1px solid var(--sh-border); font-size: 12px; color: var(--sh-ink); }
+    .sh-rev-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+    .sh-rev-signed { background: #ecf6f0; border: 1px solid #cbe5d6; border-radius: 14px; padding: 16px; color: #1d4e34; }
+    .sh-rev-btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sh-rev-mini { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--sh-border); background: #ffffff; color: var(--sh-ink); font-size: 12px; font-weight: 500; cursor: pointer; }
+    .sh-rev-mini:hover { background: var(--sh-canvas); }
+    @media (max-width: 960px) {
+      .sh-rev-grid { grid-template-columns: 1fr; }
+      .sh-rev-canvas { height: 390px; }
+    }
+  </style>
+</head>
+<body class="sh-web">
+  {% include "sahaab/templates/includes/marketing_nav.html" %}
+
+  <div class="sh-rev-shell">
+    <div id="rev-loading" style="text-align:center;padding:64px 20px;color:var(--sh-muted)">
+      {{ _("Loading interactive 3D architectural model...") }}
+    </div>
+
+    <div id="rev-error" style="display:none;max-width:540px;margin:48px auto;background:#fef2f2;border:1px solid #fecaca;border-radius:16px;padding:24px;color:#991b1b;text-align:center"></div>
+
+    <div id="rev-main" style="display:none">
+      <div class="sh-rev-head">
+        <div>
+          <span class="sh-sec-kicker" id="rev-studio-kicker">Sahaab Studio</span>
+          <h1 style="margin:6px 0 4px;font-size:28px;line-height:1.2" id="rev-title">...</h1>
+          <div style="font-size:13.5px;color:var(--sh-muted)" id="rev-subtitle">...</div>
+        </div>
+        <div id="rev-status-badge" style="font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:999px;background:#fdf6e5;border:1px solid #efe0b8;color:#966218"></div>
+      </div>
+
+      <div class="sh-rev-grid">
+        <!-- Live Interactive 3D CAD Viewport -->
+        <div class="sh-rev-stage-card">
+          <div class="sh-rev-stage-bar">
+            <div class="sh-rev-btn-row">
+              <button type="button" class="sh-rev-mini" data-rview="iso">{{ _("3D Iso") }}</button>
+              <button type="button" class="sh-rev-mini" data-rview="front">{{ _("Front") }}</button>
+              <button type="button" class="sh-rev-mini" data-rview="right">{{ _("Side") }}</button>
+              <button type="button" class="sh-rev-mini" data-rview="top">{{ _("Plan") }}</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sh-muted)">
+              <label for="rev-explode" style="margin:0;font-weight:600">{{ _("Explode") }}</label>
+              <input type="range" id="rev-explode" min="0" max="100" value="0" style="width:90px;accent-color:var(--sh-walnut)" />
+            </div>
+          </div>
+          <div class="sh-rev-canvas" id="rev-3d-canvas"></div>
+          <div style="padding:10px 16px;border-top:1px solid var(--sh-border);font-size:12px;color:var(--sh-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <span>{{ _("Drag to orbit · Scroll to zoom · Right-drag to pan") }}</span>
+            <span id="rev-dims-foot"></span>
+          </div>
+        </div>
+
+        <!-- Client Specification Summary & E-Sign Approval Card -->
+        <aside class="sh-rev-side">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--sh-walnut)">
+            {{ _("Design Specification & Estimate") }}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-bottom:14px;border-bottom:1px solid var(--sh-border)">
+            <span style="font-size:13.5px;color:var(--sh-muted)">{{ _("Estimated Total") }}</span>
+            <strong id="rev-price" style="font-size:26px;color:var(--sh-ink);font-variant-numeric:tabular-nums">—</strong>
+          </div>
+
+          <div class="sh-rev-kpis">
+            <div class="sh-rev-kpi"><small>{{ _("Overall Size") }}</small><strong id="rev-kpi-bbox">—</strong></div>
+            <div class="sh-rev-kpi"><small>{{ _("3D Components") }}</small><strong id="rev-kpi-parts">—</strong></div>
+            <div class="sh-rev-kpi"><small>{{ _("Timber / Board") }}</small><strong id="rev-kpi-wood">—</strong></div>
+            <div class="sh-rev-kpi"><small>{{ _("Glass & Metal") }}</small><strong id="rev-kpi-gm">—</strong></div>
+          </div>
+
+          <div style="font-size:12px;font-weight:600;color:var(--sh-ink)">{{ _("Selected Finishes") }}</div>
+          <div class="sh-rev-swatches" id="rev-swatches"></div>
+
+          <div id="rev-signed-box" class="sh-rev-signed" style="display:none">
+            <div style="font-weight:700;font-size:15px;margin-bottom:6px">✓ {{ _("Client Approved & Digitally Signed") }}</div>
+            <div style="font-size:13px" id="rev-signed-meta"></div>
+            <div style="font-size:11.5px;margin-top:8px;opacity:.85">{{ _("Verification Hash") }}: <code id="rev-signed-hash"></code></div>
+          </div>
+
+          <form id="rev-sign-form">
+            <label for="rev-signer" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">{{ _("Full Legal Name (E-Signature)") }}</label>
+            <input type="text" id="rev-signer" required minlength="2" placeholder="{{ _('e.g. Sarah Al-Mansoor') }}" style="width:100%;padding:10px 12px;border:1px solid var(--sh-border);border-radius:10px;margin-bottom:12px;font-size:14px" />
+
+            <label for="rev-notes" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">{{ _("Comments or Revision Notes (Optional)") }}</label>
+            <textarea id="rev-notes" rows="3" placeholder="{{ _('Optional finish tweaks, delivery timing, or approval remarks...') }}" style="width:100%;padding:10px 12px;border:1px solid var(--sh-border);border-radius:10px;margin-bottom:12px;font-size:13.5px"></textarea>
+
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--sh-muted);margin-bottom:14px;cursor:pointer">
+              <input type="checkbox" id="rev-agree" required style="margin-top:3px" />
+              <span>{{ _("I have inspected the interactive 3D model, dimensions, and finishes and approve this revision for workshop fabrication.") }}</span>
+            </label>
+
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button type="submit" id="rev-btn-approve" class="sh-btn sh-btn-primary" style="width:100%">
+                ✓ {{ _("Approve & E-Sign Revision") }}
+              </button>
+              <button type="button" id="rev-btn-changes" class="sh-btn sh-btn-outline" style="width:100%">
+                {{ _("Request Changes Instead") }}
+              </button>
+            </div>
+            <div id="rev-action-msg" style="margin-top:12px;font-size:13px"></div>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  {% include "sahaab/templates/includes/marketing_footer.html" %}
+  {{ include_script("sahaab-cad-engine.bundle.js") }}
+  <script>
+    (async function () {
+      const token = {{ token|tojson }};
+      const loadEl = document.getElementById("rev-loading");
+      const errEl = document.getElementById("rev-error");
+      const mainEl = document.getElementById("rev-main");
+
+      function showErr(msg) {
+        loadEl.style.display = "none";
+        errEl.style.display = "block";
+        errEl.textContent = msg;
+      }
+
+      if (!token) {
+        showErr({{ _("Missing review token. Please open the full 3D review link sent by your interior studio.") | tojson }});
+        return;
+      }
+
+      try {
+        const resp = await fetch(`/api/method/sahaab.api.client_review.get_public_review_payload?token=${encodeURIComponent(token)}`);
+        const data = await resp.json();
+        if (!resp.ok || !data.message) {
+          throw new Error((data._server_messages && JSON.parse(JSON.parse(data._server_messages)[0]).message) || {{ _("This 3D review link is invalid or expired.") | tojson }});
+        }
+        const d = data.message;
+
+        loadEl.style.display = "none";
+        mainEl.style.display = "block";
+
+        document.getElementById("rev-studio-kicker").textContent = `${d.studio_name} · ${d.design_category}`;
+        document.getElementById("rev-title").textContent = d.project_title;
+        document.getElementById("rev-subtitle").textContent = `${d.revision_label} (${d.revision_name}) · ${d.project_code}`;
+        document.getElementById("rev-price").textContent = `${d.currency} ${Number(d.estimated_client_total || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById("rev-kpi-bbox").textContent = `${d.bbox_length_mm} × ${d.bbox_width_mm} × ${d.bbox_height_mm} mm`;
+        document.getElementById("rev-kpi-parts").textContent = `${d.part_count || 0} {{ _("parts") }}`;
+        document.getElementById("rev-kpi-wood").textContent = `${d.board_area_sqm || 0} m²`;
+        document.getElementById("rev-kpi-gm").textContent = `${d.glass_area_sqm || 0} m² · ${d.steel_length_m || 0} m`;
+        document.getElementById("rev-dims-foot").textContent = `${d.bbox_length_mm} × ${d.bbox_width_mm} × ${d.bbox_height_mm} mm`;
+
+        const badge = document.getElementById("rev-status-badge");
+        function setStatusUI(status, signer, approvedOn, hash) {
+          badge.textContent = status;
+          if (status === "Client Approved" || status === "Engineering Frozen") {
+            badge.style.background = "#ecf6f0";
+            badge.style.borderColor = "#cbe5d6";
+            badge.style.color = "#205239";
+            document.getElementById("rev-sign-form").style.display = "none";
+            const sbox = document.getElementById("rev-signed-box");
+            sbox.style.display = "block";
+            document.getElementById("rev-signed-meta").textContent = `${signer || d.approved_by_client} · ${(approvedOn || d.approved_on || "").slice(0, 19)}`;
+            document.getElementById("rev-signed-hash").textContent = hash || d.verification_code;
+          }
+        }
+        setStatusUI(d.status, d.client_signature_name || d.approved_by_client, d.approved_on, d.verification_code);
+
+        const swWrap = document.getElementById("rev-swatches");
+        swWrap.innerHTML = (d.used_finishes || []).map((m) => `
+          <span class="sh-rev-swatch">
+            <span class="sh-rev-dot" style="background:${m.hex_color || '#8c5327'}"></span>
+            <span>${m.material_name || m.material_code}</span>
+          </span>
+        `).join("");
+
+        // Mount live interactive 3D viewport
+        const canvasEl = document.getElementById("rev-3d-canvas");
+        if (canvasEl && window.SahaabCADStudio) {
+          const vp = window.SahaabCADStudio.createViewport(canvasEl, { materials: d.materials || [] });
+          let loaded = false;
+          try {
+            const snap = JSON.parse(d.scene_json || "[]");
+            if (Array.isArray(snap) && snap.length && snap[0].type) {
+              vp.loadSceneSnapshot(snap);
+              loaded = true;
+            }
+          } catch (e) {}
+          if (!loaded) {
+            try {
+              const pspec = JSON.parse(d.parametric_spec_json || "{}");
+              vp.loadParametric(pspec.preset || "stair_straight", pspec.spec || pspec);
+            } catch (e) {
+              vp.loadParametric("stair_straight", {});
+            }
+          }
+          if (typeof vp.selectById === "function") vp.selectById(null);
+
+          document.querySelectorAll("[data-rview]").forEach((b) => {
+            b.addEventListener("click", () => vp.fitView(b.dataset.rview));
+          });
+          document.getElementById("rev-explode").addEventListener("input", (e) => {
+            vp.setExplode(Number(e.target.value) / 100);
+          });
+        }
+
+        // Handle E-Sign Approval & Change Request
+        const msgBox = document.getElementById("rev-action-msg");
+        async function postAction(action) {
+          msgBox.innerHTML = "";
+          const signer = document.getElementById("rev-signer").value.trim();
+          const notes = document.getElementById("rev-notes").value.trim();
+          const fd = new URLSearchParams({ token, action, signer_name: signer, notes });
+          const r = await fetch("/api/method/sahaab.api.client_review.submit_client_review", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+            body: fd.toString(),
+          });
+          const res = await r.json();
+          if (!r.ok || !res.message) {
+            let errText = "Request failed";
+            try { errText = JSON.parse(JSON.parse(res._server_messages)[0]).message; } catch (e) {}
+            msgBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:#fef2f2;color:#991b1b">${errText}</div>`;
+            return;
+          }
+          if (action === "approve") {
+            setStatusUI("Client Approved", res.message.approved_by_client, res.message.approved_on, res.message.verification_code);
+          } else {
+            msgBox.innerHTML = `<div style="padding:10px;border-radius:10px;background:#fdf6e5;color:#966218">✓ {{ _("Your revision notes have been sent to the design studio.") }}</div>`;
+          }
+        }
+
+        document.getElementById("rev-sign-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          await postAction("approve");
+        });
+        document.getElementById("rev-btn-changes").addEventListener("click", async () => {
+          await postAction("request_changes");
+        });
+      } catch (err) {
+        showErr(err.message || String(err));
+      }
+    })();
+  </script>
+</body>
+</html>
