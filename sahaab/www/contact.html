@@ -7,7 +7,7 @@
   <link rel="icon" href="/assets/sahaab/images/sahaab-favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261210" />
+  <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261211" />
 </head>
 <body class="sh-web">
   {% include "sahaab/templates/includes/marketing_nav.html" %}
@@ -17,20 +17,79 @@
       <p style="color:var(--sh-muted);font-size:14px;margin:0 0 22px">
         {{ _("Need custom parametric furniture generators, CNC post-processors, or multi-showroom onboarding? Send us a message.") }}
       </p>
-      <form onsubmit="event.preventDefault(); document.getElementById('c-ok').style.display='block';">
-        <label>{{ _("Your Name") }}</label>
-        <input type="text" required placeholder="Alex Mercer" />
-        <label>{{ _("Work Email") }}</label>
-        <input type="email" required placeholder="alex@studio.com" />
-        <label>{{ _("How can we help your studio?") }}</label>
-        <textarea rows="4" required placeholder="Tell us about your staircases, custom furniture, AutoCAD workflows, and team size..."></textarea>
-        <button type="submit" class="sh-btn sh-btn-primary" style="width:100%">{{ _("Send Inquiry") }}</button>
-        <div id="c-ok" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:#ecfdf5;color:#065f46;font-size:13px">
-          ✅ {{ _("Thank you! Our Sahaab engineering team will reply within 1 business day (hello@sahaab.app).") }}
+      <form id="sh-contact-form">
+        <label for="c-name">{{ _("Your Name") }}</label>
+        <input id="c-name" type="text" required minlength="2" placeholder="Alex Mercer" />
+
+        <label for="c-email">{{ _("Work Email") }}</label>
+        <input id="c-email" type="email" required placeholder="alex@studio.com" />
+
+        <label for="c-company">{{ _("Studio / Workshop Name") }}</label>
+        <input id="c-company" type="text" placeholder="Atelier Timber & Stairs" />
+
+        <!-- Honeypot anti-spam trap (hidden from real visitors) -->
+        <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+          <label for="c-website">Website</label>
+          <input id="c-website" type="text" tabindex="-1" autocomplete="off" />
         </div>
+
+        <label for="c-message">{{ _("How can we help your studio?") }}</label>
+        <textarea id="c-message" rows="4" required minlength="5" placeholder="{{ _('Tell us about your staircases, custom furniture, AutoCAD workflows, and team size...') }}"></textarea>
+
+        <button id="c-submit" type="submit" class="sh-btn sh-btn-primary" style="width:100%">{{ _("Send Inquiry") }}</button>
+
+        <div id="c-ok" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#ecf6f0;border:1px solid #cbe5d6;color:#205239;font-size:13px">
+          ✓ {{ _("Thank you! Our Sahaab engineering team received your inquiry and will reply within 1 business day (hello@sahaab.app).") }}
+        </div>
+        <div id="c-err" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px"></div>
       </form>
     </div>
   </div>
   {% include "sahaab/templates/includes/marketing_footer.html" %}
+  <script>
+    (function () {
+      const form = document.getElementById("sh-contact-form");
+      const btn = document.getElementById("c-submit");
+      const okBox = document.getElementById("c-ok");
+      const errBox = document.getElementById("c-err");
+      if (!form) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        okBox.style.display = "none";
+        errBox.style.display = "none";
+        const origLabel = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = {{ _("Sending...") | tojson }};
+
+        try {
+          const resp = await fetch("/api/v1/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              name: document.getElementById("c-name").value.trim(),
+              email: document.getElementById("c-email").value.trim(),
+              company: document.getElementById("c-company").value.trim(),
+              message: document.getElementById("c-message").value.trim(),
+              website: document.getElementById("c-website").value.trim(),
+              language: {{ (sf_lang or 'en') | tojson }},
+            }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            throw new Error(data.detail || {{ _("Unable to send inquiry right now. Please email hello@sahaab.app.") | tojson }});
+          }
+          okBox.style.display = "block";
+          form.reset();
+        } catch (err) {
+          errBox.textContent = err.message || String(err);
+          errBox.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

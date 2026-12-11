@@ -83,6 +83,10 @@ class Settings:
     paddle_price_id_starter_annual: str = ""
     paddle_price_id_workshop_annual: str = ""
     paddle_price_id_atelier_annual: str = ""
+    resend_api_key: str = os.getenv("RESEND_API_KEY", "")
+    resend_from_email: str = os.getenv("RESEND_FROM_EMAIL", "Sahaab Studio <noreply@sahaab.app>")
+    resend_reply_to: str = os.getenv("RESEND_REPLY_TO", "hello@sahaab.app")
+    support_email: str = os.getenv("SAHAAB_SUPPORT_EMAIL", "hello@sahaab.app")
     dry_run_provisioning: bool = os.getenv("SAHAAB_DRY_RUN", "1") == "1"
 
     @property
@@ -132,5 +136,9 @@ def get_settings() -> Settings:
         paddle_price_id_atelier_annual=os.getenv(
             "PADDLE_PRICE_ID_ATELIER_ANNUAL", default_annual["atelier"]
         ).strip(),
+        resend_api_key=os.getenv("RESEND_API_KEY", "").strip(),
+        resend_from_email=os.getenv("RESEND_FROM_EMAIL", "Sahaab Studio <noreply@sahaab.app>").strip(),
+        resend_reply_to=os.getenv("RESEND_REPLY_TO", "hello@sahaab.app").strip(),
+        support_email=os.getenv("SAHAAB_SUPPORT_EMAIL", "hello@sahaab.app").strip(),
         dry_run_provisioning=os.getenv("SAHAAB_DRY_RUN", "1") == "1",
     )

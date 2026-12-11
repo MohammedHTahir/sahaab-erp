@@ -1,4 +1,4 @@
-"""SQLite tenant registry & billing event store for Sahaab Control Plane."""
+"""SQLite tenant registry, contact inquiries & billing event store for Sahaab Control Plane."""
 
 from __future__ import annotations
 
@@ -53,6 +53,21 @@ def init_db(db_path: str) -> None:
                 event_type TEXT NOT NULL,
                 tenant_slug TEXT,
                 received_at TEXT NOT NULL
+            )
+            """
+        )
+
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS contact_inquiries (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                company TEXT NOT NULL DEFAULT '',
+                message TEXT NOT NULL,
+                language TEXT NOT NULL DEFAULT 'en',
+                email_sent INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL
             )
             """
         )

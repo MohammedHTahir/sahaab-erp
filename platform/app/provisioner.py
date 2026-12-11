@@ -1,20 +1,27 @@
-"""Frappe bench tenant provisioner for *.sahaab.app workspaces."""
+"""Frappe bench tenant provisioner for *.sahaab.app workspaces (with Resend SMTP + welcome email)."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import subprocess
 from pathlib import Path
 
 from .config import PLANS, Settings
+from .email_service import send_workspace_ready_email
 from .models import get_conn
 
 
 def _bench_bin(settings: Settings) -> str:
     candidate = Path(settings.bench_dir).parent / ".local" / "bin" / "bench"
     return str(candidate) if candidate.exists() else "bench"
+
+
+def _extract_email_addr(sender: str) -> str:
+    m = re.search(r"<([^>]+)>", sender or "")
+    return (m.group(1) if m else (sender or "noreply@sahaab.app")).strip()
 
 
 def _set_status(db_path: str, slug: str, status: str, error: str = "") -> None:
@@ -34,11 +41,24 @@ def provision_bench_site(
     owner_password: str,
     language: str,
     trial_ends_on: str,
+    studio_name: str = "",
 ) -> dict:
     site_name = f"{slug}.{settings.base_domain}"
     plan = PLANS[plan_code]
+    display_studio = (studio_name or slug).strip()
+
     if settings.dry_run_provisioning:
         _set_status(settings.db_path, slug, "ready", "")
+        send_workspace_ready_email(
+            settings,
+            owner_name=owner_name,
+            owner_email=owner_email,
+            studio_name=display_studio,
+            slug=slug,
+            plan_code=plan_code,
+            trial_ends_on=trial_ends_on,
+            language=language,
+        )
         return {"site_name": site_name, "mode": "dry_run", "status": "ready"}
 
     if not settings.db_root_password:
@@ -95,7 +115,7 @@ def provision_bench_site(
         })
         site_cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
 
-        # Create the studio owner User account & grant workspace roles inside the new site
+        # Create the studio owner User account, grant workspace roles, and configure Resend SMTP if enabled
         py_bin = str(Path(settings.bench_dir) / "env" / "bin" / "python")
         bootstrap_code = "\n".join([
             "import json, os, sys, frappe",
@@ -115,10 +135,20 @@ def provision_bench_site(
             "update_password(email, pw)",
             "from sahaab.setup import grant_workspace_owner_roles",
             "grant_workspace_owner_roles(email)",
+            "if payload.get('resend_api_key'):",
+            "    from sahaab.api.email_setup import configure_resend_smtp",
+            "    configure_resend_smtp(payload['resend_api_key'], payload.get('resend_from') or 'noreply@sahaab.app')",
             "frappe.db.commit()",
             "frappe.destroy()",
         ])
-        payload = json.dumps({"email": owner_email, "name": owner_name, "password": user_pw, "language": language})
+        payload = json.dumps({
+            "email": owner_email,
+            "name": owner_name,
+            "password": user_pw,
+            "language": language,
+            "resend_api_key": settings.resend_api_key,
+            "resend_from": _extract_email_addr(settings.resend_from_email),
+        })
         ures = subprocess.run(
             [py_bin, "-c", bootstrap_code, str(Path(settings.bench_dir) / "sites"), site_name, payload],
             cwd=settings.bench_dir,
@@ -133,6 +163,16 @@ def provision_bench_site(
         subprocess.run([bench, "--site", site_name, "clear-cache"], cwd=settings.bench_dir, env=env, check=False)
 
         _set_status(settings.db_path, slug, "ready", "")
+        send_workspace_ready_email(
+            settings,
+            owner_name=owner_name,
+            owner_email=owner_email,
+            studio_name=display_studio,
+            slug=slug,
+            plan_code=plan_code,
+            trial_ends_on=trial_ends_on,
+            language=language,
+        )
         return {"site_name": site_name, "mode": "live", "status": "ready"}
     except Exception as exc:
         _set_status(settings.db_path, slug, "failed", str(exc))
