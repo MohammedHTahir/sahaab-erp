@@ -5,6 +5,21 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
+# Public Whop API v1 Plan IDs (company biz_yUO4isAn0OvCyO — sahaab.app)
+DEFAULT_WHOP_PLAN_IDS: dict[str, str] = {
+    "starter": "plan_DzE0L7XOiUtRH",   # Starter Studio ($49/mo)
+    "workshop": "plan_CSojFVxnQbI3B",  # Design Workshop ($129/mo)
+    "atelier": "plan_r59oO9Ac6GO6N",   # Enterprise Atelier ($299/mo)
+}
+
+DEFAULT_WHOP_ANNUAL_PLAN_IDS: dict[str, str] = {
+    "starter": "plan_XmC9rGCLaKQI6",   # Starter Studio ($468/yr)
+    "workshop": "plan_QPN5xbV8PeEca",  # Design Workshop ($1,236/yr)
+    # Note: Whop enforces a $2,500 recurring cap on new accounts; set WHOP_PLAN_ID_ATELIER_ANNUAL
+    # once Whop enables >$2,500 recurring or if configured as a custom invoice/wire plan.
+    "atelier": "",
+}
+
 # Public Paddle Sandbox Price IDs (used automatically when PADDLE_ENV=sandbox)
 DEFAULT_SANDBOX_PRICE_IDS: dict[str, str] = {
     "starter": "pri_01m9d0w7e3t3w5nbmdjmnztxwt",
@@ -73,6 +88,17 @@ class Settings:
     bench_dir: str = os.getenv("SAHAAB_BENCH_DIR", "/home/frappe/sahaab-bench")
     db_root_username: str = os.getenv("MARIADB_ROOT_USER", "root")
     db_root_password: str = os.getenv("MARIADB_ROOT_PASSWORD", "")
+    billing_provider: str = "whop"
+    whop_api_base: str = os.getenv("WHOP_API_BASE", "https://api.whop.com/api/v1")
+    whop_api_key: str = os.getenv("WHOP_API_KEY", "")
+    whop_webhook_secret: str = os.getenv("WHOP_WEBHOOK_SECRET", "")
+    whop_portal_url: str = os.getenv("WHOP_PORTAL_URL", "https://whop.com/orders/")
+    whop_plan_id_starter: str = ""
+    whop_plan_id_workshop: str = ""
+    whop_plan_id_atelier: str = ""
+    whop_plan_id_starter_annual: str = ""
+    whop_plan_id_workshop_annual: str = ""
+    whop_plan_id_atelier_annual: str = ""
     paddle_env: str = os.getenv("PADDLE_ENV", "sandbox")
     paddle_api_key: str = os.getenv("PADDLE_API_KEY", "")
     paddle_client_token: str = os.getenv("PADDLE_CLIENT_TOKEN", "")
@@ -109,9 +135,44 @@ class Settings:
         }
         return mapping.get(plan_code, self.paddle_price_id_workshop)
 
+    def whop_plan_id_for(self, plan_code: str, interval: str = "month") -> str:
+        norm_interval = "year" if str(interval or "").strip().lower() in ("year", "annual", "yearly") else "month"
+        if norm_interval == "year":
+            mapping = {
+                "starter": self.whop_plan_id_starter_annual,
+                "workshop": self.whop_plan_id_workshop_annual,
+                "atelier": self.whop_plan_id_atelier_annual,
+            }
+            return mapping.get(plan_code, self.whop_plan_id_workshop_annual)
+        mapping = {
+            "starter": self.whop_plan_id_starter,
+            "workshop": self.whop_plan_id_workshop,
+            "atelier": self.whop_plan_id_atelier,
+        }
+        return mapping.get(plan_code, self.whop_plan_id_workshop)
+
+    def plan_from_whop_plan_id(self, plan_id: str) -> tuple[str, str] | None:
+        if not plan_id:
+            return None
+        lookup = {
+            self.whop_plan_id_starter: ("starter", "month"),
+            self.whop_plan_id_workshop: ("workshop", "month"),
+            self.whop_plan_id_atelier: ("atelier", "month"),
+            self.whop_plan_id_starter_annual: ("starter", "year"),
+            self.whop_plan_id_workshop_annual: ("workshop", "year"),
+            self.whop_plan_id_atelier_annual: ("atelier", "year"),
+        }
+        return lookup.get(plan_id)
+
 
 def get_settings() -> Settings:
     paddle_env = (os.getenv("PADDLE_ENV", "sandbox") or "sandbox").strip().lower()
+    whop_api_key = os.getenv("WHOP_API_KEY", "").strip()
+    raw_provider = (os.getenv("BILLING_PROVIDER", "") or "").strip().lower()
+    if raw_provider in ("whop", "paddle"):
+        billing_provider = raw_provider
+    else:
+        billing_provider = "whop" if whop_api_key or not os.getenv("PADDLE_API_KEY", "").strip() else "paddle"
     default_monthly = DEFAULT_LIVE_PRICE_IDS if paddle_env == "live" else DEFAULT_SANDBOX_PRICE_IDS
     default_annual = DEFAULT_LIVE_ANNUAL_PRICE_IDS if paddle_env == "live" else DEFAULT_SANDBOX_ANNUAL_PRICE_IDS
     return Settings(
@@ -120,6 +181,23 @@ def get_settings() -> Settings:
         bench_dir=os.getenv("SAHAAB_BENCH_DIR", "/home/frappe/sahaab-bench"),
         db_root_username=os.getenv("MARIADB_ROOT_USER", "root"),
         db_root_password=os.getenv("MARIADB_ROOT_PASSWORD", ""),
+        billing_provider=billing_provider,
+        whop_api_base=os.getenv("WHOP_API_BASE", "https://api.whop.com/api/v1").strip(),
+        whop_api_key=whop_api_key,
+        whop_webhook_secret=os.getenv("WHOP_WEBHOOK_SECRET", "").strip(),
+        whop_portal_url=os.getenv("WHOP_PORTAL_URL", "https://whop.com/orders/").strip(),
+        whop_plan_id_starter=os.getenv("WHOP_PLAN_ID_STARTER", DEFAULT_WHOP_PLAN_IDS["starter"]).strip(),
+        whop_plan_id_workshop=os.getenv("WHOP_PLAN_ID_WORKSHOP", DEFAULT_WHOP_PLAN_IDS["workshop"]).strip(),
+        whop_plan_id_atelier=os.getenv("WHOP_PLAN_ID_ATELIER", DEFAULT_WHOP_PLAN_IDS["atelier"]).strip(),
+        whop_plan_id_starter_annual=os.getenv(
+            "WHOP_PLAN_ID_STARTER_ANNUAL", DEFAULT_WHOP_ANNUAL_PLAN_IDS["starter"]
+        ).strip(),
+        whop_plan_id_workshop_annual=os.getenv(
+            "WHOP_PLAN_ID_WORKSHOP_ANNUAL", DEFAULT_WHOP_ANNUAL_PLAN_IDS["workshop"]
+        ).strip(),
+        whop_plan_id_atelier_annual=os.getenv(
+            "WHOP_PLAN_ID_ATELIER_ANNUAL", DEFAULT_WHOP_ANNUAL_PLAN_IDS["atelier"]
+        ).strip(),
         paddle_env=paddle_env,
         paddle_api_key=os.getenv("PADDLE_API_KEY", "").strip(),
         paddle_client_token=os.getenv("PADDLE_CLIENT_TOKEN", "").strip(),

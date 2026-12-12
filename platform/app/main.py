@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import hmac
 import json
 import re
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request as UrlRequest, urlopen
@@ -41,6 +43,14 @@ class CheckoutRequest(BaseModel):
     cancel_url: str = ""
 
 
+class WhopSessionRequest(BaseModel):
+    tenant_slug: str = "root"
+    plan_code: str = "workshop"
+    interval: str = "month"
+    email: str = ""
+    return_url: str = ""
+
+
 class PortalRequest(BaseModel):
     tenant_slug: str
 
@@ -69,6 +79,127 @@ def verify_paddle_signature(raw_body: bytes, signature_header: str, secret: str)
     signed = f"{ts}:".encode("utf-8") + raw_body
     expected = hmac.new(secret.encode("utf-8"), signed, hashlib.sha256).hexdigest()
     return hmac.compare_digest(expected, h1)
+
+
+def verify_whop_signature(
+    raw_body: bytes,
+    webhook_id: str,
+    webhook_timestamp: str,
+    webhook_signature: str,
+    secret: str,
+    tolerance_seconds: int = 300,
+) -> bool:
+    """Verify Whop API v1 Standard Webhooks HMAC-SHA256 signature."""
+    if not secret or not webhook_id or not webhook_timestamp or not webhook_signature:
+        return False
+    try:
+        ts_int = int(webhook_timestamp)
+    except (TypeError, ValueError):
+        return False
+    if tolerance_seconds > 0 and abs(int(time.time()) - ts_int) > tolerance_seconds:
+        return False
+
+    signed_payload = f"{webhook_id}.{webhook_timestamp}.".encode("utf-8") + raw_body
+    # Whop `ws_...` secrets are hashed directly as raw UTF-8 bytes (verified against live Whop API v1 deliveries)
+    expected_b64 = base64.b64encode(
+        hmac.new(secret.encode("utf-8"), signed_payload, hashlib.sha256).digest()
+    ).decode("ascii")
+
+    for token in webhook_signature.split(" "):
+        token = token.strip()
+        if not token:
+            continue
+        if "," in token:
+            version, sig = token.split(",", 1)
+            if version == "v1" and hmac.compare_digest(expected_b64, sig):
+                return True
+        elif hmac.compare_digest(expected_b64, token):
+            return True
+    return False
+
+
+def _whop_api_request(settings: Settings, method: str, path: str, body: dict | None = None) -> dict:
+    if not settings.whop_api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Whop server API key (WHOP_API_KEY) is not configured yet on the server.",
+        )
+    url = f"{settings.whop_api_base.rstrip('/')}/{path.lstrip('/')}"
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    req = UrlRequest(
+        url,
+        data=data,
+        headers={
+            "Authorization": f"Bearer {settings.whop_api_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "SahaabControlPlane/1.3",
+        },
+        method=method,
+    )
+    try:
+        with urlopen(req, timeout=20) as resp:
+            raw = resp.read().decode("utf-8")
+            return json.loads(raw) if raw else {}
+    except HTTPError as exc:
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8")[:260]
+        except Exception:
+            pass
+        raise HTTPException(status_code=502, detail=f"Whop API request failed ({exc.code}): {err_body}")
+    except (URLError, TimeoutError, ValueError, OSError) as exc:
+        raise HTTPException(status_code=502, detail=f"Unable to reach Whop API: {str(exc)[:180]}")
+
+
+def _create_whop_checkout_configuration(
+    settings: Settings,
+    *,
+    plan_id: str,
+    redirect_url: str,
+    metadata: dict[str, str],
+) -> dict:
+    if not plan_id:
+        raise HTTPException(
+            status_code=503,
+            detail="Whop Plan ID for this tier is not configured yet on the server.",
+        )
+    payload = _whop_api_request(
+        settings,
+        "POST",
+        "/checkout_configurations",
+        {
+            "plan_id": plan_id,
+            "redirect_url": redirect_url,
+            "metadata": metadata,
+        },
+    )
+    obj = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+    purchase_url = str(obj.get("purchase_url") or obj.get("checkout_url") or "")
+    if not purchase_url:
+        raise HTTPException(status_code=502, detail="Whop did not return a hosted checkout purchase_url.")
+    return {
+        "checkout_id": str(obj.get("id") or ""),
+        "purchase_url": purchase_url,
+        "plan_id": plan_id,
+        "provider": "whop",
+    }
+
+
+def _create_whop_portal_session(settings: Settings, membership_id: str = "") -> dict:
+    """Resolve Whop self-service membership management URL via Whop API v1."""
+    manage_url = ""
+    if membership_id and settings.whop_api_key:
+        try:
+            payload = _whop_api_request(settings, "GET", f"/memberships/{membership_id}")
+            obj = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+            manage_url = str(obj.get("manage_url") or "")
+        except HTTPException:
+            manage_url = ""
+    return {
+        "portal_url": manage_url or settings.whop_portal_url,
+        "provider": "whop",
+    }
 
 
 def _create_paddle_portal_session(
@@ -307,14 +438,36 @@ def create_app() -> FastAPI:
                     owner_email = row["owner_email"]
                     studio_name = row["studio_name"]
         return {
+            "billing_provider": settings.billing_provider,
+            "whop_configured": bool(
+                settings.whop_api_key
+                and (settings.whop_plan_id_for(plan_code, "month") or settings.whop_plan_id_for(plan_code, "year"))
+            ),
+            "whop_plan_id": settings.whop_plan_id_for(plan_code, norm_interval),
+            "whop_plan_ids": {
+                "month": settings.whop_plan_id_for(plan_code, "month"),
+                "year": settings.whop_plan_id_for(plan_code, "year"),
+            },
             "paddle_env": settings.paddle_env,
             "client_token_configured": bool(settings.paddle_client_token),
-            "client_token": settings.paddle_client_token,
+            "client_token": settings.paddle_client_token if settings.billing_provider == "paddle" else "",
             "interval": norm_interval,
-            "price_id": settings.price_id_for(plan_code, norm_interval),
+            "price_id": (
+                settings.whop_plan_id_for(plan_code, norm_interval)
+                if settings.billing_provider == "whop"
+                else settings.price_id_for(plan_code, norm_interval)
+            ),
             "price_ids": {
-                "month": settings.price_id_for(plan_code, "month"),
-                "year": settings.price_id_for(plan_code, "year"),
+                "month": (
+                    settings.whop_plan_id_for(plan_code, "month")
+                    if settings.billing_provider == "whop"
+                    else settings.price_id_for(plan_code, "month")
+                ),
+                "year": (
+                    settings.whop_plan_id_for(plan_code, "year")
+                    if settings.billing_provider == "whop"
+                    else settings.price_id_for(plan_code, "year")
+                ),
             },
             "plan": plan_info,
             "tenant_slug": tenant.lower(),
@@ -332,16 +485,51 @@ def create_app() -> FastAPI:
         cancel = quote(payload.cancel_url or f"https://{settings.base_domain}/pricing", safe="")
         ret = quote(payload.return_url or f"https://{payload.tenant_slug}.{settings.base_domain}/desk/sahaab/subscription-billing?upgraded=1", safe="")
         return {
+            "billing_provider": settings.billing_provider,
             "tenant_slug": payload.tenant_slug,
             "plan_code": payload.plan_code,
             "interval": norm_interval,
-            "price_id": settings.price_id_for(payload.plan_code, norm_interval),
+            "price_id": (
+                settings.whop_plan_id_for(payload.plan_code, norm_interval)
+                if settings.billing_provider == "whop"
+                else settings.price_id_for(payload.plan_code, norm_interval)
+            ),
             "paddle_env": settings.paddle_env,
             "checkout_url": (
                 f"https://{settings.base_domain}/checkout?plan={payload.plan_code}"
                 f"&interval={norm_interval}&tenant={payload.tenant_slug}&return_url={ret}&cancel_url={cancel}"
             ),
         }
+
+    @app.post("/api/v1/billing/whop-session")
+    def create_whop_session(payload: WhopSessionRequest):
+        settings = get_settings()
+        init_db(settings.db_path)
+        if payload.plan_code not in PLANS:
+            raise HTTPException(status_code=400, detail="Unknown plan_code")
+        norm_interval = _norm_interval(payload.interval)
+        plan_id = settings.whop_plan_id_for(payload.plan_code, norm_interval)
+        slug = (payload.tenant_slug or "root").strip().lower()
+        redirect_url = (payload.return_url or "").strip()
+        if not redirect_url.startswith("http"):
+            if slug and slug != "root":
+                redirect_url = f"https://{slug}.{settings.base_domain}/desk/sahaab/subscription-billing?upgraded=1"
+            else:
+                redirect_url = f"https://{settings.base_domain}/start-trial?upgraded=1&plan={payload.plan_code}"
+        metadata: dict[str, str] = {
+            "app": "sahaab",
+            "tenant_slug": slug,
+            "plan_code": payload.plan_code,
+            "billing_cycle": norm_interval,
+        }
+        if payload.email and payload.email.strip():
+            metadata["customer_email"] = payload.email.strip().lower()
+        return _create_whop_checkout_configuration(
+            settings,
+            plan_id=plan_id,
+            redirect_url=redirect_url,
+            metadata=metadata,
+        )
 
     @app.post("/api/v1/billing/portal")
     def create_portal(payload: PortalRequest):
@@ -350,16 +538,216 @@ def create_app() -> FastAPI:
         slug = payload.tenant_slug.strip().lower()
         with get_conn(settings.db_path) as conn:
             row = conn.execute(
-                "SELECT paddle_customer_id, paddle_subscription_id FROM tenants WHERE slug = ?",
+                "SELECT billing_provider, whop_membership_id, paddle_customer_id, paddle_subscription_id FROM tenants WHERE slug = ?",
                 (slug,),
             ).fetchone()
         if not row:
             raise HTTPException(status_code=404, detail="Workspace not found.")
+        whop_mem_id = str(row["whop_membership_id"] or "")
+        paddle_cust_id = str(row["paddle_customer_id"] or "")
+        if whop_mem_id or (settings.billing_provider == "whop" and not paddle_cust_id):
+            if not whop_mem_id:
+                raise HTTPException(
+                    status_code=400,
+                    detail="No active Whop membership found for this workspace yet. Activate a paid plan first.",
+                )
+            return _create_whop_portal_session(settings, membership_id=whop_mem_id)
         return _create_paddle_portal_session(
             settings,
-            customer_id=str(row["paddle_customer_id"] or ""),
+            customer_id=paddle_cust_id,
             subscription_id=str(row["paddle_subscription_id"] or ""),
         )
+
+    @app.post("/api/v1/webhooks/whop")
+    async def whop_webhook(
+        request: Request,
+        webhook_id: str = Header(default="", alias="webhook-id"),
+        webhook_timestamp: str = Header(default="", alias="webhook-timestamp"),
+        webhook_signature: str = Header(default="", alias="webhook-signature"),
+    ):
+        settings = get_settings()
+        init_db(settings.db_path)
+        raw = await request.body()
+        if not verify_whop_signature(raw, webhook_id, webhook_timestamp, webhook_signature, settings.whop_webhook_secret):
+            raise HTTPException(status_code=401, detail="Invalid Whop webhook signature")
+
+        event = json.loads(raw.decode("utf-8"))
+        event_id = str(event.get("id") or webhook_id or "")
+        event_type = str(event.get("type") or event.get("action") or "")
+        data = event.get("data") or {}
+        if not isinstance(data, dict):
+            data = {}
+
+        metadata = data.get("metadata") or {}
+        if not isinstance(metadata, dict):
+            metadata = {}
+
+        # Whop payloads may nest plan/user/membership objects or provide direct IDs
+        plan_obj = data.get("plan") if isinstance(data.get("plan"), dict) else {}
+        user_obj = data.get("user") if isinstance(data.get("user"), dict) else {}
+        mem_obj = data.get("membership") if isinstance(data.get("membership"), dict) else {}
+
+        whop_plan_id = str(plan_obj.get("id") or data.get("plan_id") or "")
+        whop_user_id = str(user_obj.get("id") or data.get("user_id") or "")
+        if event_type.startswith("membership."):
+            whop_membership_id = str(data.get("id") or mem_obj.get("id") or "")
+        else:
+            whop_membership_id = str(mem_obj.get("id") or data.get("membership_id") or "")
+
+        slug = str(metadata.get("tenant_slug") or "").strip().lower()
+        plan_code = str(metadata.get("plan_code") or "").strip().lower()
+        interval = _norm_interval(metadata.get("billing_cycle") or "")
+
+        # Resolve plan_code & interval from Whop plan_id if metadata omitted them
+        if whop_plan_id and (not plan_code or plan_code not in PLANS):
+            resolved = settings.plan_from_whop_plan_id(whop_plan_id)
+            if resolved:
+                plan_code, resolved_interval = resolved
+                if not metadata.get("billing_cycle"):
+                    interval = resolved_interval
+
+        raw_period_end = (
+            data.get("renewal_period_end")
+            or data.get("current_period_end")
+            or data.get("expires_at")
+            or ""
+        )
+        period_end = ""
+        if isinstance(raw_period_end, (int, float)) and raw_period_end > 0:
+            from datetime import datetime, timezone
+            period_end = datetime.fromtimestamp(raw_period_end, tz=timezone.utc).strftime("%Y-%m-%d")
+        elif isinstance(raw_period_end, str) and raw_period_end:
+            period_end = raw_period_end[:10]
+
+        synced_status = None
+        tenant_row = None
+
+        with get_conn(settings.db_path) as conn:
+            if event_id and conn.execute("SELECT event_id FROM webhook_events WHERE event_id = ?", (event_id,)).fetchone():
+                return {"ok": True, "received": True, "duplicate": True}
+            if event_id:
+                conn.execute(
+                    "INSERT INTO webhook_events (event_id, event_type, tenant_slug, received_at) VALUES (?, ?, ?, ?)",
+                    (event_id, event_type, slug, now_iso()),
+                )
+
+            if not slug and (whop_membership_id or whop_user_id):
+                match = conn.execute(
+                    "SELECT slug, plan_code FROM tenants WHERE (whop_membership_id != '' AND whop_membership_id = ?) OR (whop_user_id != '' AND whop_user_id = ?) LIMIT 1",
+                    (whop_membership_id, whop_user_id),
+                ).fetchone()
+                if match:
+                    slug = match["slug"]
+                    if not plan_code:
+                        plan_code = match["plan_code"]
+
+            if slug and event_type in ("membership.activated", "payment.succeeded", "membership.went_valid"):
+                synced_status = "active"
+                plan = PLANS.get(plan_code)
+                if plan:
+                    conn.execute(
+                        """
+                        UPDATE tenants
+                        SET subscription_status='active',
+                            billing_provider='whop',
+                            plan_code=?,
+                            billing_cycle=?,
+                            max_users=?,
+                            max_projects=?,
+                            whop_user_id=CASE WHEN ?!='' THEN ? ELSE whop_user_id END,
+                            whop_membership_id=CASE WHEN ?!='' THEN ? ELSE whop_membership_id END,
+                            current_period_end=CASE WHEN ?!='' THEN ? ELSE current_period_end END
+                        WHERE slug=?
+                        """,
+                        (
+                            plan_code,
+                            interval,
+                            plan["max_users"],
+                            plan["max_projects"],
+                            whop_user_id,
+                            whop_user_id,
+                            whop_membership_id,
+                            whop_membership_id,
+                            period_end,
+                            period_end,
+                            slug,
+                        ),
+                    )
+                else:
+                    conn.execute(
+                        """
+                        UPDATE tenants
+                        SET subscription_status='active',
+                            billing_provider='whop',
+                            billing_cycle=?,
+                            whop_user_id=CASE WHEN ?!='' THEN ? ELSE whop_user_id END,
+                            whop_membership_id=CASE WHEN ?!='' THEN ? ELSE whop_membership_id END,
+                            current_period_end=CASE WHEN ?!='' THEN ? ELSE current_period_end END
+                        WHERE slug=?
+                        """,
+                        (interval, whop_user_id, whop_user_id, whop_membership_id, whop_membership_id, period_end, period_end, slug),
+                    )
+            elif slug and event_type == "payment.failed":
+                synced_status = "past_due"
+                conn.execute("UPDATE tenants SET subscription_status='past_due' WHERE slug=?", (slug,))
+            elif slug and event_type in ("membership.deactivated", "membership.went_invalid"):
+                synced_status = "cancelled"
+                conn.execute("UPDATE tenants SET subscription_status='cancelled' WHERE slug=?", (slug,))
+            elif slug and event_type == "membership.cancel_at_period_end_changed":
+                cancel_flag = bool(data.get("cancel_at_period_end"))
+                synced_status = "active" if not cancel_flag else "cancelling"
+                conn.execute("UPDATE tenants SET subscription_status=? WHERE slug=?", (synced_status, slug))
+
+            if slug:
+                row = conn.execute(
+                    "SELECT studio_name, owner_name, owner_email, plan_code, billing_cycle, current_period_end, language FROM tenants WHERE slug = ?",
+                    (slug,),
+                ).fetchone()
+                if row:
+                    tenant_row = dict(row)
+
+        if slug and synced_status:
+            sync_tenant_subscription_to_site(
+                settings,
+                slug,
+                plan_code or None,
+                synced_status,
+                billing_cycle=interval,
+                billing_provider="whop",
+                whop_user_id=whop_user_id or None,
+                whop_membership_id=whop_membership_id or None,
+                current_period_end=period_end or None,
+            )
+
+        if tenant_row and event_type in ("membership.activated", "payment.failed", "membership.deactivated"):
+            kind_map = {
+                "membership.activated": "activated",
+                "payment.failed": "past_due",
+                "membership.deactivated": "cancelled",
+            }
+            send_billing_lifecycle_email(
+                settings,
+                event_kind=kind_map[event_type],
+                owner_name=tenant_row["owner_name"],
+                owner_email=tenant_row["owner_email"],
+                studio_name=tenant_row["studio_name"],
+                slug=slug,
+                plan_code=tenant_row["plan_code"],
+                billing_cycle=tenant_row["billing_cycle"],
+                current_period_end=tenant_row["current_period_end"],
+                language=tenant_row["language"],
+            )
+
+        return {
+            "ok": True,
+            "received": True,
+            "duplicate": False,
+            "event_type": event_type,
+            "tenant_slug": slug,
+            "subscription_status": synced_status,
+            "whop_user_id": whop_user_id,
+            "whop_membership_id": whop_membership_id,
+        }
 
     @app.post("/api/v1/webhooks/paddle")
     async def paddle_webhook(request: Request, paddle_signature: str = Header(default="", alias="Paddle-Signature")):
@@ -416,6 +804,7 @@ def create_app() -> FastAPI:
                         """
                         UPDATE tenants
                         SET subscription_status='active',
+                            billing_provider='paddle',
                             plan_code=?,
                             billing_cycle=?,
                             max_users=?,
@@ -444,6 +833,7 @@ def create_app() -> FastAPI:
                         """
                         UPDATE tenants
                         SET subscription_status='active',
+                            billing_provider='paddle',
                             billing_cycle=?,
                             paddle_customer_id=CASE WHEN ?!='' THEN ? ELSE paddle_customer_id END,
                             paddle_subscription_id=CASE WHEN ?!='' THEN ? ELSE paddle_subscription_id END,

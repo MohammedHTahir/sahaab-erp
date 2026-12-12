@@ -8,15 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="/assets/sahaab/css/sahaab-website.css?v=20261211" />
-  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body class="sh-web">
   {% include "sahaab/templates/includes/marketing_nav.html" %}
   <div class="sh-container">
     <div class="sh-form-box" style="max-width:560px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sh-sage)">
-          {{ _("Paddle Merchant-of-Record Checkout") }}
+        <span id="sh-provider-kicker" style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sh-sage)">
+          {{ _("Whop Secure Checkout") }}
         </span>
         <span id="sh-paddle-env-pill" style="display:none;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#fdf6e5;border:1px solid #efe0b8;color:#966218">
           SANDBOX
@@ -25,7 +24,7 @@
 
       <h1 style="margin:0 0 6px;font-size:24px" id="sh-plan-name">{{ _("Upgrade Your Sahaab Studio Plan") }}</h1>
       <p style="color:var(--sh-muted);font-size:14px;margin:0 0 18px" id="sh-plan-desc">
-        {{ _("Instant plan activation with automatic VAT/sales tax invoicing via Paddle.") }}
+        {{ _("Instant plan activation with cards, Apple Pay & Google Pay via Whop.") }}
       </p>
 
       <!-- Monthly / Annual Billing Cycle Toggle -->
@@ -83,7 +82,17 @@
       const btnYear = document.getElementById("sh-int-year");
 
       let cfg = null;
-      let paddleReady = false;
+      let checkoutReady = false;
+
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Failed to load checkout script"));
+          document.head.appendChild(s);
+        });
+      }
 
       function renderSummary() {
         if (!cfg) return;
@@ -107,11 +116,27 @@
           ? `$${annualMo}/{{ _("mo") }} {{ _("effective") }} · {{ _("Save") }} $${savings}/{{ _("yr") }}`
           : "";
 
-        if (paddleReady) {
-          payBtn.disabled = false;
-          payBtn.textContent = isYear
-            ? `{{ _("Pay") }} $${annualTotal.toLocaleString("en-US")}/{{ _("yr") }} & {{ _("Activate") }} →`
-            : `{{ _("Pay") }} $${cfg.plan.price_usd}/{{ _("mo") }} & {{ _("Activate") }} →`;
+        if (checkoutReady) {
+          const provider = (cfg.billing_provider || "whop").toLowerCase();
+          const activePlanId = provider === "whop"
+            ? ((cfg.whop_plan_ids && cfg.whop_plan_ids[activeInterval]) || "")
+            : ((cfg.price_ids && cfg.price_ids[activeInterval]) || cfg.price_id || "");
+
+          if (!activePlanId) {
+            payBtn.disabled = true;
+            payBtn.textContent = "{{ _('Contact Sales for Annual Enterprise Invoice') }}";
+            msgEl.innerHTML = `<div style="padding:12px;background:#faf8f4;border:1px solid var(--sh-border);border-radius:10px;color:var(--sh-ink)">
+              {{ _("Annual Enterprise Atelier invoicing is handled via direct bank wire/ACH.") }}
+              <a href="/contact" style="color:var(--sh-walnut);font-weight:600;text-decoration:underline">{{ _("Request Annual Invoice") }}</a>
+              {{ _("or switch to") }} <strong>{{ _("Monthly") }}</strong> {{ _("above for instant checkout.") }}
+            </div>`;
+          } else {
+            msgEl.innerHTML = "";
+            payBtn.disabled = false;
+            payBtn.textContent = isYear
+              ? `{{ _("Pay") }} $${annualTotal.toLocaleString("en-US")}/{{ _("yr") }} & {{ _("Activate") }} →`
+              : `{{ _("Pay") }} $${cfg.plan.price_usd}/{{ _("mo") }} & {{ _("Activate") }} →`;
+          }
         }
       }
 
@@ -124,6 +149,58 @@
         if (!resp.ok) throw new Error(cfg.detail || "Failed to load billing config");
 
         if (cfg.owner_email) emailEl.value = cfg.owner_email;
+        const provider = (cfg.billing_provider || "whop").toLowerCase();
+
+        if (provider === "whop") {
+          document.getElementById("sh-provider-kicker").textContent = "{{ _('Whop Secure Checkout') }}";
+          document.getElementById("sh-plan-desc").textContent = "{{ _('Instant plan activation with cards, Apple Pay & Google Pay via Whop.') }}";
+          renderSummary();
+
+          if (!cfg.whop_configured) {
+            payBtn.disabled = true;
+            payBtn.textContent = "{{ _('Whop Checkout Not Configured Yet') }}";
+            msgEl.innerHTML = `<div style="padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e">
+              ⚙️ {{ _("Whop billing is selected.") }} {{ _("Set") }} <code>WHOP_API_KEY</code> {{ _("on the server to enable live hosted checkout.") }}
+            </div>`;
+            return;
+          }
+
+          checkoutReady = true;
+          renderSummary();
+
+          payBtn.addEventListener("click", async function () {
+            const email = (emailEl.value || "").trim();
+            payBtn.disabled = true;
+            payBtn.textContent = "{{ _('Opening Whop Secure Checkout...') }}";
+            msgEl.innerHTML = "";
+            try {
+              const sResp = await fetch("/api/v1/billing/whop-session", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({
+                  tenant_slug: tenantSlug || "root",
+                  plan_code: cfg.plan.code,
+                  interval: activeInterval,
+                  email: email,
+                  return_url: returnUrl,
+                }),
+              });
+              const sData = await sResp.json();
+              if (!sResp.ok || !sData.purchase_url) {
+                throw new Error(sData.detail || "Could not create Whop checkout session.");
+              }
+              window.location.href = sData.purchase_url;
+            } catch (e) {
+              msgEl.innerHTML = `<div style="padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;color:#991b1b">${e.message || e}</div>`;
+              renderSummary();
+            }
+          });
+          return;
+        }
+
+        // Legacy Paddle overlay fallback (when BILLING_PROVIDER=paddle)
+        document.getElementById("sh-provider-kicker").textContent = "{{ _('Paddle Merchant-of-Record Checkout') }}";
+        document.getElementById("sh-plan-desc").textContent = "{{ _('Instant plan activation with automatic VAT/sales tax invoicing via Paddle.') }}";
         if (cfg.paddle_env === "sandbox") {
           document.getElementById("sh-paddle-env-pill").style.display = "inline-block";
         }
@@ -131,14 +208,11 @@
 
         if (!cfg.client_token_configured || !cfg.client_token) {
           payBtn.disabled = true;
-          payBtn.textContent = "{{ _('Paddle Client Token Not Configured Yet') }}";
-          const pid = (cfg.price_ids && cfg.price_ids[activeInterval]) || cfg.price_id;
-          msgEl.innerHTML = `<div style="padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e">
-            ⚙️ {{ _("Paddle catalog prices are active") }} (<code>${pid}</code>). {{ _("Set") }} <code>PADDLE_CLIENT_TOKEN</code> {{ _("in") }} <code>/home/frappe/sahaab-control-plane.env</code> {{ _("to open the Paddle overlay.") }}
-          </div>`;
+          payBtn.textContent = "{{ _('Checkout Not Configured Yet') }}";
           return;
         }
 
+        await loadScript("https://cdn.paddle.com/paddle/v2/paddle.js");
         if (cfg.paddle_env === "sandbox") {
           Paddle.Environment.set("sandbox");
         }
@@ -154,7 +228,7 @@
           },
         });
 
-        paddleReady = true;
+        checkoutReady = true;
         renderSummary();
 
         payBtn.addEventListener("click", function () {

@@ -1,4 +1,4 @@
-"""Tenant Subscription, Plan Limits & Paddle Billing Portal API for Sahaab SaaS."""
+"""Tenant Subscription, Plan Limits & Billing Portal API for Sahaab SaaS (Whop / Paddle)."""
 
 from __future__ import annotations
 
@@ -96,7 +96,12 @@ def get_billing_summary() -> dict:
         "trial_days_left": days_left,
         "is_trial_expired": bool(status == "trialing" and days_left is not None and days_left < 0),
         "current_period_end": current_period_end,
-        "has_billing_portal": bool(conf.get("sahaab_has_billing_portal") or conf.get("sahaab_paddle_customer_id")),
+        "has_billing_portal": bool(
+            conf.get("sahaab_has_billing_portal")
+            or conf.get("sahaab_whop_membership_id")
+            or conf.get("sahaab_paddle_customer_id")
+        ),
+        "billing_provider": str(conf.get("sahaab_billing_provider") or "whop"),
         "usage": {
             "users": active_users,
             "max_users": max_users,
@@ -110,7 +115,7 @@ def get_billing_summary() -> dict:
 
 @frappe.whitelist(methods=["POST"])
 def create_upgrade_checkout(plan_code: str, interval: str = "month") -> dict:
-    """Request a Paddle upgrade checkout URL from Sahaab Control Plane with clean cancel_url."""
+    """Request an upgrade checkout URL from Sahaab Control Plane with clean cancel_url."""
     if not frappe.session.user or frappe.session.user == "Guest":
         frappe.throw(_("Authentication required"), frappe.AuthenticationError)
 
@@ -153,7 +158,7 @@ def create_upgrade_checkout(plan_code: str, interval: str = "month") -> dict:
 
 @frappe.whitelist(methods=["POST"])
 def create_billing_portal_session() -> dict:
-    """Create a temporary Paddle Customer Portal session link for invoices, cards & cancellation."""
+    """Create a billing customer portal session link for invoices, cards & cancellation."""
     if not frappe.session.user or frappe.session.user == "Guest":
         frappe.throw(_("Authentication required"), frappe.AuthenticationError)
 
@@ -182,4 +187,4 @@ def create_billing_portal_session() -> dict:
             pass
         frappe.throw(detail or _("Billing portal is available after activating a paid plan."))
     except (URLError, TimeoutError, ValueError, OSError) as exc:
-        frappe.throw(_("Unable to open Paddle billing portal: {0}").format(str(exc)[:200]))
+        frappe.throw(_("Unable to open billing portal: {0}").format(str(exc)[:200]))

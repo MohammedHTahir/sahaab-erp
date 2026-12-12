@@ -304,13 +304,14 @@ def send_billing_lifecycle_email(
             f"<p>You can download VAT invoices, update payment cards, or manage your subscription anytime from Subscription &amp; Billing inside Desk.</p>"
         )
     elif event_kind == "past_due":
+        provider_label = "Whop" if getattr(settings, "billing_provider", "whop") == "whop" else "Paddle"
         subject = f"Action needed: Payment past due for {studio_name}"
         kicker = "Payment Attention"
         title = "Please update your payment method"
         cta = "Update Payment Method →"
         body_html = (
             f"<p>Hi {_esc(owner_name or 'there')},</p>"
-            f"<p>Paddle was unable to process the latest renewal payment for <strong>{_esc(studio_name)}</strong> ({_esc(slug)}.{_esc(settings.base_domain)}).</p>"
+            f"<p>{provider_label} was unable to process the latest renewal payment for <strong>{_esc(studio_name)}</strong> ({_esc(slug)}.{_esc(settings.base_domain)}).</p>"
             f"<p>Open Subscription &amp; Billing and click <strong>Manage Billing &amp; Invoices</strong> to update your card and avoid any interruption to creating new projects.</p>"
         )
     else:

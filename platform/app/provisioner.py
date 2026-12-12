@@ -185,12 +185,15 @@ def sync_tenant_subscription_to_site(
     plan_code: str | None,
     subscription_status: str,
     *,
+    billing_provider: str | None = None,
     billing_cycle: str | None = None,
     paddle_customer_id: str | None = None,
     paddle_subscription_id: str | None = None,
+    whop_user_id: str | None = None,
+    whop_membership_id: str | None = None,
     current_period_end: str | None = None,
 ) -> bool:
-    """Propagate Paddle subscription updates directly into the tenant's Frappe site_config.json."""
+    """Propagate Whop / Paddle subscription updates directly into the tenant's Frappe site_config.json."""
     if settings.dry_run_provisioning or not slug:
         return False
     site_name = f"{slug}.{settings.base_domain}"
@@ -199,6 +202,8 @@ def sync_tenant_subscription_to_site(
         return False
     cfg = json.loads(site_cfg_path.read_text(encoding="utf-8"))
     cfg["sahaab_subscription_status"] = subscription_status
+    if billing_provider:
+        cfg["sahaab_billing_provider"] = billing_provider
     if billing_cycle:
         cfg["sahaab_billing_cycle"] = billing_cycle
     if paddle_customer_id:
@@ -206,6 +211,11 @@ def sync_tenant_subscription_to_site(
         cfg["sahaab_has_billing_portal"] = True
     if paddle_subscription_id:
         cfg["sahaab_paddle_subscription_id"] = paddle_subscription_id
+    if whop_user_id:
+        cfg["sahaab_whop_user_id"] = whop_user_id
+    if whop_membership_id:
+        cfg["sahaab_whop_membership_id"] = whop_membership_id
+        cfg["sahaab_has_billing_portal"] = True
     if current_period_end:
         cfg["sahaab_current_period_end"] = current_period_end
     if plan_code and plan_code in PLANS:
