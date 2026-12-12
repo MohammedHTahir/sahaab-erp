@@ -169,7 +169,8 @@ def _create_whop_checkout_configuration(
         "POST",
         "/checkout_configurations",
         {
-            "plan_id": plan_id,
+            "mode": "payment",
+            "variant_id": plan_id,
             "redirect_url": redirect_url,
             "metadata": metadata,
         },
@@ -582,12 +583,19 @@ def create_app() -> FastAPI:
         if not isinstance(metadata, dict):
             metadata = {}
 
-        # Whop payloads may nest plan/user/membership objects or provide direct IDs
+        # Whop payloads may nest plan/variant/user/membership objects or provide direct IDs
         plan_obj = data.get("plan") if isinstance(data.get("plan"), dict) else {}
+        variant_obj = data.get("variant") if isinstance(data.get("variant"), dict) else {}
         user_obj = data.get("user") if isinstance(data.get("user"), dict) else {}
         mem_obj = data.get("membership") if isinstance(data.get("membership"), dict) else {}
 
-        whop_plan_id = str(plan_obj.get("id") or data.get("plan_id") or "")
+        whop_plan_id = str(
+            plan_obj.get("id")
+            or variant_obj.get("id")
+            or data.get("plan_id")
+            or data.get("variant_id")
+            or ""
+        )
         whop_user_id = str(user_obj.get("id") or data.get("user_id") or "")
         if event_type.startswith("membership."):
             whop_membership_id = str(data.get("id") or mem_obj.get("id") or "")
