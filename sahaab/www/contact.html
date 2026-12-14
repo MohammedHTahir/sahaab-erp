@@ -81,6 +81,7 @@
             throw new Error(data.detail || {{ _("Unable to send inquiry right now. Please email hello@sahaab.app.") | tojson }});
           }
           okBox.style.display = "block";
+          try { if (window.whop) window.whop.track("contact"); } catch (_) {}
           form.reset();
         } catch (err) {
           errBox.textContent = err.message || String(err);
