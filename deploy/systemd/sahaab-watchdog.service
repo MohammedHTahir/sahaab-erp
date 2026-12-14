@@ -1,0 +1,8 @@
+[Unit]
+Description=SehaFlow & Sahaab Production Uptime & Resource Watchdog
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/frappe/medflow-bench/apps/sahaab/deploy/scripts/health-watchdog.py
+EnvironmentFile=-/home/frappe/sahaab-control-plane.env

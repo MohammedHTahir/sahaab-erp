@@ -138,6 +138,8 @@ def provision_bench_site(
             "if payload.get('resend_api_key'):",
             "    from sahaab.api.email_setup import configure_resend_smtp",
             "    configure_resend_smtp(payload['resend_api_key'], payload.get('resend_from') or 'noreply@sahaab.app')",
+            "if payload.get('cad_engine_url'):",
+            "    frappe.db.set_single_value('Sahaab Settings', 'cad_engine_url', payload['cad_engine_url'])",
             "frappe.db.commit()",
             "frappe.destroy()",
         ])
@@ -148,6 +150,7 @@ def provision_bench_site(
             "language": language,
             "resend_api_key": settings.resend_api_key,
             "resend_from": _extract_email_addr(settings.resend_from_email),
+            "cad_engine_url": os.getenv("SAHAAB_CAD_ENGINE_URL", "").strip(),
         })
         ures = subprocess.run(
             [py_bin, "-c", bootstrap_code, str(Path(settings.bench_dir) / "sites"), site_name, payload],
