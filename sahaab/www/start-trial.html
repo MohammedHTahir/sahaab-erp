@@ -122,9 +122,12 @@
         try { data = JSON.parse(rawText); } catch (_) { throw new Error(rawText.slice(0, 200) || ("HTTP " + res.status)); }
         if (!res.ok) throw new Error(data.detail || ("Provisioning error (HTTP " + res.status + ")"));
         try {
+          const leadEmail = (document.getElementById("email").value || "").trim().toLowerCase();
+          const leadName = (document.getElementById("full_name").value || "").trim();
           if (window.whop) {
-            window.whop.track("lead");
-            window.whop.track("complete_registration");
+            if (leadEmail) window.whop.track("identify", { email: leadEmail, full_name: leadName });
+            window.whop.track("lead", leadEmail ? { email: leadEmail } : {});
+            window.whop.track("complete_registration", leadEmail ? { email: leadEmail } : {});
           }
           if (window.gtag) {
             window.gtag("event", "generate_lead", { app: "sahaab" });

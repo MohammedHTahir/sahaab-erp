@@ -170,7 +170,13 @@
           renderSummary();
 
           payBtn.addEventListener("click", async function () {
-            const email = (emailEl.value || "").trim();
+            const email = (emailEl.value || "").trim().toLowerCase();
+            try {
+              if (window.whop) {
+                if (email) window.whop.track("identify", { email });
+                window.whop.track("initiate_checkout", email ? { email, currency: "usd" } : { currency: "usd" });
+              }
+            } catch (_) {}
             payBtn.disabled = true;
             payBtn.textContent = "{{ _('Opening Whop Secure Checkout...') }}";
             msgEl.innerHTML = "";

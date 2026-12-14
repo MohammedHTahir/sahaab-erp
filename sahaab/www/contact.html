@@ -81,7 +81,14 @@
             throw new Error(data.detail || {{ _("Unable to send inquiry right now. Please email hello@sahaab.app.") | tojson }});
           }
           okBox.style.display = "block";
-          try { if (window.whop) window.whop.track("contact"); } catch (_) {}
+          try {
+            const cEmail = (document.getElementById("c-email").value || "").trim().toLowerCase();
+            const cName = (document.getElementById("c-name").value || "").trim();
+            if (window.whop) {
+              if (cEmail) window.whop.track("identify", { email: cEmail, full_name: cName });
+              window.whop.track("contact", cEmail ? { email: cEmail } : {});
+            }
+          } catch (_) {}
           form.reset();
         } catch (err) {
           errBox.textContent = err.message || String(err);
